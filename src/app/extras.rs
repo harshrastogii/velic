@@ -690,13 +690,10 @@ impl VelicApp {
     /// Converts `src` (or a picked file) with ffmpeg; the encoder follows
     /// Settings › Performance › Encoder and the Streaming preset / tuning.
     pub(super) fn convert_file(&mut self, src: Option<PathBuf>) {
-        let Some(ff) = media::ffmpeg() else {
-            self.log("Converting needs ffmpeg, which wasn't found on this Mac");
+        if media::ffmpeg().is_none() {
+            self.log("Converting needs ffmpeg, which wasn't found on this computer");
             return;
-        };
-        let enc = super::engine::codec_at(true, self.ui.settings.index("perf.encoder"));
-        let preset = ["ultrafast", "fast", "medium", "slow"][self.ui.settings.index("rec.preset").min(3)].to_string();
-        let tune = ["", "film", "animation", "grain"][self.ui.settings.index("rec.tuning").min(3)].to_string();
+        }
         let src = match src.filter(|p| !media::is_url(p) || media::capture_parts(p).is_none()) {
             Some(p) => Some(p),
             None => rfd::FileDialog::new().set_title("Convert \u{2014} choose a file").pick_file(),
@@ -714,6 +711,19 @@ impl VelicApp {
         else {
             return;
         };
+        self.convert_to(src, dst);
+    }
+
+    /// The conversion itself, in the background.
+    pub(super) fn convert_to(&mut self, src: PathBuf, dst: PathBuf) {
+        let Some(ff) = media::ffmpeg() else { return };
+        if src == dst {
+            self.log("Pick another name: a file can't be converted into itself");
+            return;
+        }
+        let enc = super::engine::codec_at(true, self.ui.settings.index("perf.encoder"));
+        let preset = ["ultrafast", "fast", "medium", "slow"][self.ui.settings.index("rec.preset").min(3)].to_string();
+        let tune = ["", "film", "animation", "grain"][self.ui.settings.index("rec.tuning").min(3)].to_string();
         let slot = Arc::new(Mutex::new(None));
         let out = slot.clone();
         let name = dst.file_name().and_then(|n| n.to_str()).unwrap_or("file").to_string();

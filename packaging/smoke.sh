@@ -13,7 +13,7 @@ native() { if command -v cygpath >/dev/null; then cygpath -m "$1"; else echo "$1
 DIR="$(dirname "$VELIC")"
 [ -x "$DIR/ffmpeg" ] || [ -x "$DIR/ffmpeg.exe" ] || DIR="$(dirname "$(readlink -f "$VELIC")")"
 "$VELIC" --version
-"$DIR/ffmpeg" -v error -y -f lavfi -i testsrc2=s=640x360:r=30:d=20 -f lavfi -i sine=d=20 -pix_fmt yuv420p -c:v libx264 -c:a aac "$(native "$OUT/media/Test card.mp4")"
+"$DIR/ffmpeg" -v error -y -f lavfi -i testsrc2=s=640x360:r=15:d=240 -f lavfi -i sine=d=240 -pix_fmt yuv420p -c:v libx264 -c:a aac "$(native "$OUT/media/Test card.mp4")"
 "$DIR/ffmpeg" -v error -y -f lavfi -i sine=440:d=20 -metadata title=Tone -metadata artist=Velic "$(native "$OUT/media/Tone.mp3")"
 # past the welcome screens
 mkdir -p "$OUT/store"; echo 1 > "$OUT/store/onboarded"

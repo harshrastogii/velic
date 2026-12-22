@@ -724,6 +724,16 @@ impl VelicApp {
     }
 
     fn track_finished(&mut self) {
+        if self.engine.as_ref().is_some_and(|e| e.reverse()) {
+            // backwards to the very start: wait there, facing forward again
+            self.set_reverse(false);
+            self.seek_to(Duration::ZERO);
+            if let Some(e) = &mut self.engine {
+                e.pause();
+            }
+            self.playing = false;
+            return;
+        }
         self.scrobble_done();
         if self.repeat == RepeatMode::One {
             if let Some(cur) = self.current {

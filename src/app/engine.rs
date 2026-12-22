@@ -976,6 +976,11 @@ impl VelicApp {
                     self.apply_side_pub(&before);
                 }
                 "snapshot" => self.snapshot(),
+                "convert" => {
+                    if let Some(src) = self.current.and_then(|i| self.playlist.get(i)).map(|i| i.path.clone()) {
+                        self.convert_to(src, v.into());
+                    }
+                }
                 "record" => self.toggle_record(),
                 "mtab" => self.ui.lib.music_tab = v.parse().unwrap_or(0),
                 "about" => self.show_about = true,
