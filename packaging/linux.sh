@@ -57,6 +57,15 @@ URL: https://github.com/harshrastogii/velic
 AutoReqProv: no
 Requires: curl
 Requires: xdg-utils
+Requires: libasound.so.2()(64bit)
+Requires: libGL.so.1()(64bit)
+Requires: libEGL.so.1()(64bit)
+Requires: libxkbcommon.so.0()(64bit)
+Requires: libxkbcommon-x11.so.0()(64bit)
+Requires: libX11.so.6()(64bit)
+Requires: libXcursor.so.1()(64bit)
+Requires: libXi.so.6()(64bit)
+Requires: libXrandr.so.2()(64bit)
 Recommends: libva
 %define _build_id_links none
 %define __os_install_post %{nil}
