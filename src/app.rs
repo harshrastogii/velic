@@ -49,7 +49,7 @@ fn mkv_siblings(path: &std::path::Path) -> Vec<PathBuf> {
 }
 
 pub fn send_to_running_instance(files: &[String]) -> bool {
-    system::one_window_wanted() && system::send_to_running(files)
+    system::one_window_wanted(files) && system::send_to_running(files)
 }
 mod visual;
 mod tracks;

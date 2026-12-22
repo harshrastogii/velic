@@ -151,9 +151,18 @@ pub fn instance_socket() -> Option<PathBuf> {
     store("instance.sock")
 }
 
-/// Settings › Library › Only allow one Velic window, read before the app starts.
-pub fn one_window_wanted() -> bool {
-    store("settings.txt").and_then(|f| std::fs::read_to_string(f).ok()).is_some_and(|t| t.lines().any(|l| l.trim() == "library.one_window=B:1"))
+/// Settings › Library › Only allow one Velic window, read before the app
+/// starts. On by default outside macOS, which reuses the open app by itself.
+pub fn one_window_wanted(files: &[String]) -> bool {
+    use std::io::IsTerminal;
+    let text = store("settings.txt").and_then(|f| std::fs::read_to_string(f).ok()).unwrap_or_default();
+    let on = |key: &str, default: bool| match text.lines().find_map(|l| l.trim().strip_prefix(key)) {
+        Some(v) => v == "=B:1",
+        None => default,
+    };
+    // a file manager starts Velic without a terminal
+    let from_files = !files.is_empty() && !std::io::stdin().is_terminal();
+    on("library.one_window", !crate::platform::MAC) && (!from_files || on("library.fm", true))
 }
 
 /// Hands `files` to a running copy; true when it took them.

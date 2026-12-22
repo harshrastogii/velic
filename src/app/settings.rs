@@ -383,8 +383,8 @@ pub fn pages() -> &'static [PageDef] {
             ]},
             PageDef { name: "Library", title: "Playlists, Folders & Files", icon: "folder", group: "Media", sections: vec![
                 s("Opening Files", vec![
-                    r("library.one_window", "Only allow one Velic window", OFF),
-                    r("library.fm", "Apply to files opened from the file manager", OFF),
+                    r("library.one_window", "Only allow one Velic window", Ctl::Toggle(!crate::platform::MAC)),
+                    r("library.fm", "Apply to files opened from the file manager", ON),
                     r("library.enqueue", "Add to the playlist instead of replacing it", OFF),
                     r("library.folder", "When opening a folder", Ctl::Drop(&["Include subfolders", "Only this folder"], 0)),
                     r("library.hidden", "Show hidden files", OFF),
