@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<component type="desktop-application">
+  <id>io.github.harshrastogii.velic</id>
+  <name>Velic</name>
+  <summary>Play video, music and network streams</summary>
+  <metadata_license>CC0-1.0</metadata_license>
+  <project_license>GPL-3.0-or-later</project_license>
+  <developer id="io.github.harshrastogii"><name>Harsh Rastogi</name></developer>
+  <description>
+    <p>Velic plays almost any video or music file, network stream or disc. It has subtitles, an equalizer, a music library, recording, streaming and casting, and a player bar you can rearrange.</p>
+  </description>
+  <launchable type="desktop-id">io.github.harshrastogii.velic.desktop</launchable>
+  <url type="homepage">https://github.com/harshrastogii/velic</url>
+  <url type="bugtracker">https://github.com/harshrastogii/velic/issues</url>
+  <content_rating type="oars-1.1"/>
+</component>

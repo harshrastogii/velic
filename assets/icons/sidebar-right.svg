@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="20 240 24 24" fill="none"><g xmlns="http://www.w3.org/2000/svg" id="name=sidebar, direction=right, state=default, value=default, EQ=default, two-tone=no">
+<g id="Frame_47">
+<mask id="stroke2_0_1" fill="white">
+<path d="M23 246C23 244.343 24.3431 243 26 243H38C39.6569 243 41 244.343 41 246V258C41 259.657 39.6569 261 38 261H26C24.3431 261 23 259.657 23 258V246Z" />
+</mask>
+<path id="Rectangle 2_3" d="M26 261H38C39.6569 261 41 259.657 41 258V246C41 244.343 39.6569 243 38 243H26C24.3431 243 23 244.343 23 246V258C23 259.657 24.3431 261 26 261Z" stroke-width="3" stroke="#8F8F8F" mask="url(#stroke2_0_1)" />
+<rect id="Rectangle 4_2" x="36" y="246" width="2" height="12" rx="0.5" fill="#8F8F8F" />
+</g>
+</g>
+</svg>

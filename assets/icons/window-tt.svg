@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="240 504 24 24" fill="none"><g xmlns="http://www.w3.org/2000/svg" id="name=window, direction=default, state=default, value=default, EQ=default, two-tone=yes">
+<g id="Frame_97">
+<mask id="stroke16_0_1" fill="white">
+<path d="M243 511C243 509.343 244.343 508 246 508H247.95H253.8H258C259.657 508 261 509.343 261 511V512.5V519.5V521C261 522.657 259.657 524 258 524H255.375H249.75H246C244.343 524 243 522.657 243 521V519.5V512.5V511Z" />
+</mask>
+<path id="Rectangle 16_4" d="M243 512.5V511C243 509.343 244.343 508 246 508H247.95H253.8H258C259.657 508 261 509.343 261 511V512.5V519.5V521C261 522.657 259.657 524 258 524H255.375H249.75H246C244.343 524 243 522.657 243 521V519.5V512.5Z" stroke-width="3" stroke="#8F8F8F" mask="url(#stroke16_0_1)" />
+<rect id="Rectangle 260" x="246" y="511" width="12" height="3" rx="1" fill="#AB6314" />
+</g>
+</g>
+</svg>

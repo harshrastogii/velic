@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="372 284 24 24" fill="none"><g xmlns="http://www.w3.org/2000/svg" id="name=tv, direction=default, state=default, value=default, EQ=default, two-tone=no">
+<g id="Frame_67">
+<mask id="stroke10_0_1" fill="white">
+<path d="M375 294C375 292.343 376.343 291 378 291H390C391.657 291 393 292.343 393 294V302C393 303.657 391.657 305 390 305H378C376.343 305 375 303.657 375 302V294Z" />
+</mask>
+<path id="Rectangle 2_9" d="M378 305H390C391.657 305 393 303.657 393 302V294C393 292.343 391.657 291 390 291H378C376.343 291 375 292.343 375 294V302C375 303.657 376.343 305 378 305Z" stroke-width="3" stroke="#8F8F8F" mask="url(#stroke10_0_1)" />
+<path id="Vector 24_3" d="M383 300V296L386 298L383 300Z" fill="#8F8F8F" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" stroke="#8F8F8F" />
+<path id="Rectangle 2_10" d="M381 287.25L384 291L387 286" stroke-width="1.5" stroke-linecap="round" stroke="#8F8F8F" />
+</g>
+</g>
+</svg>

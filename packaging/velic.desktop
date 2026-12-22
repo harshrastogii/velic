@@ -1,0 +1,12 @@
+[Desktop Entry]
+Type=Application
+Name=Velic
+GenericName=Media Player
+Comment=Play video, music and network streams
+Exec=velic %U
+Icon=velic
+Terminal=false
+StartupWMClass=velic
+Categories=AudioVideo;Audio;Video;Player;
+Keywords=video;music;player;movie;audio;stream;
+MimeType=video/mp4;video/x-matroska;video/webm;video/quicktime;video/x-msvideo;video/mpeg;video/mp2t;video/ogg;video/x-flv;video/x-ms-wmv;video/3gpp;audio/mpeg;audio/mp4;audio/flac;audio/x-flac;audio/ogg;audio/opus;audio/x-wav;audio/wav;audio/aac;audio/x-ms-wma;audio/x-matroska;audio/webm;audio/x-mpegurl;application/vnd.apple.mpegurl;application/xspf+xml;

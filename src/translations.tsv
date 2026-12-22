@@ -1,0 +1,921 @@
+# Interface translations: English, Deutsch, Español, Français, Italiano, 日本語, Português, Русский, 中文 (tab-separated; a backslash-n is a line break)
+(optional)	(optional)	(opcional)	(facultatif)	(facoltativo)	（任意）	(opcional)	(необязательно)	（可选）
+1 hour	1 Stunde	1 hora	1 heure	1 ora	1時間	1 hora	1 час	1 小时
+1.5 hours	1,5 Stunden	1,5 horas	1,5 heure	1,5 ore	1.5時間	1,5 hora	1,5 часа	1.5 小时
+15 minutes	15 Minuten	15 minutos	15 minutes	15 minuti	15分	15 minutos	15 минут	15 分钟
+2 hours	2 Stunden	2 horas	2 heures	2 ore	2時間	2 horas	2 часа	2 小时
+30 minutes	30 Minuten	30 minutos	30 minutes	30 minuti	30分	30 minutos	30 минут	30 分钟
+45 minutes	45 Minuten	45 minutos	45 minutes	45 minuti	45分	45 minutos	45 минут	45 分钟
+About Velic	Über Velic	Acerca de Velic	À propos de Velic	Informazioni su Velic	Velicについて	Sobre o Velic	О Velic	关于 Velic
+Accent color	Akzentfarbe	Color de acento	Couleur d'accent	Colore di risalto	アクセントカラー	Cor de destaque	Цвет акцента	强调色
+Action	Aktion	Acción	Action	Azione	アクション	Ação	Действие	操作
+Add	Hinzufügen	Añadir	Ajouter	Aggiungi	追加	Adicionar	Добавить	添加
+Add Audio Tracks	Audiospuren hinzufügen	Añadir pistas de audio	Ajouter des pistes audio	Aggiungi tracce audio	オーディオトラックを追加	Adicionar faixas de áudio	Добавить аудиодорожки	添加音轨
+Add Bookmark	Lesezeichen hinzufügen	Añadir marcador	Ajouter un signet	Aggiungi segnalibro	ブックマークを追加	Adicionar marcador	Добавить закладку	添加书签
+Add File	Datei hinzufügen	Añadir archivo	Ajouter un fichier	Aggiungi file	ファイルを追加	Adicionar arquivo	Добавить файл	添加文件
+Add Folder	Ordner hinzufügen	Añadir carpeta	Ajouter un dossier	Aggiungi cartella	フォルダを追加	Adicionar pasta	Добавить папку	添加文件夹
+Add Subtitle Tracks	Untertitelspuren hinzufügen	Añadir pistas de subtítulos	Ajouter des pistes de sous-titres	Aggiungi tracce sottotitoli	字幕トラックを追加	Adicionar faixas de legenda	Добавить дорожки субтитров	添加字幕轨
+Add Subtitles	Untertitel hinzufügen	Añadir subtítulos	Ajouter des sous-titres	Aggiungi sottotitoli	字幕を追加	Adicionar legendas	Добавить субтитры	添加字幕
+Add Subtitle File	Untertiteldatei hinzufügen	Añadir archivo de subtítulos	Ajouter un fichier de sous-titres	Aggiungi file sottotitoli	字幕ファイルを追加	Adicionar arquivo de legenda	Добавить файл субтитров	添加字幕文件
+Add an add-on script	Add-on-Skript hinzufügen	Añadir un script de complemento	Ajouter un script d'extension	Aggiungi uno script componente	アドオンスクリプトを追加	Adicionar um script de complemento	Добавить скрипт дополнения	添加附加组件脚本
+Add item	Hinzufügen	Añadir	Ajouter	Aggiungi	追加	Adicionar	Добавить	添加
+Add media	Medien hinzufügen	Añadir medios	Ajouter des médias	Aggiungi media	メディアを追加	Adicionar mídia	Добавить медиа	添加媒体
+Add to Playlist	Zur Wiedergabeliste hinzufügen	Añadir a la lista	Ajouter à la liste de lecture	Aggiungi alla playlist	プレイリストに追加	Adicionar à lista	Добавить в плейлист	添加到播放列表
+Add to Queue	Zur Warteschlange hinzufügen	Añadir a la cola	Ajouter à la file d'attente	Aggiungi alla coda	キューに追加	Adicionar à fila	Добавить в очередь	添加到队列
+Add to the playlist instead of replacing it	Zur Wiedergabeliste hinzufügen statt sie zu ersetzen	Añadir a la lista en lugar de reemplazarla	Ajouter à la liste au lieu de la remplacer	Aggiungi alla playlist invece di sostituirla	置き換えずにプレイリストに追加	Adicionar à lista em vez de substituí-la	Добавлять в плейлист, а не заменять его	添加到播放列表而不是替换
+Add-on moved to the Trash	Add-on in den Papierkorb verschoben	Complemento movido a la papelera	Extension placée dans la corbeille	Componente spostato nel cestino	アドオンをゴミ箱に移動しました	Complemento movido para o Lixo	Дополнение перемещено в Корзину	附加组件已移到废纸篓
+Add-ons	Add-ons	Complementos	Extensions	Componenti aggiuntivi	アドオン	Complementos	Дополнения	附加组件
+Add-ons & Scripts	Add-ons & Skripte	Complementos y scripts	Extensions et scripts	Componenti e script	アドオンとスクリプト	Complementos e scripts	Дополнения и скрипты	附加组件与脚本
+Added to the queue	Zur Warteschlange hinzugefügt	Añadido a la cola	Ajouté à la file d'attente	Aggiunto alla coda	キューに追加しました	Adicionado à fila	Добавлено в очередь	已添加到队列
+Additional command line options	Zusätzliche Befehlszeilenoptionen	Opciones adicionales de línea de comandos	Options de ligne de commande supplémentaires	Opzioni aggiuntive della riga di comando	追加のコマンドラインオプション	Opções adicionais de linha de comando	Дополнительные параметры командной строки	附加命令行选项
+Advanced Options	Erweiterte Optionen	Opciones avanzadas	Options avancées	Opzioni avanzate	詳細オプション	Opções avançadas	Дополнительные параметры	高级选项
+Album	Album	Álbum	Album	Album	アルバム	Álbum	Альбом	专辑
+Album A-Z	Album A–Z	Álbum A-Z	Album A-Z	Album A-Z	アルバム A–Z	Álbum A-Z	Альбом А–Я	专辑 A-Z
+Album Z-A	Album Z–A	Álbum Z-A	Album Z-A	Album Z-A	アルバム Z–A	Álbum Z-A	Альбом Я–А	专辑 Z-A
+All Fields	Alle Felder	Todos los campos	Tous les champs	Tutti i campi	すべての項目	Todos os campos	Все поля	所有字段
+All files	Alle Dateien	Todos los archivos	Tous les fichiers	Tutti i file	すべてのファイル	Todos os arquivos	Все файлы	所有文件
+All settings were reset	Alle Einstellungen wurden zurückgesetzt	Se restablecieron todos los ajustes	Tous les réglages ont été réinitialisés	Tutte le impostazioni sono state ripristinate	すべての設定をリセットしました	Todas as configurações foram redefinidas	Все настройки сброшены	已重置所有设置
+Always	Immer	Siempre	Toujours	Sempre	常に	Sempre	Всегда	始终
+Always starts at:	Beginnt immer bei:	Empieza siempre en:	Commence toujours à :	Inizia sempre da:	常に開始する位置:	Sempre começa em:	Всегда начинать с:	始终从此处开始：
+Animation	Animation	Animación	Animation	Animazione	アニメーション	Animação	Анимация	动画
+Any file in the folder	Jede Datei im Ordner	Cualquier archivo de la carpeta	N'importe quel fichier du dossier	Qualsiasi file nella cartella	フォルダ内のすべてのファイル	Qualquer arquivo da pasta	Любой файл в папке	文件夹中的任意文件
+App	App	App	App	App	アプリ	App	Приложение	应用
+Appearance	Erscheinungsbild	Apariencia	Apparence	Aspetto	外観	Aparência	Оформление	外观
+Apply to files opened from the file manager	Auf Dateien anwenden, die im Finder geöffnet werden	Aplicar a archivos abiertos desde el Finder	Appliquer aux fichiers ouverts depuis le Finder	Applica ai file aperti dal Finder	Finderから開いたファイルに適用	Aplicar a arquivos abertos pelo Finder	Применять к файлам, открытым из Finder	应用于从访达打开的文件
+Apr	Apr.	abr	avr.	apr	4月	abr	апр	4月
+Arabic	Arabisch	Árabe	Arabe	Arabo	アラビア語	Árabe	Арабский	阿拉伯语
+Artist A-Z	Künstler A–Z	Artista A-Z	Artiste A-Z	Artista A-Z	アーティスト A–Z	Artista A-Z	Исполнитель А–Я	艺人 A-Z
+Artist Name	Künstlername	Nombre del artista	Nom de l'artiste	Nome artista	アーティスト名	Nome do artista	Имя исполнителя	艺人名称
+Artist Z-A	Künstler Z–A	Artista Z-A	Artiste Z-A	Artista Z-A	アーティスト Z–A	Artista Z-A	Исполнитель Я–А	艺人 Z-A
+Ask	Fragen	Preguntar	Demander	Chiedi	確認する	Perguntar	Спрашивать	询问
+Aspect Ratio	Seitenverhältnis	Relación de aspecto	Format d'image	Proporzioni	アスペクト比	Proporção	Соотношение сторон	宽高比
+Aspect ratio	Seitenverhältnis	Relación de aspecto	Format d'image	Proporzioni	アスペクト比	Proporção	Соотношение сторон	宽高比
+Attack	Ansprechzeit	Ataque	Attaque	Attacco	アタック	Ataque	Атака	起音
+Audio Defaults	Audio-Standards	Audio predeterminado	Audio par défaut	Audio predefinito	オーディオの既定値	Padrões de áudio	Аудио по умолчанию	音频默认设置
+Audio Device	Audiogerät	Dispositivo de audio	Périphérique audio	Dispositivo audio	オーディオデバイス	Dispositivo de áudio	Аудиоустройство	音频设备
+Audio Settings	Audioeinstellungen	Ajustes de audio	Réglages audio	Impostazioni audio	オーディオ設定	Configurações de áudio	Настройки звука	音频设置
+Audio Track	Audiospur	Pista de audio	Piste audio	Traccia audio	オーディオトラック	Faixa de áudio	Аудиодорожка	音轨
+Audio delay	Audioverzögerung	Retraso de audio	Décalage audio	Ritardo audio	音声の遅延	Atraso do áudio	Задержка звука	音频延迟
+Audio track	Audiospur	Pista de audio	Piste audio	Traccia audio	オーディオトラック	Faixa de áudio	Аудиодорожка	音轨
+Aug	Aug.	ago	août	ago	8月	ago	авг	8月
+Auto	Auto	Auto	Auto	Auto	自動	Auto	Авто	自动
+Auto-hide the controls	Steuerelemente automatisch ausblenden	Ocultar los controles automáticamente	Masquer automatiquement les commandes	Nascondi automaticamente i controlli	コントロールを自動的に隠す	Ocultar controles automaticamente	Автоматически скрывать элементы управления	自动隐藏控制栏
+Automatic	Automatisch	Automático	Automatique	Automatico	自動	Automático	Автоматически	自动
+Average bitrate	Durchschnittliche Bitrate	Tasa de bits media	Débit moyen	Bitrate medio	平均ビットレート	Taxa de bits média	Средний битрейт	平均码率
+Back	Zurück	Atrás	Retour	Indietro	戻る	Voltar	Назад	返回
+Back to the library	Zurück zur Mediathek	Volver a la biblioteca	Retour à la bibliothèque	Torna alla libreria	ライブラリに戻る	Voltar à biblioteca	Назад в медиатеку	返回媒体库
+Background	Hintergrund	Fondo	Arrière-plan	Sfondo	背景	Fundo	Фон	背景
+Background color	Hintergrundfarbe	Color de fondo	Couleur d'arrière-plan	Colore di sfondo	背景色	Cor de fundo	Цвет фона	背景颜色
+Background opacity	Hintergrunddeckkraft	Opacidad del fondo	Opacité de l'arrière-plan	Opacità dello sfondo	背景の不透明度	Opacidade do fundo	Непрозрачность фона	背景不透明度
+Backward 10s	10 s zurück	Atrás 10 s	Reculer 10 s	Indietro 10 s	10秒戻る	Voltar 10 s	Назад 10 с	后退 10 秒
+Backward 15s	15 s zurück	Atrás 15 s	Reculer 15 s	Indietro 15 s	15秒戻る	Voltar 15 s	Назад 15 с	后退 15 秒
+Backward\n10s	10 s\nzurück	Atrás\n10 s	Reculer\n10 s	Indietro\n10 s	10秒\n戻る	Voltar\n10 s	Назад\n10 с	后退\n10 秒
+Backward\n15s	15 s\nzurück	Atrás\n15 s	Reculer\n15 s	Indietro\n15 s	15秒\n戻る	Voltar\n15 s	Назад\n15 с	后退\n15 秒
+Balanced	Ausgewogen	Equilibrado	Équilibré	Bilanciato	バランス	Equilibrado	Сбалансированный	均衡
+Banding Removal Radius	Radius der Streifenentfernung	Radio de eliminación de bandas	Rayon de suppression des bandes	Raggio rimozione bande	バンディング除去の半径	Raio de remoção de faixas	Радиус удаления полос	色带消除半径
+Basic	Einfach	Básico	Essentiel	Base	基本	Básico	Основные	基本
+Best available	Beste verfügbare	La mejor disponible	Meilleure disponible	Migliore disponibile	利用可能な最高画質	Melhor disponível	Лучшее доступное	最佳可用
+Blend	Überblenden	Mezcla	Mélange	Fusione	ブレンド	Mesclar	Смешивание	混合
+Bob	Bob	Bob	Bob	Bob	Bob	Bob	Bob	Bob
+Bold	Fett	Negrita	Gras	Grassetto	太字	Negrito	Жирный	粗体
+Bookmark	Lesezeichen	Marcador	Signet	Segnalibro	ブックマーク	Marcador	Закладка	书签
+Bookmarks	Lesezeichen	Marcadores	Signets	Segnalibri	ブックマーク	Marcadores	Закладки	书签
+Bottom	Unten	Abajo	Bas	In basso	下	Embaixo	Снизу	底部
+Box	Box	Caja	Boîte	Riquadro	ボックス	Caixa	Рамка	方框
+Brightness	Helligkeit	Brillo	Luminosité	Luminosità	明るさ	Brilho	Яркость	亮度
+Bring All to Front	Alle nach vorne bringen	Traer todo al frente	Tout ramener au premier plan	Porta tutto in primo piano	すべてを手前に移動	Trazer tudo para a frente	Все окна — на передний план	前置全部窗口
+Browse	Durchsuchen	Explorar	Parcourir	Sfoglia	ブラウズ	Navegar	Обзор	浏览
+Buffering	Puffern	Almacenando en búfer	Mise en mémoire tampon	Buffering	バッファリング	Armazenando em buffer	Буферизация	正在缓冲
+Built-in	Integriert	Integrado	Intégré	Integrato	内蔵	Integrado	Встроенный	内置
+Cancel	Abbrechen	Cancelar	Annuler	Annulla	キャンセル	Cancelar	Отмена	取消
+Cartoon	Cartoon	Dibujos animados	Dessin animé	Cartone	カートゥーン	Desenho	Мультфильм	卡通
+Cast quality	Übertragungsqualität	Calidad de envío	Qualité de diffusion	Qualità trasmissione	キャストの画質	Qualidade da transmissão	Качество трансляции	投放质量
+Casting	Übertragung	Enviando	Diffusion	Trasmissione	キャスト中	Transmitindo	Трансляция	投放
+Center	Mitte	Centro	Centre	Centro	中央	Centro	По центру	居中
+Chapter	Kapitel	Capítulo	Chapitre	Capitolo	チャプター	Capítulo	Глава	章节
+Chapters	Kapitel	Capítulos	Chapitres	Capitoli	チャプター	Capítulos	Главы	章节
+Check for updates automatically	Automatisch nach Updates suchen	Buscar actualizaciones automáticamente	Rechercher automatiquement les mises à jour	Controlla aggiornamenti automaticamente	アップデートを自動的に確認	Verificar atualizações automaticamente	Автоматически проверять обновления	自动检查更新
+Check for Updates…	Nach Updates suchen …	Buscar actualizaciones…	Rechercher les mises à jour…	Controlla aggiornamenti…	アップデートを確認…	Verificar atualizações…	Проверить обновления…	检查更新…
+Chinese	Chinesisch	Chino	Chinois	Cinese	中国語	Chinês	Китайский	中文
+Choose a Media Folder to get started with	Wähle einen Medienordner für den Anfang	Elige una carpeta de medios para empezar	Choisissez un dossier de médias pour commencer	Scegli una cartella multimediale per iniziare	はじめにメディアフォルダを選択	Escolha uma pasta de mídia para começar	Выберите папку с медиа, чтобы начать	选择一个媒体文件夹开始
+Choose a file	Datei auswählen	Elige un archivo	Choisir un fichier	Scegli un file	ファイルを選択	Escolha um arquivo	Выберите файл	选择文件
+Chorus/flanger	Chorus/Flanger	Chorus/flanger	Chorus/flanger	Chorus/flanger	コーラス/フランジャー	Chorus/flanger	Хорус/флэнджер	合唱/镶边
+Cipher preference	Verschlüsselungsvorgabe	Preferencia de cifrado	Préférence de chiffrement	Preferenza cifratura	暗号の優先設定	Preferência de criptografia	Предпочтение шифрования	加密偏好
+Classical	Klassik	Clásica	Classique	Classica	クラシック	Clássica	Классика	古典
+Clear	Löschen	Borrar	Effacer	Cancella	消去	Limpar	Очистить	清除
+Clear Menu	Menü löschen	Borrar menú	Effacer le menu	Cancella menu	メニューを消去	Limpar menu	Очистить меню	清除菜单
+Clear Recent	Zuletzt verwendete löschen	Borrar recientes	Effacer les récents	Cancella recenti	最近の項目を消去	Limpar recentes	Очистить недавние	清除最近项目
+Clear history now	Verlauf jetzt löschen	Borrar el historial ahora	Effacer l'historique maintenant	Cancella cronologia ora	今すぐ履歴を消去	Limpar histórico agora	Очистить историю сейчас	立即清除历史记录
+Clock jitter	Takt-Jitter	Fluctuación del reloj	Gigue d'horloge	Jitter del clock	クロックジッター	Variação do relógio	Дрожание тактов	时钟抖动
+Clock reference averaging	Mittelung der Taktreferenz	Promedio de referencia de reloj	Moyennage de la référence d'horloge	Media del riferimento di clock	クロック基準の平均化	Média da referência de relógio	Усреднение опорного такта	时钟参考平均
+Clock synchronisation	Taktsynchronisation	Sincronización del reloj	Synchronisation de l'horloge	Sincronizzazione del clock	クロック同期	Sincronização do relógio	Синхронизация тактов	时钟同步
+Close	Schließen	Cerrar	Fermer	Chiudi	閉じる	Fechar	Закрыть	关闭
+Close Equalizer	Equalizer schließen	Cerrar ecualizador	Fermer l'égaliseur	Chiudi equalizzatore	イコライザを閉じる	Fechar equalizador	Закрыть эквалайзер	关闭均衡器
+Close Window	Fenster schließen	Cerrar ventana	Fermer la fenêtre	Chiudi finestra	ウインドウを閉じる	Fechar janela	Закрыть окно	关闭窗口
+Club	Club	Club	Club	Club	クラブ	Clube	Клуб	俱乐部
+Codecs	Codecs	Códecs	Codecs	Codec	コーデック	Codecs	Кодеки	编解码器
+Collapse Settings	Einstellungen einklappen	Contraer ajustes	Réduire les réglages	Comprimi impostazioni	設定を折りたたむ	Recolher configurações	Свернуть настройки	收起设置
+Collect playback statistics	Wiedergabestatistik erfassen	Recopilar estadísticas de reproducción	Collecter les statistiques de lecture	Raccogli statistiche di riproduzione	再生統計を収集	Coletar estatísticas de reprodução	Собирать статистику воспроизведения	收集播放统计
+Color	Farbe	Color	Couleur	Colore	色	Cor	Цвет	颜色
+Color Extraction	Farbextraktion	Extracción de color	Extraction de couleur	Estrazione colore	色抽出	Extração de cor	Выделение цвета	颜色提取
+Color Threshold	Farbschwelle	Umbral de color	Seuil de couleur	Soglia colore	色のしきい値	Limiar de cor	Цветовой порог	颜色阈值
+Colors	Farben	Colores	Couleurs	Colori	色	Cores	Цвета	颜色
+Compressor	Kompressor	Compresor	Compresseur	Compressore	コンプレッサー	Compressor	Компрессор	压缩器
+Continue	Fortfahren	Continuar	Continuer	Continua	続ける	Continuar	Продолжить	继续
+Continue Watching	Weiterschauen	Seguir viendo	Reprendre la lecture	Continua a guardare	続きを見る	Continuar assistindo	Продолжить просмотр	继续观看
+Continue where you left off	Dort weitermachen, wo du aufgehört hast	Continuar donde lo dejaste	Reprendre là où vous vous étiez arrêté	Riprendi da dove eri rimasto	前回の続きから再生	Continuar de onde parou	Продолжить с места остановки	从上次停止处继续
+Contrast	Kontrast	Contraste	Contraste	Contrasto	コントラスト	Contraste	Контрастность	对比度
+Controls	Steuerung	Controles	Commandes	Controlli	コントロール	Controles	Управление	控制
+Converting needs ffmpeg, which wasn't found on this Mac	Zum Konvertieren wird ffmpeg benötigt, das auf diesem Mac nicht gefunden wurde	Convertir necesita ffmpeg, que no se encontró en este Mac	La conversion nécessite ffmpeg, introuvable sur ce Mac	La conversione richiede ffmpeg, non trovato su questo Mac	変換にはffmpegが必要ですが、このMacに見つかりません	A conversão precisa do ffmpeg, que não foi encontrado neste Mac	Для конвертации нужен ffmpeg, но он не найден на этом Mac	转换需要 ffmpeg，但在这台 Mac 上未找到
+Copy All	Alles kopieren	Copiar todo	Tout copier	Copia tutto	すべてコピー	Copiar tudo	Копировать всё	全部拷贝
+Copy Path	Pfad kopieren	Copiar ruta	Copier le chemin	Copia percorso	パスをコピー	Copiar caminho	Копировать путь	拷贝路径
+Copy address	Adresse kopieren	Copiar dirección	Copier l'adresse	Copia indirizzo	アドレスをコピー	Copiar endereço	Копировать адрес	拷贝地址
+Couldn't check for updates	Updates konnten nicht geprüft werden	No se pudieron buscar actualizaciones	Impossible de rechercher les mises à jour	Impossibile controllare gli aggiornamenti	アップデートを確認できませんでした	Não foi possível verificar atualizações	Не удалось проверить обновления	无法检查更新
+Create playlist	Wiedergabeliste erstellen	Crear lista	Créer une liste de lecture	Crea playlist	プレイリストを作成	Criar lista	Создать плейлист	创建播放列表
+Crop	Zuschneiden	Recortar	Rogner	Ritaglia	切り取り	Cortar	Обрезка	裁剪
+Crossfeed	Crossfeed	Crossfeed	Crossfeed	Crossfeed	クロスフィード	Crossfeed	Кроссфид	串扰馈送
+Current screen	Aktueller Bildschirm	Pantalla actual	Écran actuel	Schermo attuale	現在の画面	Tela atual	Текущий экран	当前屏幕
+Custom	Eigene	Personalizado	Personnalisé	Personalizzato	カスタム	Personalizado	Свой	自定义
+Custom aspect ratios	Eigene Seitenverhältnisse	Relaciones de aspecto personalizadas	Formats d'image personnalisés	Proporzioni personalizzate	カスタムアスペクト比	Proporções personalizadas	Свои соотношения сторон	自定义宽高比
+Custom crop ratios	Eigene Zuschnittverhältnisse	Recortes personalizados	Rognages personnalisés	Ritagli personalizzati	カスタム切り取り比率	Cortes personalizados	Свои пропорции обрезки	自定义裁剪比例
+Cyan	Cyan	Cian	Cyan	Ciano	シアン	Ciano	Голубой	青色
+Cycle Audio Track	Audiospur wechseln	Cambiar pista de audio	Changer de piste audio	Cambia traccia audio	オーディオトラックを切り替え	Alternar faixa de áudio	Сменить аудиодорожку	切换音轨
+Cycle Subtitle Track	Untertitelspur wechseln	Cambiar pista de subtítulos	Changer de piste de sous-titres	Cambia traccia sottotitoli	字幕トラックを切り替え	Alternar faixa de legenda	Сменить дорожку субтитров	切换字幕轨
+Daemon	Dienst	Servicio	Démon	Demone	デーモン	Serviço	Демон	守护进程
+Damp	Dämpfung	Amortiguación	Amortissement	Smorzamento	ダンプ	Amortecimento	Затухание	阻尼
+Dance	Dance	Dance	Dance	Dance	ダンス	Dance	Танцевальная	舞曲
+Dark	Dunkel	Oscuro	Sombre	Scuro	ダーク	Escuro	Тёмная	深色
+Dec	Dez.	dic	déc.	dic	12月	dez	дек	12月
+Decoder	Decoder	Decodificador	Décodeur	Decodificatore	デコーダ	Decodificador	Декодер	解码器
+Decoding	Dekodierung	Decodificación	Décodage	Decodifica	デコード	Decodificação	Декодирование	解码
+Decoding threads	Dekodierungs-Threads	Hilos de decodificación	Fils de décodage	Thread di decodifica	デコードスレッド	Threads de decodificação	Потоки декодирования	解码线程
+Decrease Volume	Leiser	Bajar volumen	Baisser le volume	Abbassa volume	音量を下げる	Diminuir volume	Уменьшить громкость	降低音量
+Default	Standard	Predeterminado	Par défaut	Predefinito	デフォルト	Padrão	По умолчанию	默认
+Default Preset	Standardvorgabe	Ajuste predeterminado	Préréglage par défaut	Preset predefinito	デフォルトのプリセット	Predefinição padrão	Набор по умолчанию	默认预设
+Default audio track	Standard-Audiospur	Pista de audio predeterminada	Piste audio par défaut	Traccia audio predefinita	デフォルトのオーディオトラック	Faixa de áudio padrão	Аудиодорожка по умолчанию	默认音轨
+Default optical drive	Standard-Laufwerk	Unidad óptica predeterminada	Lecteur optique par défaut	Unità ottica predefinita	デフォルトの光学ドライブ	Unidade óptica padrão	Оптический привод по умолчанию	默认光驱
+Default playback speed	Standard-Wiedergabegeschwindigkeit	Velocidad de reproducción predeterminada	Vitesse de lecture par défaut	Velocità di riproduzione predefinita	デフォルトの再生速度	Velocidade de reprodução padrão	Скорость воспроизведения по умолчанию	默认播放速度
+Default subtitle track	Standard-Untertitelspur	Pista de subtítulos predeterminada	Piste de sous-titres par défaut	Traccia sottotitoli predefinita	デフォルトの字幕トラック	Faixa de legenda padrão	Дорожка субтитров по умолчанию	默认字幕轨
+Defaults	Standards	Predeterminados	Valeurs par défaut	Predefiniti	デフォルト	Padrões	По умолчанию	默认值
+Deinterlace	Deinterlacing	Desentrelazar	Désentrelacer	Deinterlaccia	インターレース解除	Desentrelaçar	Устранение чересстрочности	去隔行
+Deinterlacing	Deinterlacing	Desentrelazado	Désentrelacement	Deinterlacciamento	インターレース解除	Desentrelaçamento	Устранение чересстрочности	去隔行
+Delay	Verzögerung	Retraso	Décalage	Ritardo	遅延	Atraso	Задержка	延迟
+Delay Subtitles	Untertitel verzögern	Retrasar subtítulos	Retarder les sous-titres	Ritarda sottotitoli	字幕を遅らせる	Atrasar legendas	Задержать субтитры	延后字幕
+Delay Time	Verzögerungszeit	Tiempo de retraso	Durée du retard	Tempo di ritardo	遅延時間	Tempo de atraso	Время задержки	延迟时间
+Delete	Löschen	Eliminar	Supprimer	Elimina	削除	Excluir	Удалить	删除
+Designed by JUXTOPPOSED	Gestaltet von JUXTOPPOSED	Diseñado por JUXTOPPOSED	Conçu par JUXTOPPOSED	Progettato da JUXTOPPOSED	デザイン: JUXTOPPOSED	Design por JUXTOPPOSED	Дизайн: JUXTOPPOSED	设计：JUXTOPPOSED
+Desktop	Schreibtisch	Escritorio	Bureau	Scrivania	デスクトップ	Mesa	Рабочий стол	桌面
+Developer	Entwickler	Desarrollador	Développeur	Sviluppatore	開発者	Desenvolvedor	Разработчик	开发者
+Developer Options	Entwickleroptionen	Opciones de desarrollador	Options pour les développeurs	Opzioni sviluppatore	開発者オプション	Opções do desenvolvedor	Параметры разработчика	开发者选项
+Developer mode	Entwicklermodus	Modo desarrollador	Mode développeur	Modalità sviluppatore	開発者モード	Modo desenvolvedor	Режим разработчика	开发者模式
+Diagnostics	Diagnose	Diagnóstico	Diagnostic	Diagnostica	診断	Diagnóstico	Диагностика	诊断
+Disable	Deaktivieren	Desactivar	Désactiver	Disattiva	無効にする	Desativar	Отключить	停用
+Disabled	Deaktiviert	Desactivado	Désactivé	Disattivato	無効	Desativado	Отключено	已停用
+Disc Number Ascending	Disc-Nummer aufsteigend	Número de disco ascendente	Numéro de disque croissant	Numero disco crescente	ディスク番号（昇順）	Número do disco crescente	Номер диска по возрастанию	光盘编号升序
+Disc Number Descending	Disc-Nummer absteigend	Número de disco descendente	Numéro de disque décroissant	Numero disco decrescente	ディスク番号（降順）	Número do disco decrescente	Номер диска по убыванию	光盘编号降序
+Discover cast devices	Übertragungsgeräte suchen	Buscar dispositivos de envío	Rechercher les appareils de diffusion	Cerca dispositivi di trasmissione	キャストデバイスを検出	Descobrir dispositivos de transmissão	Искать устройства для трансляции	发现投放设备
+Discs	Discs	Discos	Disques	Dischi	ディスク	Discos	Диски	光盘
+Divider	Trennlinie	Divisor	Séparateur	Divisore	区切り線	Divisor	Разделитель	分隔线
+Double Size	Doppelte Größe	Tamaño doble	Taille double	Dimensione doppia	2倍サイズ	Tamanho duplo	Двойной размер	两倍大小
+Double click on the video	Doppelklick auf das Video	Doble clic en el vídeo	Double-clic sur la vidéo	Doppio clic sul video	ビデオをダブルクリック	Clique duplo no vídeo	Двойной щелчок по видео	双击视频
+Double size	Doppelte Größe	Tamaño doble	Taille double	Dimensione doppia	2倍サイズ	Tamanho duplo	Двойной размер	两倍大小
+Drag files into the box or click here to select files.	Ziehe Dateien in das Feld oder klicke hier, um Dateien auszuwählen.	Arrastra archivos al recuadro o haz clic aquí para seleccionarlos.	Glissez des fichiers dans la zone ou cliquez ici pour en sélectionner.	Trascina i file nel riquadro o fai clic qui per selezionarli.	ファイルをボックスにドラッグするか、ここをクリックして選択します。	Arraste arquivos para a caixa ou clique aqui para selecioná-los.	Перетащите файлы в поле или нажмите здесь, чтобы выбрать их.	将文件拖到框中，或点按此处选择文件。
+Drag items around and out of the box below to re-order them. Drag items into the box to remove them from the player.	Ziehe Elemente aus dem Feld unten, um sie neu anzuordnen. Ziehe sie in das Feld, um sie aus dem Player zu entfernen.	Arrastra elementos fuera del recuadro para reordenarlos. Arrástralos al recuadro para quitarlos del reproductor.	Faites glisser les éléments hors de la zone pour les réorganiser. Glissez-les dans la zone pour les retirer du lecteur.	Trascina gli elementi fuori dal riquadro per riordinarli. Trascinali nel riquadro per rimuoverli dal lettore.	下のボックスから項目をドラッグして並べ替えます。ボックスにドラッグするとプレーヤーから削除されます。	Arraste itens para fora da caixa para reordená-los. Arraste-os para a caixa para removê-los do player.	Перетаскивайте элементы из поля ниже, чтобы изменить порядок. Перетащите в поле, чтобы убрать их из плеера.	将项目拖出下方的框以重新排序。拖入框中可将其从播放器移除。
+Drop Media here	Medien hier ablegen	Suelta los medios aquí	Déposez les médias ici	Rilascia qui i media	ここにメディアをドロップ	Solte a mídia aqui	Перетащите медиа сюда	将媒体拖到此处
+Drop frames when the system can't keep up	Bilder auslassen, wenn das System nicht mithält	Descartar fotogramas si el sistema no da abasto	Ignorer des images si le système ne suit pas	Salta fotogrammi se il sistema non regge	システムが追いつかないときはフレームを落とす	Descartar quadros quando o sistema não acompanha	Пропускать кадры, если система не успевает	系统跟不上时丢帧
+Drop media here	Medien hier ablegen	Suelta los medios aquí	Déposez les médias ici	Rilascia qui i media	ここにメディアをドロップ	Solte a mídia aqui	Перетащите медиа сюда	将媒体拖到此处
+Drop to add and play	Ablegen zum Hinzufügen und Abspielen	Suelta para añadir y reproducir	Déposez pour ajouter et lire	Rilascia per aggiungere e riprodurre	ドロップして追加・再生	Solte para adicionar e reproduzir	Отпустите, чтобы добавить и воспроизвести	拖放以添加并播放
+Dry	Trocken	Seco	Sec	Secco	ドライ	Seco	Сухой	干声
+Dry Mix	Trockenanteil	Mezcla seca	Mixage sec	Mix secco	ドライミックス	Mix seco	Сухой микс	干声混合
+Duration	Dauer	Duración	Durée	Durata	長さ	Duração	Длительность	时长
+Duration factor	Dauerfaktor	Factor de duración	Facteur de durée	Fattore di durata	表示時間の倍率	Fator de duração	Коэффициент длительности	时长系数
+Dutch	Niederländisch	Neerlandés	Néerlandais	Olandese	オランダ語	Holandês	Нидерландский	荷兰语
+Edge	Kante	Borde	Bord	Bordo	エッジ	Borda	Край	边缘
+Edit Audio Tracks	Audiospuren bearbeiten	Editar pistas de audio	Modifier les pistes audio	Modifica tracce audio	オーディオトラックを編集	Editar faixas de áudio	Изменить аудиодорожки	编辑音轨
+Edit Keyboard Shortcuts	Tastenkürzel bearbeiten	Editar atajos de teclado	Modifier les raccourcis clavier	Modifica scorciatoie da tastiera	キーボードショートカットを編集	Editar atalhos de teclado	Изменить сочетания клавиш	编辑键盘快捷键
+Edit Subtitle Tracks	Untertitelspuren bearbeiten	Editar pistas de subtítulos	Modifier les pistes de sous-titres	Modifica tracce sottotitoli	字幕トラックを編集	Editar faixas de legenda	Изменить дорожки субтитров	编辑字幕轨
+Effects	Effekte	Efectos	Effets	Effetti	エフェクト	Efeitos	Эффекты	效果
+Enable	Aktivieren	Activar	Activer	Attiva	有効にする	Ativar	Включить	启用
+Enable audio	Audio aktivieren	Activar audio	Activer l'audio	Attiva audio	オーディオを有効にする	Ativar áudio	Включить звук	启用音频
+Enable subtitles	Untertitel aktivieren	Activar subtítulos	Activer les sous-titres	Attiva sottotitoli	字幕を有効にする	Ativar legendas	Включить субтитры	启用字幕
+Enable video	Video aktivieren	Activar vídeo	Activer la vidéo	Attiva video	ビデオを有効にする	Ativar vídeo	Включить видео	启用视频
+Encoder	Encoder	Codificador	Encodeur	Codificatore	エンコーダ	Codificador	Кодировщик	编码器
+Encoding preset	Kodierungsvorgabe	Ajuste de codificación	Préréglage d'encodage	Preset di codifica	エンコードのプリセット	Predefinição de codificação	Набор кодирования	编码预设
+End of current item	Ende des aktuellen Titels	Fin del elemento actual	Fin de l'élément en cours	Fine dell'elemento corrente	現在の項目の終わり	Fim do item atual	Конец текущего элемента	当前项目结束
+Enter Fullscreen	Vollbild aktivieren	Entrar en pantalla completa	Passer en plein écran	Attiva schermo intero	フルスクリーンにする	Entrar em tela cheia	Во весь экран	进入全屏幕
+Equalizer	Equalizer	Ecualizador	Égaliseur	Equalizzatore	イコライザ	Equalizador	Эквалайзер	均衡器
+Equalizer & Effects	Equalizer & Effekte	Ecualizador y efectos	Égaliseur et effets	Equalizzatore ed effetti	イコライザとエフェクト	Equalizador e efeitos	Эквалайзер и эффекты	均衡器与效果
+Equalizer preset	Equalizer-Vorgabe	Ajuste del ecualizador	Préréglage d'égaliseur	Preset equalizzatore	イコライザのプリセット	Predefinição do equalizador	Набор эквалайзера	均衡器预设
+Errors and warnings	Fehler und Warnungen	Errores y advertencias	Erreurs et avertissements	Errori e avvisi	エラーと警告	Erros e avisos	Ошибки и предупреждения	错误与警告
+Errors only	Nur Fehler	Solo errores	Erreurs uniquement	Solo errori	エラーのみ	Somente erros	Только ошибки	仅错误
+Essential	Wesentlich	Esencial	Essentiel	Essenziale	基本	Essencial	Основное	基本
+Every setting goes back to its default. Your library, playlists and keyboard shortcuts are kept.	Alle Einstellungen werden auf den Standard zurückgesetzt. Mediathek, Wiedergabelisten und Tastenkürzel bleiben erhalten.	Todos los ajustes vuelven a su valor predeterminado. Se conservan tu biblioteca, listas y atajos.	Tous les réglages reviennent à leur valeur par défaut. Votre bibliothèque, vos listes et vos raccourcis sont conservés.	Ogni impostazione torna al valore predefinito. Libreria, playlist e scorciatoie vengono mantenute.	すべての設定がデフォルトに戻ります。ライブラリ、プレイリスト、キーボードショートカットは保持されます。	Todas as configurações voltam ao padrão. Sua biblioteca, listas e atalhos são mantidos.	Все настройки вернутся к значениям по умолчанию. Медиатека, плейлисты и сочетания клавиш сохранятся.	所有设置都将恢复默认值。你的媒体库、播放列表和键盘快捷键会保留。
+Everything (debug)	Alles (Debug)	Todo (depuración)	Tout (débogage)	Tutto (debug)	すべて（デバッグ）	Tudo (depuração)	Всё (отладка)	全部（调试）
+Exact title	Genauer Titel	Título exacto	Titre exact	Titolo esatto	完全一致のタイトル	Título exato	Точное название	完全匹配标题
+Exit Fullscreen	Vollbild beenden	Salir de pantalla completa	Quitter le plein écran	Esci da schermo intero	フルスクリーンを終了	Sair da tela cheia	Выйти из полноэкранного режима	退出全屏幕
+Exit fullscreen / close dialog	Vollbild beenden / Dialog schließen	Salir de pantalla completa / cerrar diálogo	Quitter le plein écran / fermer la fenêtre	Esci da schermo intero / chiudi finestra	フルスクリーン終了 / ダイアログを閉じる	Sair da tela cheia / fechar diálogo	Выйти из полноэкранного режима / закрыть окно	退出全屏幕 / 关闭对话框
+Expand Settings	Einstellungen ausklappen	Ampliar ajustes	Développer les réglages	Espandi impostazioni	設定を展開	Expandir configurações	Развернуть настройки	展开设置
+Export Playlist	Wiedergabeliste exportieren	Exportar lista	Exporter la liste de lecture	Esporta playlist	プレイリストを書き出す	Exportar lista	Экспортировать плейлист	导出播放列表
+Extensions	Erweiterungen	Extensiones	Extensions	Estensioni	拡張機能	Extensões	Расширения	扩展
+Fast	Schnell	Rápido	Rapide	Veloce	高速	Rápido	Быстро	快速
+Faster	Schneller	Más rápido	Plus rapide	Più veloce	速く	Mais rápido	Быстрее	加快
+Favorite	Favorit	Favorito	Favori	Preferito	お気に入り	Favorito	Избранное	收藏
+Feb	Feb.	feb	févr.	feb	2月	fev	фев	2月
+Feedback Gain	Rückkopplung	Ganancia de realimentación	Gain de rétroaction	Guadagno feedback	フィードバックゲイン	Ganho de realimentação	Обратная связь	反馈增益
+Fetch titles and artwork	Titel und Cover laden	Obtener títulos e ilustraciones	Récupérer titres et pochettes	Recupera titoli e copertine	タイトルとアートワークを取得	Buscar títulos e capas	Загружать названия и обложки	获取标题和插图
+Fetch titles and cover art from the internet	Titel und Cover aus dem Internet laden	Obtener títulos y portadas de internet	Récupérer titres et pochettes sur Internet	Recupera titoli e copertine da Internet	タイトルとカバーアートをインターネットから取得	Buscar títulos e capas na internet	Загружать названия и обложки из интернета	从互联网获取标题和封面
+File	Ablage	Archivo	Fichier	File	ファイル	Arquivo	Файл	文件
+File Name	Dateiname	Nombre de archivo	Nom du fichier	Nome file	ファイル名	Nome do arquivo	Имя файла	文件名
+File name matching	Dateinamenabgleich	Coincidencia de nombre	Correspondance du nom	Corrispondenza nome file	ファイル名の一致	Correspondência de nome	Совпадение имени файла	文件名匹配
+File name prefix	Dateinamenpräfix	Prefijo del nombre	Préfixe du nom	Prefisso nome file	ファイル名の接頭辞	Prefixo do nome	Префикс имени файла	文件名前缀
+File size	Dateigröße	Tamaño del archivo	Taille du fichier	Dimensione file	ファイルサイズ	Tamanho do arquivo	Размер файла	文件大小
+Files & Discs	Dateien & Discs	Archivos y discos	Fichiers et disques	File e dischi	ファイルとディスク	Arquivos e discos	Файлы и диски	文件与光盘
+Film	Film	Película	Film	Film	フィルム	Filme	Фильм	电影
+Film Grain Variance	Filmkorn-Varianz	Varianza del grano	Variance du grain	Varianza grana	フィルムグレインの分散	Variação de granulação	Дисперсия зерна	胶片颗粒方差
+Find more extensions	Weitere Erweiterungen finden	Buscar más extensiones	Trouver d'autres extensions	Trova altre estensioni	他の拡張機能を探す	Encontrar mais extensões	Найти другие расширения	查找更多扩展
+Find the full list in the menu.	Die vollständige Liste findest du im Menü.	Encontrarás la lista completa en el menú.	La liste complète se trouve dans le menu.	L'elenco completo è nel menu.	一覧はメニューにあります。	A lista completa está no menu.	Полный список — в меню.	完整列表请见菜单。
+Finish	Fertig	Terminar	Terminer	Fine	完了	Concluir	Готово	完成
+First track	Erste Spur	Primera pista	Première piste	Prima traccia	最初のトラック	Primeira faixa	Первая дорожка	第一条轨道
+Fit	Einpassen	Ajustar	Ajuster	Adatta	フィット	Ajustar	Вписать	适应
+Fit to Screen	An Bildschirm anpassen	Ajustar a la pantalla	Ajuster à l'écran	Adatta allo schermo	画面に合わせる	Ajustar à tela	По размеру экрана	适应屏幕
+Fit to screen	An Bildschirm anpassen	Ajustar a la pantalla	Ajuster à l'écran	Adatta allo schermo	画面に合わせる	Ajustar à tela	По размеру экрана	适应屏幕
+Fit to window	An Fenster anpassen	Ajustar a la ventana	Ajuster à la fenêtre	Adatta alla finestra	ウインドウに合わせる	Ajustar à janela	По размеру окна	适应窗口
+Flat	Flach	Plano	Plat	Piatto	フラット	Plano	Ровный	平直
+Flip horizontally	Horizontal spiegeln	Voltear horizontalmente	Retourner horizontalement	Capovolgi orizzontalmente	左右反転	Inverter horizontalmente	Отразить по горизонтали	水平翻转
+Flip vertically	Vertikal spiegeln	Voltear verticalmente	Retourner verticalement	Capovolgi verticalmente	上下反転	Inverter verticalmente	Отразить по вертикали	垂直翻转
+Float on Top	Im Vordergrund	Flotar encima	Toujours au premier plan	Sempre in primo piano	最前面に表示	Flutuar no topo	Поверх других окон	浮动在最前
+Folder Name	Ordnername	Nombre de la carpeta	Nom du dossier	Nome cartella	フォルダ名	Nome da pasta	Имя папки	文件夹名称
+Font	Schrift	Fuente	Police	Font	フォント	Fonte	Шрифт	字体
+Font size	Schriftgröße	Tamaño de fuente	Taille de police	Dimensione font	フォントサイズ	Tamanho da fonte	Размер шрифта	字号
+Format	Format	Formato	Format	Formato	フォーマット	Formato	Формат	格式
+Formatting	Formatierung	Formato	Mise en forme	Formattazione	書式	Formatação	Оформление	格式
+Forward 10s	10 s vor	Adelante 10 s	Avancer 10 s	Avanti 10 s	10秒進む	Avançar 10 s	Вперёд 10 с	前进 10 秒
+Forward 15s	15 s vor	Adelante 15 s	Avancer 15 s	Avanti 15 s	15秒進む	Avançar 15 s	Вперёд 15 с	前进 15 秒
+Forward\n10s	10 s\nvor	Adelante\n10 s	Avancer\n10 s	Avanti\n10 s	10秒\n進む	Avançar\n10 s	Вперёд\n10 с	前进\n10 秒
+Forward\n15s	15 s\nvor	Adelante\n15 s	Avancer\n15 s	Avanti\n15 s	15秒\n進む	Avançar\n15 s	Вперёд\n15 с	前进\n15 秒
+Frames	Bilder	Fotogramas	Images	Fotogrammi	フレーム	Quadros	Кадры	帧
+Framing	Bildausschnitt	Encuadre	Cadrage	Inquadratura	フレーミング	Enquadramento	Кадрирование	取景
+French	Französisch	Francés	Français	Francese	フランス語	Francês	Французский	法语
+Frequently Visited Folders	Häufig besuchte Ordner	Carpetas visitadas con frecuencia	Dossiers fréquemment visités	Cartelle visitate spesso	よく使うフォルダ	Pastas mais visitadas	Часто посещаемые папки	常用文件夹
+From Computer	Vom Computer	Desde el ordenador	Depuis l'ordinateur	Dal computer	コンピュータから	Do computador	С компьютера	从电脑
+From OpenSubtitles	Von OpenSubtitles	Desde OpenSubtitles	Depuis OpenSubtitles	Da OpenSubtitles	OpenSubtitlesから	Do OpenSubtitles	С OpenSubtitles	从 OpenSubtitles
+From the file only	Nur aus der Datei	Solo del archivo	Du fichier uniquement	Solo dal file	ファイルからのみ	Somente do arquivo	Только из файла	仅从文件
+From the internet too	Auch aus dem Internet	También de internet	Également depuis Internet	Anche da Internet	インターネットからも	Também da internet	Также из интернета	也从互联网
+Full bass	Volle Bässe	Graves máximos	Basses à fond	Bassi pieni	低音強調	Graves cheios	Мощный бас	重低音
+Full bass & treble	Volle Bässe & Höhen	Graves y agudos máximos	Basses et aigus à fond	Bassi e alti pieni	低音・高音強調	Graves e agudos cheios	Бас и высокие	重低音与高音
+Full bass and treble	Volle Bässe und Höhen	Graves y agudos máximos	Basses et aigus à fond	Bassi e alti pieni	低音・高音強調	Graves e agudos cheios	Бас и высокие	重低音与高音
+Full treble	Volle Höhen	Agudos máximos	Aigus à fond	Alti pieni	高音強調	Agudos cheios	Высокие	高音
+Fullscreen	Vollbild	Pantalla completa	Plein écran	Schermo intero	フルスクリーン	Tela cheia	Полный экран	全屏幕
+Gamma	Gamma	Gamma	Gamma	Gamma	ガンマ	Gama	Гамма	伽马
+General	Allgemein	General	Général	Generale	一般	Geral	Общие	通用
+German	Deutsch	Alemán	Allemand	Tedesco	ドイツ語	Alemão	Немецкий	德语
+Give Velic real-time priority	Velic Echtzeitpriorität geben	Dar prioridad en tiempo real a Velic	Donner la priorité temps réel à Velic	Dai a Velic priorità in tempo reale	Velicにリアルタイム優先度を与える	Dar prioridade em tempo real ao Velic	Дать Velic приоритет реального времени	给予 Velic 实时优先级
+Global Hotkey	Globales Tastenkürzel	Atajo global	Raccourci global	Scorciatoia globale	グローバルホットキー	Atalho global	Глобальная клавиша	全局快捷键
+Global Settings	Globale Einstellungen	Ajustes globales	Réglages globaux	Impostazioni globali	全体設定	Configurações globais	Общие настройки	全局设置
+Go	Los	Ir	OK	Vai	移動	Ir	Перейти	前往
+Go Home	Zur Startseite	Ir al inicio	Aller à l'accueil	Vai alla home	ホームへ	Ir ao início	На главную	返回主页
+Go to Source	Zur Quelle	Ir al origen	Aller à la source	Vai alla sorgente	ソースへ移動	Ir para a origem	К источнику	转到来源
+Go to time (mm:ss or hh:mm:ss)	Gehe zu Zeit (mm:ss oder hh:mm:ss)	Ir al tiempo (mm:ss o hh:mm:ss)	Aller au temps (mm:ss ou hh:mm:ss)	Vai al tempo (mm:ss o hh:mm:ss)	移動先の時間（mm:ss または hh:mm:ss）	Ir para o tempo (mm:ss ou hh:mm:ss)	Перейти ко времени (мм:сс или чч:мм:сс)	跳到时间（mm:ss 或 hh:mm:ss）
+Gradient	Verlauf	Degradado	Dégradé	Gradiente	グラデーション	Gradiente	Градиент	渐变
+Grain	Körnung	Grano	Grain	Grana	グレイン	Granulação	Зерно	颗粒
+Green	Grün	Verde	Vert	Verde	緑	Verde	Зелёный	绿色
+Grid View	Rasteransicht	Vista en cuadrícula	Vue en grille	Vista a griglia	グリッド表示	Grade	Сетка	网格视图
+HDR tone mapping off	HDR-Tonemapping aus	Mapeo de tonos HDR desactivado	Mappage des tons HDR désactivé	Tone mapping HDR disattivato	HDRトーンマッピング オフ	Mapeamento de tons HDR desligado	Тональная компрессия HDR выкл.	HDR 色调映射关闭
+HDR tone mapping on	HDR-Tonemapping an	Mapeo de tonos HDR activado	Mappage des tons HDR activé	Tone mapping HDR attivato	HDRトーンマッピング オン	Mapeamento de tons HDR ligado	Тональная компрессия HDR вкл.	HDR 色调映射开启
+HTTP proxy	HTTP-Proxy	Proxy HTTP	Proxy HTTP	Proxy HTTP	HTTPプロキシ	Proxy HTTP	HTTP-прокси	HTTP 代理
+HTTP proxy password	HTTP-Proxy-Passwort	Contraseña del proxy HTTP	Mot de passe du proxy HTTP	Password proxy HTTP	HTTPプロキシのパスワード	Senha do proxy HTTP	Пароль HTTP-прокси	HTTP 代理密码
+Half Size	Halbe Größe	Mitad de tamaño	Demi-taille	Metà dimensione	半分のサイズ	Metade do tamanho	Половинный размер	一半大小
+Half size	Halbe Größe	Mitad de tamaño	Demi-taille	Metà dimensione	半分のサイズ	Metade do tamanho	Половинный размер	一半大小
+Hardware-accelerated decoding	Hardwarebeschleunigte Dekodierung	Decodificación por hardware	Décodage matériel	Decodifica hardware	ハードウェアデコード	Decodificação por hardware	Аппаратное декодирование	硬件加速解码
+Headphone virtualization	Kopfhörer-Virtualisierung	Virtualización para auriculares	Virtualisation pour casque	Virtualizzazione cuffie	ヘッドフォン仮想化	Virtualização para fones	Виртуализация для наушников	耳机虚拟化
+Headphones	Kopfhörer	Auriculares	Casque	Cuffie	ヘッドフォン	Fones de ouvido	Наушники	耳机
+Help	Hilfe	Ayuda	Aide	Aiuto	ヘルプ	Ajuda	Справка	帮助
+Hide Others	Andere ausblenden	Ocultar otros	Masquer les autres	Nascondi altre	ほかを隠す	Ocultar outros	Скрыть остальные	隐藏其他
+Hide Queue	Warteschlange ausblenden	Ocultar cola	Masquer la file d'attente	Nascondi coda	キューを隠す	Ocultar fila	Скрыть очередь	隐藏队列
+Hide Velic	Velic ausblenden	Ocultar Velic	Masquer Velic	Nascondi Velic	Velicを隠す	Ocultar Velic	Скрыть Velic	隐藏 Velic
+Hide after	Ausblenden nach	Ocultar tras	Masquer après	Nascondi dopo	隠すまでの時間	Ocultar após	Скрывать через	隐藏延迟
+High	Hoch	Alta	Élevée	Alta	高	Alta	Высокое	高
+Highest	Höchste	Máxima	Maximale	Massima	最高	Máxima	Наивысшее	最高
+Hindi	Hindi	Hindi	Hindi	Hindi	ヒンディー語	Hindi	Хинди	印地语
+History	Verlauf	Historial	Historique	Cronologia	履歴	Histórico	История	历史记录
+History cleared	Verlauf gelöscht	Historial borrado	Historique effacé	Cronologia cancellata	履歴を消去しました	Histórico limpo	История очищена	已清除历史记录
+Horizontal scroll	Horizontal scrollen	Desplazamiento horizontal	Défilement horizontal	Scorrimento orizzontale	横スクロール	Rolagem horizontal	Горизонтальная прокрутка	水平滚动
+Hotkey	Tastenkürzel	Atajo	Raccourci	Scorciatoia	ホットキー	Atalho	Клавиша	快捷键
+Hue	Farbton	Tono	Teinte	Tonalità	色相	Matiz	Оттенок	色调
+Image	Bild	Imagen	Image	Immagine	画像	Imagem	Изображение	图像
+In fullscreen only	Nur im Vollbild	Solo en pantalla completa	En plein écran uniquement	Solo a schermo intero	フルスクリーン時のみ	Somente em tela cheia	Только в полноэкранном режиме	仅全屏幕时
+Include audio	Audio einschließen	Incluir audio	Inclure l'audio	Includi audio	オーディオを含める	Incluir áudio	Включать звук	包含音频
+Include debug messages in the system log	Debug-Meldungen ins Systemprotokoll schreiben	Incluir mensajes de depuración en el registro del sistema	Inclure les messages de débogage dans le journal système	Includi messaggi di debug nel registro di sistema	システムログにデバッグメッセージを含める	Incluir mensagens de depuração no log do sistema	Записывать отладочные сообщения в системный журнал	在系统日志中包含调试信息
+Include subfolders	Unterordner einschließen	Incluir subcarpetas	Inclure les sous-dossiers	Includi sottocartelle	サブフォルダを含める	Incluir subpastas	Включать вложенные папки	包含子文件夹
+Include video	Video einschließen	Incluir vídeo	Inclure la vidéo	Includi video	ビデオを含める	Incluir vídeo	Включать видео	包含视频
+Increase / Decrease Volume	Lauter / Leiser	Subir / bajar volumen	Augmenter / baisser le volume	Alza / abbassa volume	音量を上げる / 下げる	Aumentar / diminuir volume	Громче / тише	增大 / 降低音量
+Increase Volume	Lauter	Subir volumen	Augmenter le volume	Alza volume	音量を上げる	Aumentar volume	Увеличить громкость	增大音量
+Info	Info	Información	Infos	Info	情報	Info	Информация	信息
+Interface	Oberfläche	Interfaz	Interface	Interfaccia	インターフェイス	Interface	Интерфейс	界面
+Interface Settings	Oberflächeneinstellungen	Ajustes de la interfaz	Réglages de l'interface	Impostazioni interfaccia	インターフェイス設定	Configurações da interface	Настройки интерфейса	界面设置
+Interface hidden	Oberfläche ausgeblendet	Interfaz oculta	Interface masquée	Interfaccia nascosta	インターフェイスを隠しました	Interface oculta	Интерфейс скрыт	界面已隐藏
+Interface language	Sprache der Oberfläche	Idioma de la interfaz	Langue de l'interface	Lingua dell'interfaccia	インターフェイスの言語	Idioma da interface	Язык интерфейса	界面语言
+Interface shown	Oberfläche eingeblendet	Interfaz visible	Interface affichée	Interfaccia visibile	インターフェイスを表示しました	Interface visível	Интерфейс показан	界面已显示
+Italian	Italienisch	Italiano	Italien	Italiano	イタリア語	Italiano	Итальянский	意大利语
+Jan	Jan.	ene	janv.	gen	1月	jan	янв	1月
+Japanese	Japanisch	Japonés	Japonais	Giapponese	日本語	Japonês	Японский	日语
+Jul	Juli	jul	juil.	lug	7月	jul	июл	7月
+Jump Backward	Zurückspringen	Saltar atrás	Reculer	Salta indietro	後方にジャンプ	Pular para trás	Перейти назад	向后跳转
+Jump Forward	Vorspringen	Saltar adelante	Avancer	Salta avanti	前方にジャンプ	Pular para frente	Перейти вперёд	向前跳转
+Jump back 10 s	10 s zurückspringen	Retroceder 10 s	Reculer de 10 s	Indietro di 10 s	10秒戻る	Voltar 10 s	Назад на 10 с	后退 10 秒
+Jump forward 10 s	10 s vorspringen	Avanzar 10 s	Avancer de 10 s	Avanti di 10 s	10秒進む	Avançar 10 s	Вперёд на 10 с	前进 10 秒
+Jump to Time	Zu Zeit springen	Ir al tiempo	Aller au temps	Vai al tempo	時間を指定してジャンプ	Ir para o tempo	Перейти ко времени	跳到时间
+Jump to Time…	Zu Zeit springen …	Ir al tiempo…	Aller au temps…	Vai al tempo…	時間を指定してジャンプ…	Ir para o tempo…	Перейти ко времени…	跳到时间…
+Jun	Juni	jun	juin	giu	6月	jun	июн	6月
+Karaoke	Karaoke	Karaoke	Karaoké	Karaoke	カラオケ	Karaokê	Караоке	卡拉 OK
+Keep window above other windows	Fenster über anderen Fenstern halten	Mantener la ventana sobre las demás	Garder la fenêtre au-dessus des autres	Mantieni la finestra sopra le altre	ウインドウを常に手前に表示	Manter a janela acima das outras	Держать окно поверх других	窗口保持在其他窗口之上
+Knee Radius	Knie-Radius	Radio de rodilla	Rayon du coude	Raggio ginocchio	ニー半径	Raio do joelho	Радиус перегиба	拐点半径
+Korean	Koreanisch	Coreano	Coréen	Coreano	韓国語	Coreano	Корейский	韩语
+Large	Groß	Grande	Grand	Grande	大	Grande	Крупный	大
+Large hall	Großer Saal	Sala grande	Grande salle	Sala grande	大ホール	Salão grande	Большой зал	大厅
+Larger	Größer	Más grande	Plus grand	Più grande	さらに大	Maior	Крупнее	更大
+Learn the basic keyboard shortcuts.	Lerne die wichtigsten Tastenkürzel.	Aprende los atajos de teclado básicos.	Découvrez les raccourcis clavier de base.	Impara le scorciatoie da tastiera di base.	基本的なキーボードショートカットを覚えましょう。	Aprenda os atalhos de teclado básicos.	Изучите основные сочетания клавиш.	了解基本键盘快捷键。
+Left	Links	Izquierda	Gauche	Sinistra	左	Esquerda	Слева	左
+Library	Mediathek	Biblioteca	Bibliothèque	Libreria	ライブラリ	Biblioteca	Медиатека	媒体库
+Licence	Lizenz	Licencia	Licence	Licenza	ライセンス	Licença	Лицензия	许可证
+Light	Hell	Claro	Clair	Chiaro	ライト	Claro	Светлая	浅色
+Line	Linie	Línea	Ligne	Linea	線	Linha	Линия	线条
+Linear	Linear	Lineal	Linéaire	Lineare	リニア	Linear	Линейный	线性
+Link the two sides	Beide Seiten verbinden	Vincular ambos lados	Lier les deux côtés	Collega i due lati	両側をリンク	Vincular os dois lados	Связать стороны	关联两侧
+List View	Listenansicht	Vista de lista	Vue en liste	Vista a elenco	リスト表示	Lista	Список	列表视图
+Listen Again	Erneut hören	Volver a escuchar	Réécouter	Ascolta di nuovo	もう一度聴く	Ouvir novamente	Слушать снова	再次收听
+Live	Live	En directo	En direct	Dal vivo	ライブ	Ao vivo	Прямой эфир	直播
+Live capture	Live-Aufnahme	Captura en directo	Capture en direct	Acquisizione dal vivo	ライブキャプチャ	Captura ao vivo	Захват в реальном времени	实时捕获
+Load add-ons on startup	Add-ons beim Start laden	Cargar complementos al iniciar	Charger les extensions au démarrage	Carica componenti all'avvio	起動時にアドオンを読み込む	Carregar complementos ao iniciar	Загружать дополнения при запуске	启动时加载附加组件
+Load matching .mkv files from the same folder	Passende .mkv-Dateien aus demselben Ordner laden	Cargar archivos .mkv coincidentes de la misma carpeta	Charger les fichiers .mkv correspondants du même dossier	Carica i file .mkv corrispondenti dalla stessa cartella	同じフォルダの一致する .mkv を読み込む	Carregar arquivos .mkv correspondentes da mesma pasta	Загружать подходящие .mkv из той же папки	从同一文件夹加载匹配的 .mkv 文件
+Load subtitle files automatically	Untertiteldateien automatisch laden	Cargar subtítulos automáticamente	Charger automatiquement les sous-titres	Carica sottotitoli automaticamente	字幕ファイルを自動的に読み込む	Carregar legendas automaticamente	Автоматически загружать субтитры	自动加载字幕文件
+Loading Subtitles	Untertitel werden geladen	Cargando subtítulos	Chargement des sous-titres	Caricamento sottotitoli	字幕を読み込み中	Carregando legendas	Загрузка субтитров	正在加载字幕
+Local files	Lokale Dateien	Archivos locales	Fichiers locaux	File locali	ローカルファイル	Arquivos locais	Локальные файлы	本地文件
+Location	Ort	Ubicación	Emplacement	Posizione	場所	Local	Расположение	位置
+Log details	Protokolldetails	Detalles del registro	Détails du journal	Dettagli registro	ログの詳細	Detalhes do log	Подробность журнала	日志详细程度
+Log file	Protokolldatei	Archivo de registro	Fichier journal	File di registro	ログファイル	Arquivo de log	Файл журнала	日志文件
+Log format	Protokollformat	Formato del registro	Format du journal	Formato registro	ログの形式	Formato do log	Формат журнала	日志格式
+Long skip	Langer Sprung	Salto largo	Saut long	Salto lungo	長いスキップ	Salto longo	Длинный переход	长跳转
+Loop off	Schleife aus	Bucle desactivado	Boucle désactivée	Loop disattivato	ループ オフ	Loop desligado	Повтор выкл.	循环关闭
+Loudness	Lautheit	Sonoridad	Intensité	Loudness	ラウドネス	Intensidade	Громкость	响度
+Low	Niedrig	Baja	Faible	Bassa	低	Baixa	Низкое	低
+Lowest latency	Geringste Latenz	Latencia mínima	Latence minimale	Latenza minima	最小レイテンシ	Menor latência	Наименьшая задержка	最低延迟
+M3U playlist	M3U-Wiedergabeliste	Lista M3U	Liste de lecture M3U	Playlist M3U	M3Uプレイリスト	Lista M3U	Плейлист M3U	M3U 播放列表
+M4A audio	M4A-Audio	Audio M4A	Audio M4A	Audio M4A	M4Aオーディオ	Áudio M4A	Аудио M4A	M4A 音频
+MKV video	MKV-Video	Vídeo MKV	Vidéo MKV	Video MKV	MKVビデオ	Vídeo MKV	Видео MKV	MKV 视频
+MP4 video	MP4-Video	Vídeo MP4	Vidéo MP4	Video MP4	MP4ビデオ	Vídeo MP4	Видео MP4	MP4 视频
+Made by Harsh Rastogi	Erstellt von Harsh Rastogi	Creado por Harsh Rastogi	Créé par Harsh Rastogi	Creato da Harsh Rastogi	制作: Harsh Rastogi	Criado por Harsh Rastogi	Автор: Harsh Rastogi	作者：Harsh Rastogi
+Makeup Gain	Aufholverstärkung	Ganancia de compensación	Gain de compensation	Guadagno di compensazione	メイクアップゲイン	Ganho de compensação	Компенсирующее усиление	补偿增益
+Mar	März	mar	mars	mar	3月	mar	мар	3月
+Mark as Unwatched	Als ungesehen markieren	Marcar como no visto	Marquer comme non vu	Segna come non visto	未視聴にする	Marcar como não assistido	Отметить как непросмотренное	标记为未观看
+Mark as Watched	Als gesehen markieren	Marcar como visto	Marquer comme vu	Segna come visto	視聴済みにする	Marcar como assistido	Отметить как просмотренное	标记为已观看
+Maximize	Maximieren	Maximizar	Agrandir	Ingrandisci	最大化	Maximizar	Развернуть	最大化
+Maximum volume	Maximale Lautstärke	Volumen máximo	Volume maximal	Volume massimo	最大音量	Volume máximo	Максимальная громкость	最大音量
+May	Mai	may	mai	mag	5月	mai	май	5月
+Media	Medien	Medios	Médias	Media	メディア	Mídia	Медиа	媒体
+Media Information	Medieninformationen	Información del medio	Informations sur le média	Informazioni media	メディア情報	Informações da mídia	Информация о медиа	媒体信息
+Media Information…	Medieninformationen …	Información del medio…	Informations sur le média…	Informazioni media…	メディア情報…	Informações da mídia…	Информация о медиа…	媒体信息…
+Media Library	Mediathek	Biblioteca multimedia	Médiathèque	Libreria multimediale	メディアライブラリ	Biblioteca de mídia	Медиатека	媒体库
+Media files	Mediendateien	Archivos multimedia	Fichiers multimédias	File multimediali	メディアファイル	Arquivos de mídia	Медиафайлы	媒体文件
+Media renderer	Medienwiedergabegerät	Reproductor multimedia	Lecteur multimédia	Riproduttore multimediale	メディアレンダラー	Reprodutor de mídia	Медиаприёмник	媒体渲染器
+Medium	Mittel	Media	Moyenne	Media	中	Média	Средний	中
+Medium skip	Mittlerer Sprung	Salto medio	Saut moyen	Salto medio	中程度のスキップ	Salto médio	Средний переход	中跳转
+Menu	Menü	Menú	Menu	Menu	メニュー	Menu	Меню	菜单
+Messages	Meldungen	Mensajes	Messages	Messaggi	メッセージ	Mensagens	Сообщения	消息
+Metadata	Metadaten	Metadatos	Métadonnées	Metadati	メタデータ	Metadados	Метаданные	元数据
+Metadata & Artwork	Metadaten & Cover	Metadatos e ilustraciones	Métadonnées et pochettes	Metadati e copertine	メタデータとアートワーク	Metadados e capas	Метаданные и обложки	元数据与插图
+Method	Methode	Método	Méthode	Metodo	方式	Método	Метод	方法
+Microphone	Mikrofon	Micrófono	Micro	Microfono	マイク	Microfone	Микрофон	麦克风
+Minimize	Im Dock ablegen	Minimizar	Placer dans le Dock	Contrai	しまう	Minimizar	Свернуть	最小化
+Modified	Geändert	Modificado	Modifié	Modificato	変更日	Modificado	Изменён	修改时间
+Monitor pixel aspect ratio	Pixelseitenverhältnis des Monitors	Relación de aspecto de píxel del monitor	Format des pixels de l'écran	Proporzioni pixel del monitor	モニタのピクセル縦横比	Proporção de pixel do monitor	Соотношение сторон пикселя монитора	显示器像素宽高比
+More	Mehr	Más	Plus	Altro	その他	Mais	Ещё	更多
+Most compatible	Höchste Kompatibilität	Máxima compatibilidad	Compatibilité maximale	Massima compatibilità	互換性優先	Mais compatível	Максимальная совместимость	兼容性最佳
+Most secure	Höchste Sicherheit	Máxima seguridad	Sécurité maximale	Massima sicurezza	安全性優先	Mais seguro	Максимальная защищённость	安全性最高
+Mouse	Maus	Ratón	Souris	Mouse	マウス	Mouse	Мышь	鼠标
+Mouse, Keyboard & Remote Controls	Maus, Tastatur & Fernbedienung	Ratón, teclado y mandos	Souris, clavier et télécommandes	Mouse, tastiera e telecomandi	マウス・キーボード・リモコン	Mouse, teclado e controles remotos	Мышь, клавиатура и пульты	鼠标、键盘与遥控器
+Move to Trash	In den Papierkorb legen	Mover a la papelera	Placer dans la corbeille	Sposta nel cestino	ゴミ箱に入れる	Mover para o Lixo	Переместить в Корзину	移到废纸篓
+Movies	Filme	Películas	Films	Film	映画	Filmes	Фильмы	电影
+Mute	Ton aus	Silenciar	Couper le son	Muto	消音	Silenciar	Без звука	静音
+Muted	Stumm	Silenciado	Muet	Muto	消音中	Silenciado	Звук выключен	已静音
+Navigation	Navigation	Navegación	Navigation	Navigazione	ナビゲーション	Navegação	Навигация	导航
+Negate Colors	Farben umkehren	Invertir colores	Inverser les couleurs	Inverti colori	色を反転	Inverter cores	Инвертировать цвета	反转颜色
+Network Connections & Security	Netzwerkverbindungen & Sicherheit	Conexiones de red y seguridad	Connexions réseau et sécurité	Connessioni di rete e sicurezza	ネットワーク接続とセキュリティ	Conexões de rede e segurança	Сетевые подключения и безопасность	网络连接与安全
+Network Stream	Netzwerkstream	Flujo de red	Flux réseau	Flusso di rete	ネットワークストリーム	Transmissão de rede	Сетевой поток	网络串流
+Network URL	Netzwerk-URL	URL de red	URL réseau	URL di rete	ネットワークURL	URL de rede	Сетевой адрес	网络 URL
+Network streams	Netzwerkstreams	Flujos de red	Flux réseau	Flussi di rete	ネットワークストリーム	Transmissões de rede	Сетевые потоки	网络串流
+Never	Nie	Nunca	Jamais	Mai	しない	Nunca	Никогда	从不
+Never remember items matching	Diese Elemente nie merken	No recordar nunca elementos que coincidan con	Ne jamais retenir les éléments correspondant à	Non ricordare mai gli elementi che corrispondono a	一致する項目を記録しない	Nunca lembrar itens correspondentes a	Не запоминать совпадающие элементы	从不记住匹配的项目
+New	Neu	Nuevo	Nouveau	Nuovo	新規	Novo	Новый	新建
+New Playlist	Neue Wiedergabeliste	Nueva lista	Nouvelle liste de lecture	Nuova playlist	新規プレイリスト	Nova lista	Новый плейлист	新建播放列表
+New Preset	Neue Vorgabe	Nuevo ajuste	Nouveau préréglage	Nuovo preset	新規プリセット	Nova predefinição	Новый набор	新建预设
+Newest First	Neueste zuerst	Más recientes primero	Plus récents d'abord	Prima i più recenti	新しい順	Mais recentes primeiro	Сначала новые	最新优先
+Next	Weiter	Siguiente	Suivant	Avanti	次へ	Próximo	Далее	下一个
+Next program / Service ID	Nächstes Programm / Dienst-ID	Siguiente programa / ID de servicio	Programme suivant / ID de service	Programma successivo / ID servizio	次の番組 / サービスID	Próximo programa / ID de serviço	Следующая программа / ID сервиса	下一个节目 / 服务 ID
+Next track	Nächster Titel	Pista siguiente	Piste suivante	Traccia successiva	次のトラック	Próxima faixa	Следующая дорожка	下一曲
+Night mode	Nachtmodus	Modo nocturno	Mode nuit	Modalità notte	ナイトモード	Modo noturno	Ночной режим	夜间模式
+No add-ons. Add a script (.sh or any program) to run on startup and when media starts.	Keine Add-ons. Füge ein Skript (.sh oder ein Programm) hinzu, das beim Start und bei Wiedergabebeginn läuft.	No hay complementos. Añade un script (.sh o cualquier programa) para ejecutarlo al iniciar y al reproducir.	Aucune extension. Ajoutez un script (.sh ou tout programme) à lancer au démarrage et à la lecture.	Nessun componente. Aggiungi uno script (.sh o un programma) da eseguire all'avvio e all'inizio della riproduzione.	アドオンはありません。起動時と再生開始時に実行するスクリプト（.sh など）を追加してください。	Nenhum complemento. Adicione um script (.sh ou qualquer programa) para rodar ao iniciar e ao reproduzir.	Нет дополнений. Добавьте скрипт (.sh или программу), который запускается при старте и начале воспроизведения.	没有附加组件。添加一个脚本（.sh 或任意程序），在启动和开始播放时运行。
+No audio files in this folder.	Keine Audiodateien in diesem Ordner.	No hay archivos de audio en esta carpeta.	Aucun fichier audio dans ce dossier.	Nessun file audio in questa cartella.	このフォルダにオーディオファイルはありません。	Nenhum arquivo de áudio nesta pasta.	В этой папке нет аудиофайлов.	此文件夹中没有音频文件。
+No audio output device is available	Kein Audioausgabegerät verfügbar	No hay ningún dispositivo de salida de audio	Aucun périphérique de sortie audio disponible	Nessun dispositivo di uscita audio disponibile	使用できるオーディオ出力デバイスがありません	Nenhum dispositivo de saída de áudio disponível	Нет доступного устройства вывода звука	没有可用的音频输出设备
+No audio track	Keine Audiospur	Sin pista de audio	Aucune piste audio	Nessuna traccia audio	オーディオトラックなし	Sem faixa de áudio	Нет аудиодорожки	无音轨
+No bookmarks yet	Noch keine Lesezeichen	Aún no hay marcadores	Aucun signet pour l'instant	Ancora nessun segnalibro	ブックマークはまだありません	Nenhum marcador ainda	Закладок пока нет	尚无书签
+No camera or microphone found (macOS may need Camera access for this app)	Keine Kamera und kein Mikrofon gefunden (macOS benötigt eventuell Kamerazugriff für diese App)	No se encontró cámara ni micrófono (puede que macOS necesite acceso a la cámara para esta app)	Aucune caméra ni micro trouvé (macOS doit peut-être autoriser l'accès à la caméra pour cette app)	Nessuna videocamera o microfono trovati (macOS potrebbe richiedere l'accesso alla videocamera per questa app)	カメラまたはマイクが見つかりません（このアプリにカメラへのアクセスが必要な場合があります）	Nenhuma câmera ou microfone encontrado (o macOS pode exigir acesso à câmera para este app)	Камера или микрофон не найдены (возможно, macOS нужно разрешить этому приложению доступ к камере)	未找到摄像头或麦克风（macOS 可能需要允许此应用访问摄像头）
+No cameras or microphones	Keine Kameras oder Mikrofone	No hay cámaras ni micrófonos	Aucune caméra ni micro	Nessuna videocamera o microfono	カメラやマイクがありません	Nenhuma câmera ou microfone	Нет камер и микрофонов	没有摄像头或麦克风
+No messages yet.	Noch keine Meldungen.	Aún no hay mensajes.	Aucun message pour l'instant.	Ancora nessun messaggio.	メッセージはまだありません。	Nenhuma mensagem ainda.	Сообщений пока нет.	尚无消息。
+No recent media	Keine zuletzt verwendeten Medien	No hay medios recientes	Aucun média récent	Nessun media recente	最近のメディアはありません	Nenhuma mídia recente	Нет недавних медиа	没有最近的媒体
+No settings match the search.	Keine Einstellung passt zur Suche.	Ningún ajuste coincide con la búsqueda.	Aucun réglage ne correspond à la recherche.	Nessuna impostazione corrisponde alla ricerca.	検索に一致する設定はありません。	Nenhuma configuração corresponde à pesquisa.	Нет настроек, соответствующих поиску.	没有与搜索匹配的设置。
+No shortcuts match.	Keine passenden Tastenkürzel.	Ningún atajo coincide.	Aucun raccourci ne correspond.	Nessuna scorciatoia corrisponde.	一致するショートカットはありません。	Nenhum atalho corresponde.	Нет подходящих сочетаний.	没有匹配的快捷键。
+No subtitle files in this folder.	Keine Untertiteldateien in diesem Ordner.	No hay subtítulos en esta carpeta.	Aucun fichier de sous-titres dans ce dossier.	Nessun file di sottotitoli in questa cartella.	このフォルダに字幕ファイルはありません。	Nenhum arquivo de legenda nesta pasta.	В этой папке нет файлов субтитров.	此文件夹中没有字幕文件。
+No video track	Keine Videospur	Sin pista de vídeo	Aucune piste vidéo	Nessuna traccia video	ビデオトラックなし	Sem faixa de vídeo	Нет видеодорожки	无视频轨
+No videos in this folder.	Keine Videos in diesem Ordner.	No hay vídeos en esta carpeta.	Aucune vidéo dans ce dossier.	Nessun video in questa cartella.	このフォルダにビデオはありません。	Nenhum vídeo nesta pasta.	В этой папке нет видео.	此文件夹中没有视频。
+Non-reference frames	Nicht-Referenzbilder	Fotogramas sin referencia	Images non référencées	Fotogrammi non di riferimento	非参照フレーム	Quadros não referenciados	Неопорные кадры	非参考帧
+None	Keine	Ninguno	Aucun	Nessuno	なし	Nenhum	Нет	无
+Normal	Normal	Normal	Normal	Normale	標準	Normal	Обычный	正常
+Normal Size	Normale Größe	Tamaño normal	Taille normale	Dimensione normale	標準サイズ	Tamanho normal	Обычный размер	正常大小
+Normal Speed	Normale Geschwindigkeit	Velocidad normal	Vitesse normale	Velocità normale	標準速度	Velocidade normal	Обычная скорость	正常速度
+Normal speed	Normale Geschwindigkeit	Velocidad normal	Vitesse normale	Velocità normale	標準速度	Velocidade normal	Обычная скорость	正常速度
+Normalize loudness	Lautheit normalisieren	Normalizar sonoridad	Normaliser l'intensité	Normalizza volume	ラウドネスを正規化	Normalizar intensidade	Нормализовать громкость	响度标准化
+Nothing	Nichts	Nada	Rien	Niente	なし	Nada	Ничего	无
+Nothing here yet	Hier ist noch nichts	Aún no hay nada	Rien pour l'instant	Ancora niente qui	まだ何もありません	Nada aqui ainda	Здесь пока пусто	这里还没有内容
+Nothing is playing	Es wird nichts abgespielt	No se está reproduciendo nada	Aucune lecture en cours	Nessuna riproduzione in corso	何も再生していません	Nada está tocando	Ничего не воспроизводится	没有正在播放的内容
+Nothing is selected.	Nichts ausgewählt.	No hay nada seleccionado.	Aucune sélection.	Nessuna selezione.	何も選択されていません。	Nada selecionado.	Ничего не выбрано.	未选择任何内容。
+Nothing played yet.	Noch nichts abgespielt.	Aún no se ha reproducido nada.	Rien n'a encore été lu.	Ancora niente riprodotto.	まだ何も再生していません。	Nada reproduzido ainda.	Ещё ничего не воспроизводилось.	还没有播放过任何内容。
+Notifications and System Tray	Mitteilungen und Menüleiste	Notificaciones y barra de menús	Notifications et barre des menus	Notifiche e barra dei menu	通知とメニューバー	Notificações e barra de menus	Уведомления и строка меню	通知与菜单栏
+Nov	Nov.	nov	nov.	nov	11月	nov	ноя	11月
+Now playing	Läuft gerade	Reproduciendo	En cours de lecture	In riproduzione	再生中	Tocando agora	Сейчас играет	正在播放
+Number files sequentially	Dateien fortlaufend nummerieren	Numerar archivos consecutivamente	Numéroter les fichiers à la suite	Numera i file in sequenza	ファイルに連番を付ける	Numerar arquivos em sequência	Нумеровать файлы по порядку	按顺序为文件编号
+Oct	Okt.	oct	oct.	ott	10月	out	окт	10月
+Off	Aus	Desactivado	Désactivé	Disattivato	オフ	Desligado	Выкл.	关
+Oldest First	Älteste zuerst	Más antiguos primero	Plus anciens d'abord	Prima i più vecchi	古い順	Mais antigos primeiro	Сначала старые	最早优先
+On	Ein	Activado	Activé	Attivato	オン	Ligado	Вкл.	开
+On-Screen Messages	Bildschirmmeldungen	Mensajes en pantalla	Messages à l'écran	Messaggi a schermo	画面上のメッセージ	Mensagens na tela	Экранные сообщения	屏幕消息
+One	Eins	Uno	Un	Uno	1曲	Uma	Один	单曲
+Only allow one Velic window	Nur ein Velic-Fenster erlauben	Permitir solo una ventana de Velic	N'autoriser qu'une fenêtre Velic	Consenti una sola finestra Velic	Velicのウインドウを1つだけにする	Permitir só uma janela do Velic	Только одно окно Velic	只允许一个 Velic 窗口
+Only this folder	Nur dieser Ordner	Solo esta carpeta	Ce dossier uniquement	Solo questa cartella	このフォルダのみ	Somente esta pasta	Только эта папка	仅此文件夹
+Open	Öffnen	Abrir	Ouvrir	Apri	開く	Abrir	Открыть	打开
+Open Equalizer	Equalizer öffnen	Abrir ecualizador	Ouvrir l'égaliseur	Apri equalizzatore	イコライザを開く	Abrir equalizador	Открыть эквалайзер	打开均衡器
+Open File	Datei öffnen	Abrir archivo	Ouvrir un fichier	Apri file	ファイルを開く	Abrir arquivo	Открыть файл	打开文件
+Open File…	Datei öffnen …	Abrir archivo…	Ouvrir un fichier…	Apri file…	ファイルを開く…	Abrir arquivo…	Открыть файл…	打开文件…
+Open Folder…	Ordner öffnen …	Abrir carpeta…	Ouvrir un dossier…	Apri cartella…	フォルダを開く…	Abrir pasta…	Открыть папку…	打开文件夹…
+Open Network Stream…	Netzwerkstream öffnen …	Abrir flujo de red…	Ouvrir un flux réseau…	Apri flusso di rete…	ネットワークストリームを開く…	Abrir transmissão de rede…	Открыть сетевой поток…	打开网络串流…
+Open Disc…	Medium öffnen …	Abrir disco…	Ouvrir un disque…	Apri disco…	ディスクを開く…	Abrir disco…	Открыть диск…	打开光盘…
+Open configurations folder	Konfigurationsordner öffnen	Abrir carpeta de configuración	Ouvrir le dossier de configuration	Apri cartella configurazioni	設定フォルダを開く	Abrir pasta de configurações	Открыть папку настроек	打开配置文件夹
+Open fullscreen on	Vollbild öffnen auf	Abrir pantalla completa en	Ouvrir le plein écran sur	Apri schermo intero su	フルスクリーンを開く画面	Abrir tela cheia em	Полноэкранный режим на	全屏幕打开于
+Open in the library	In der Mediathek öffnen	Abrir en la biblioteca	Ouvrir dans la bibliothèque	Apri nella libreria	ライブラリで開く	Abrir na biblioteca	Открыть в медиатеке	在媒体库中打开
+Open something to record first	Öffne zuerst etwas zum Aufnehmen	Abre primero algo para grabar	Ouvrez d'abord quelque chose à enregistrer	Apri prima qualcosa da registrare	先に録画するものを開いてください	Abra algo para gravar primeiro	Сначала откройте что-нибудь для записи	请先打开要录制的内容
+Open something to stream first	Öffne zuerst etwas zum Streamen	Abre primero algo para transmitir	Ouvrez d'abord quelque chose à diffuser	Apri prima qualcosa da trasmettere	先にストリーミングするものを開いてください	Abra algo para transmitir primeiro	Сначала откройте что-нибудь для трансляции	请先打开要串流的内容
+Open the address shown in Velic (it includes a code).	Öffne die in Velic angezeigte Adresse (sie enthält einen Code).	Abre la dirección que muestra Velic (incluye un código).	Ouvrez l'adresse affichée dans Velic (elle contient un code).	Apri l'indirizzo mostrato in Velic (include un codice).	Velicに表示されたアドレスを開いてください（コードが含まれています）。	Abra o endereço mostrado no Velic (ele inclui um código).	Откройте адрес, показанный в Velic (в нём есть код).	打开 Velic 中显示的地址（其中包含代码）。
+Open the player	Player öffnen	Abrir el reproductor	Ouvrir le lecteur	Apri il lettore	プレーヤーを開く	Abrir o player	Открыть плеер	打开播放器
+Opening Files	Dateien öffnen	Abrir archivos	Ouverture des fichiers	Apertura file	ファイルを開くとき	Abertura de arquivos	Открытие файлов	打开文件
+Orange	Orange	Naranja	Orange	Arancione	オレンジ	Laranja	Оранжевый	橙色
+Order	Reihenfolge	Orden	Ordre	Ordine	順序	Ordem	Порядок	顺序
+Original	Original	Original	Original	Originale	オリジナル	Original	Исходный	原始
+Original size	Originalgröße	Tamaño original	Taille originale	Dimensione originale	オリジナルサイズ	Tamanho original	Исходный размер	原始大小
+Original size (1:1)	Originalgröße (1:1)	Tamaño original (1:1)	Taille originale (1:1)	Dimensione originale (1:1)	オリジナルサイズ（1:1）	Tamanho original (1:1)	Исходный размер (1:1)	原始大小（1:1）
+Outline	Kontur	Contorno	Contour	Contorno	輪郭	Contorno	Контур	轮廓
+Outline color	Konturfarbe	Color del contorno	Couleur du contour	Colore contorno	輪郭の色	Cor do contorno	Цвет контура	轮廓颜色
+Outline thickness	Konturstärke	Grosor del contorno	Épaisseur du contour	Spessore contorno	輪郭の太さ	Espessura do contorno	Толщина контура	轮廓粗细
+Output	Ausgabe	Salida	Sortie	Uscita	出力	Saída	Вывод	输出
+Output device	Ausgabegerät	Dispositivo de salida	Périphérique de sortie	Dispositivo di uscita	出力デバイス	Dispositivo de saída	Устройство вывода	输出设备
+Party	Party	Fiesta	Fête	Festa	パーティー	Festa	Вечеринка	派对
+Pause when another app uses audio	Pausieren, wenn eine andere App Audio nutzt	Pausar cuando otra app use el audio	Mettre en pause quand une autre app utilise le son	Metti in pausa quando un'altra app usa l'audio	他のアプリが音声を使うと一時停止	Pausar quando outro app usar áudio	Пауза, когда другое приложение воспроизводит звук	其他应用使用音频时暂停
+Paused: another app is playing sound	Pausiert: Eine andere App gibt Ton wieder	En pausa: otra app está reproduciendo sonido	En pause : une autre app émet du son	In pausa: un'altra app sta riproducendo audio	一時停止: 他のアプリが音声を再生中	Pausado: outro app está tocando som	Пауза: другое приложение воспроизводит звук	已暂停：另一个应用正在播放声音
+Performance	Leistung	Rendimiento	Performances	Prestazioni	パフォーマンス	Desempenho	Производительность	性能
+Performance Settings	Leistungseinstellungen	Ajustes de rendimiento	Réglages des performances	Impostazioni prestazioni	パフォーマンス設定	Configurações de desempenho	Настройки производительности	性能设置
+PiP	BiB	PiP	PiP	PiP	PiP	PiP	Картинка в картинке	画中画
+Picture	Bild	Imagen	Image	Immagine	画像	Imagem	Изображение	画面
+Picture in Picture	Bild-in-Bild	Imagen en imagen	Image dans l'image	Picture in Picture	ピクチャ・イン・ピクチャ	Picture in Picture	Картинка в картинке	画中画
+Picture in\nPicture	Bild-in-\nBild	Imagen en\nimagen	Image dans\nl'image	Picture in\nPicture	ピクチャ・イン・\nピクチャ	Picture in\nPicture	Картинка\nв картинке	画中\n画
+Pitch shift	Tonhöhe verschieben	Cambio de tono	Décalage de hauteur	Cambio di intonazione	ピッチシフト	Mudança de tom	Сдвиг высоты тона	变调
+Pixels	Pixel	Píxeles	Pixels	Pixel	ピクセル	Pixels	Пиксели	像素
+Plain text	Reiner Text	Texto sin formato	Texte brut	Testo semplice	プレーンテキスト	Texto simples	Обычный текст	纯文本
+Play / Pause	Wiedergabe / Pause	Reproducir / Pausa	Lecture / Pause	Riproduci / Pausa	再生 / 一時停止	Reproduzir / Pausar	Воспроизведение / пауза	播放 / 暂停
+Play / pause	Wiedergabe / Pause	Reproducir / pausa	Lecture / pause	Riproduci / pausa	再生 / 一時停止	Reproduzir / pausar	Воспроизведение / пауза	播放 / 暂停
+Play in Reverse	Rückwärts abspielen	Reproducir al revés	Lire à l'envers	Riproduci al contrario	逆再生	Reproduzir ao contrário	Воспроизвести в обратном направлении	倒放
+Play in reverse	Rückwärts abspielen	Reproducir al revés	Lire à l'envers	Riproduci al contrario	逆再生	Reproduzir ao contrário	Воспроизводить в обратном направлении	倒放
+Play locally while streaming	Beim Streamen lokal abspielen	Reproducir localmente mientras se transmite	Lire localement pendant la diffusion	Riproduci in locale durante lo streaming	ストリーミング中もローカルで再生	Reproduzir localmente durante a transmissão	Воспроизводить локально во время трансляции	串流时在本地播放
+Play video as desktop wallpaper	Video als Schreibtischhintergrund abspielen	Reproducir vídeo como fondo de escritorio	Lire la vidéo en fond d'écran	Riproduci il video come sfondo scrivania	ビデオをデスクトップの壁紙として再生	Reproduzir vídeo como papel de parede	Воспроизводить видео как обои рабочего стола	将视频作为桌面墙纸播放
+Play video inside main window	Video im Hauptfenster abspielen	Reproducir vídeo en la ventana principal	Lire la vidéo dans la fenêtre principale	Riproduci il video nella finestra principale	メインウインドウ内でビデオを再生	Reproduzir vídeo na janela principal	Воспроизводить видео в главном окне	在主窗口内播放视频
+Playback Controls	Wiedergabesteuerung	Controles de reproducción	Commandes de lecture	Controlli di riproduzione	再生コントロール	Controles de reprodução	Управление воспроизведением	播放控制
+Playback Preferences	Wiedergabe-Einstellungen	Preferencias de reproducción	Préférences de lecture	Preferenze di riproduzione	再生の環境設定	Preferências de reprodução	Параметры воспроизведения	播放偏好
+Playback Settings	Wiedergabeeinstellungen	Ajustes de reproducción	Réglages de lecture	Impostazioni di riproduzione	再生設定	Configurações de reprodução	Настройки воспроизведения	播放设置
+Playback Speed	Wiedergabegeschwindigkeit	Velocidad de reproducción	Vitesse de lecture	Velocità di riproduzione	再生速度	Velocidade de reprodução	Скорость воспроизведения	播放速度
+Playback finished	Wiedergabe beendet	Reproducción terminada	Lecture terminée	Riproduzione terminata	再生が終了しました	Reprodução concluída	Воспроизведение завершено	播放结束
+Playback settings	Wiedergabeeinstellungen	Ajustes de reproducción	Réglages de lecture	Impostazioni di riproduzione	再生設定	Configurações de reprodução	Настройки воспроизведения	播放设置
+Playback speed	Wiedergabegeschwindigkeit	Velocidad de reproducción	Vitesse de lecture	Velocità di riproduzione	再生速度	Velocidade de reprodução	Скорость воспроизведения	播放速度
+Playback\nSpeed	Wiedergabe-\ngeschwindigkeit	Velocidad de\nreproducción	Vitesse de\nlecture	Velocità di\nriproduzione	再生\n速度	Velocidade de\nreprodução	Скорость\nвоспроизведения	播放\n速度
+Player	Player	Reproductor	Lecteur	Lettore	プレーヤー	Player	Плеер	播放器
+Player Settings	Player-Einstellungen	Ajustes del reproductor	Réglages du lecteur	Impostazioni lettore	プレーヤー設定	Configurações do player	Настройки плеера	播放器设置
+Player settings	Player-Einstellungen	Ajustes del reproductor	Réglages du lecteur	Impostazioni lettore	プレーヤー設定	Configurações do player	Настройки плеера	播放器设置
+Playing behind live	Wiedergabe hinter Live	Reproduciendo con retraso	Lecture en différé	Riproduzione in differita	ライブより遅れて再生中	Reproduzindo atrás do ao vivo	Воспроизведение с отставанием от эфира	落后于直播播放
+Playing forwards	Vorwärts abspielen	Reproducción hacia delante	Lecture normale	Riproduzione in avanti	順方向に再生中	Reproduzindo para frente	Воспроизведение вперёд	正向播放
+Playing in its own window	Wiedergabe im eigenen Fenster	Reproduciendo en su propia ventana	Lecture dans sa propre fenêtre	Riproduzione nella sua finestra	専用ウインドウで再生中	Reproduzindo em janela própria	Воспроизведение в отдельном окне	在独立窗口中播放
+Playing in picture-in-picture	Wiedergabe im Bild-in-Bild	Reproduciendo en imagen en imagen	Lecture en image dans l'image	Riproduzione in picture in picture	ピクチャ・イン・ピクチャで再生中	Reproduzindo em picture in picture	Воспроизведение в режиме «картинка в картинке»	以画中画播放
+Playing in reverse	Rückwärtswiedergabe	Reproducción al revés	Lecture à l'envers	Riproduzione al contrario	逆再生中	Reproduzindo ao contrário	Обратное воспроизведение	正在倒放
+Playing on the desktop	Wiedergabe auf dem Schreibtisch	Reproduciendo en el escritorio	Lecture sur le bureau	Riproduzione sulla scrivania	デスクトップで再生中	Reproduzindo na mesa	Воспроизведение на рабочем столе	在桌面上播放
+Playlist Details	Details der Wiedergabeliste	Detalles de la lista	Détails de la liste de lecture	Dettagli playlist	プレイリストの詳細	Detalhes da lista	Сведения о плейлисте	播放列表详情
+Playlist Name	Name der Wiedergabeliste	Nombre de la lista	Nom de la liste de lecture	Nome playlist	プレイリスト名	Nome da lista	Название плейлиста	播放列表名称
+Playlist\nName	Name der\nWiedergabeliste	Nombre de\nla lista	Nom de\nla liste	Nome\nplaylist	プレイリスト\n名	Nome da\nlista	Название\nплейлиста	播放列表\n名称
+Playlists, Folders & Files	Wiedergabelisten, Ordner & Dateien	Listas, carpetas y archivos	Listes, dossiers et fichiers	Playlist, cartelle e file	プレイリスト・フォルダ・ファイル	Listas, pastas e arquivos	Плейлисты, папки и файлы	播放列表、文件夹与文件
+Plays video, music, network streams and discs.	Spielt Videos, Musik, Netzwerkstreams und Discs ab.	Reproduce vídeo, música, flujos de red y discos.	Lit vidéos, musique, flux réseau et disques.	Riproduce video, musica, flussi di rete e dischi.	ビデオ、音楽、ネットワークストリーム、ディスクを再生します。	Reproduz vídeos, músicas, transmissões de rede e discos.	Воспроизводит видео, музыку, сетевые потоки и диски.	播放视频、音乐、网络串流和光盘。
+Pop	Pop	Pop	Pop	Pop	ポップ	Pop	Поп	流行
+Popup duration	Anzeigedauer	Duración de la ventana emergente	Durée d'affichage	Durata popup	ポップアップの表示時間	Duração do pop-up	Длительность всплывающего окна	弹出窗口时长
+Port	Port	Puerto	Port	Porta	ポート	Porta	Порт	端口
+Portuguese	Portugiesisch	Portugués	Portugais	Portoghese	ポルトガル語	Português	Португальский	葡萄牙语
+Position	Position	Posición	Position	Posizione	位置	Posição	Положение	位置
+Position in the window	Position im Fenster	Posición en la ventana	Position dans la fenêtre	Posizione nella finestra	ウインドウ内の位置	Posição na janela	Положение в окне	在窗口中的位置
+Posterize	Posterisieren	Posterizar	Postériser	Posterizza	ポスタリゼーション	Posterizar	Постеризация	色调分离
+Preamp	Vorverstärker	Preamplificador	Préampli	Preamplificatore	プリアンプ	Pré-amplificador	Предусилитель	前置放大
+Precise	Präzise	Preciso	Précis	Preciso	精密	Preciso	Точный	精确
+Preferred audio language	Bevorzugte Audiosprache	Idioma de audio preferido	Langue audio préférée	Lingua audio preferita	優先するオーディオ言語	Idioma de áudio preferido	Предпочитаемый язык аудио	首选音频语言
+Preferred language	Bevorzugte Sprache	Idioma preferido	Langue préférée	Lingua preferita	優先する言語	Idioma preferido	Предпочитаемый язык	首选语言
+Preferred menu language	Bevorzugte Menüsprache	Idioma de menú preferido	Langue de menu préférée	Lingua menu preferita	優先するメニュー言語	Idioma de menu preferido	Предпочитаемый язык меню	首选菜单语言
+Preferred video quality	Bevorzugte Videoqualität	Calidad de vídeo preferida	Qualité vidéo préférée	Qualità video preferita	優先するビデオ画質	Qualidade de vídeo preferida	Предпочитаемое качество видео	首选视频质量
+Presets	Vorgaben	Ajustes	Préréglages	Preset	プリセット	Predefinições	Наборы	预设
+Previous	Zurück	Anterior	Précédent	Precedente	前へ	Anterior	Назад	上一个
+Previous / Next Frame	Vorheriges / nächstes Bild	Fotograma anterior / siguiente	Image précédente / suivante	Fotogramma precedente / successivo	前 / 次のフレーム	Quadro anterior / próximo	Предыдущий / следующий кадр	上一帧 / 下一帧
+Previous / Next Item	Vorheriger / nächster Titel	Elemento anterior / siguiente	Élément précédent / suivant	Elemento precedente / successivo	前 / 次の項目	Item anterior / próximo	Предыдущий / следующий элемент	上一个 / 下一个项目
+Previous track	Vorheriger Titel	Pista anterior	Piste précédente	Traccia precedente	前のトラック	Faixa anterior	Предыдущая дорожка	上一曲
+Primary screen	Hauptbildschirm	Pantalla principal	Écran principal	Schermo principale	メイン画面	Tela principal	Основной экран	主屏幕
+Privacy	Datenschutz	Privacidad	Confidentialité	Privacy	プライバシー	Privacidade	Конфиденциальность	隐私
+Privacy Settings	Datenschutzeinstellungen	Ajustes de privacidad	Réglages de confidentialité	Impostazioni privacy	プライバシー設定	Configurações de privacidade	Настройки конфиденциальности	隐私设置
+Process priority	Prozesspriorität	Prioridad del proceso	Priorité du processus	Priorità processo	プロセスの優先度	Prioridade do processo	Приоритет процесса	进程优先级
+Profile name	Profilname	Nombre del perfil	Nom du profil	Nome profilo	プロファイル名	Nome do perfil	Имя профиля	配置文件名称
+Profiles	Profile	Perfiles	Profils	Profili	プロファイル	Perfis	Профили	配置文件
+Profiles…	Profile …	Perfiles…	Profils…	Profili…	プロファイル…	Perfis…	Профили…	配置文件…
+Properties	Eigenschaften	Propiedades	Propriétés	Proprietà	プロパティ	Propriedades	Свойства	属性
+Properties & Metadata	Eigenschaften & Metadaten	Propiedades y metadatos	Propriétés et métadonnées	Proprietà e metadati	プロパティとメタデータ	Propriedades e metadados	Свойства и метаданные	属性与元数据
+Proxy	Proxy	Proxy	Proxy	Proxy	プロキシ	Proxy	Прокси	代理
+Quit	Beenden	Salir	Quitter	Esci	終了	Sair	Выйти	退出
+Quit Velic	Velic beenden	Salir de Velic	Quitter Velic	Esci da Velic	Velicを終了	Sair do Velic	Выйти из Velic	退出 Velic
+Quit after Playback	Nach Wiedergabe beenden	Salir tras la reproducción	Quitter après la lecture	Esci dopo la riproduzione	再生後に終了	Sair após a reprodução	Выйти после воспроизведения	播放后退出
+RMS / Peak	RMS / Spitze	RMS / pico	RMS / crête	RMS / picco	RMS / ピーク	RMS / pico	RMS / пик	RMS / 峰值
+Ratio	Verhältnis	Proporción	Ratio	Rapporto	レシオ	Proporção	Соотношение	比率
+Record without re-encoding when possible	Wenn möglich ohne Neukodierung aufnehmen	Grabar sin recodificar cuando sea posible	Enregistrer sans réencodage si possible	Registra senza ricodificare quando possibile	可能なら再エンコードせずに録画	Gravar sem recodificar quando possível	По возможности записывать без перекодирования	尽可能不重新编码录制
+Recording	Aufnahme	Grabando	Enregistrement	Registrazione	録画中	Gravando	Запись	正在录制
+Recording needs ffmpeg	Für die Aufnahme wird ffmpeg benötigt	Grabar necesita ffmpeg	L'enregistrement nécessite ffmpeg	La registrazione richiede ffmpeg	録画にはffmpegが必要です	A gravação precisa do ffmpeg	Для записи нужен ffmpeg	录制需要 ffmpeg
+Recording stopped	Aufnahme beendet	Grabación detenida	Enregistrement arrêté	Registrazione interrotta	録画を停止しました	Gravação parada	Запись остановлена	录制已停止
+Recording, Casting & Streaming Out	Aufnahme, Übertragung & Streaming	Grabación, envío y transmisión	Enregistrement, diffusion et streaming	Registrazione, trasmissione e streaming	録画・キャスト・ストリーミング	Gravação, transmissão e streaming	Запись, трансляция и потоковое вещание	录制、投放与串流输出
+Reggae	Reggae	Reggae	Reggae	Reggae	レゲエ	Reggae	Регги	雷鬼
+Relative	Relativ	Relativo	Relative	Relativa	相対	Relativo	Относительный	相对
+Release	Abklingzeit	Liberación	Relâchement	Rilascio	リリース	Liberação	Восстановление	释放
+Remember last volume	Letzte Lautstärke merken	Recordar el último volumen	Mémoriser le dernier volume	Ricorda l'ultimo volume	最後の音量を記憶	Lembrar o último volume	Запоминать громкость	记住上次音量
+Remember the playback position	Wiedergabeposition merken	Recordar la posición de reproducción	Mémoriser la position de lecture	Ricorda la posizione di riproduzione	再生位置を記憶	Lembrar a posição de reprodução	Запоминать позицию воспроизведения	记住播放位置
+Remember window size and position	Fenstergröße und -position merken	Recordar tamaño y posición de la ventana	Mémoriser la taille et la position de la fenêtre	Ricorda dimensioni e posizione della finestra	ウインドウのサイズと位置を記憶	Lembrar tamanho e posição da janela	Запоминать размер и положение окна	记住窗口大小和位置
+Remotes	Fernbedienungen	Mandos	Télécommandes	Telecomandi	リモコン	Controles remotos	Пульты	遥控器
+Remove	Entfernen	Quitar	Supprimer	Rimuovi	削除	Remover	Удалить	移除
+Remove bookmark	Lesezeichen entfernen	Quitar marcador	Supprimer le signet	Rimuovi segnalibro	ブックマークを削除	Remover marcador	Удалить закладку	移除书签
+Remove from Favorites	Aus Favoriten entfernen	Quitar de favoritos	Retirer des favoris	Rimuovi dai preferiti	お気に入りから削除	Remover dos favoritos	Удалить из избранного	从收藏中移除
+Repair damaged AVI files	Beschädigte AVI-Dateien reparieren	Reparar archivos AVI dañados	Réparer les fichiers AVI endommagés	Ripara file AVI danneggiati	破損したAVIファイルを修復	Reparar arquivos AVI danificados	Исправлять повреждённые AVI	修复损坏的 AVI 文件
+Repeat	Wiederholen	Repetir	Répéter	Ripeti	リピート	Repetir	Повтор	重复
+Repeat All	Alle wiederholen	Repetir todo	Tout répéter	Ripeti tutto	すべてをリピート	Repetir tudo	Повторять всё	全部重复
+Repeat One	Einen wiederholen	Repetir uno	Répéter un	Ripeti uno	1曲リピート	Repetir uma	Повторять один	单曲重复
+Repeat: All	Wiederholen: Alle	Repetir: todo	Répéter : tout	Ripeti: tutto	リピート: すべて	Repetir: tudo	Повтор: всё	重复：全部
+Repeat: Off	Wiederholen: Aus	Repetir: desactivado	Répéter : désactivé	Ripeti: disattivato	リピート: オフ	Repetir: desligado	Повтор: выкл.	重复：关
+Repeat: One	Wiederholen: Einen	Repetir: uno	Répéter : un	Ripeti: uno	リピート: 1曲	Repetir: uma	Повтор: один	重复：单曲
+Replay	Erneut abspielen	Volver a reproducir	Rejouer	Riproduci di nuovo	もう一度再生	Repetir	Воспроизвести снова	重播
+Replay gain	Replay Gain	Ganancia de reproducción	Gain de relecture	Replay gain	リプレイゲイン	Ganho de reprodução	Выравнивание громкости	回放增益
+Replay gain preamp	Replay-Gain-Vorverstärker	Preamplificador de ganancia	Préampli du gain de relecture	Preamplificatore replay gain	リプレイゲインのプリアンプ	Pré-amplificador do ganho	Предусилитель выравнивания	回放增益前置放大
+Rescan	Neu scannen	Volver a buscar	Réanalyser	Riesamina	再スキャン	Verificar novamente	Пересканировать	重新扫描
+Rescan plugins	Plug-ins neu scannen	Volver a buscar complementos	Réanalyser les modules	Riesamina plugin	プラグインを再スキャン	Verificar plug-ins novamente	Пересканировать модули	重新扫描插件
+Rescanned: ffmpeg not found	Neu gescannt: ffmpeg nicht gefunden	Búsqueda terminada: no se encontró ffmpeg	Analyse terminée : ffmpeg introuvable	Riesame completato: ffmpeg non trovato	再スキャン: ffmpegが見つかりません	Verificado: ffmpeg não encontrado	Пересканировано: ffmpeg не найден	已重新扫描：未找到 ffmpeg
+Reset	Zurücksetzen	Restablecer	Réinitialiser	Ripristina	リセット	Redefinir	Сбросить	重置
+Reset all settings	Alle Einstellungen zurücksetzen	Restablecer todos los ajustes	Réinitialiser tous les réglages	Ripristina tutte le impostazioni	すべての設定をリセット	Redefinir todas as configurações	Сбросить все настройки	重置所有设置
+Reset all settings?	Alle Einstellungen zurücksetzen?	¿Restablecer todos los ajustes?	Réinitialiser tous les réglages ?	Ripristinare tutte le impostazioni?	すべての設定をリセットしますか？	Redefinir todas as configurações?	Сбросить все настройки?	要重置所有设置吗？
+Reset all shortcuts	Alle Tastenkürzel zurücksetzen	Restablecer todos los atajos	Réinitialiser tous les raccourcis	Ripristina tutte le scorciatoie	すべてのショートカットをリセット	Redefinir todos os atalhos	Сбросить все сочетания	重置所有快捷键
+Reset picture	Bild zurücksetzen	Restablecer imagen	Réinitialiser l'image	Ripristina immagine	画像をリセット	Redefinir imagem	Сбросить изображение	重置画面
+Resize window to fit video	Fenstergröße an Video anpassen	Ajustar la ventana al vídeo	Adapter la fenêtre à la vidéo	Adatta la finestra al video	ビデオに合わせてウインドウをリサイズ	Ajustar a janela ao vídeo	Подгонять окно под видео	调整窗口以适应视频
+Resync	Neu synchronisieren	Resincronizar	Resynchroniser	Risincronizza	再同期	Ressincronizar	Пересинхронизировать	重新同步
+Reveal in Finder	Im Finder zeigen	Mostrar en el Finder	Afficher dans le Finder	Mostra nel Finder	Finderに表示	Mostrar no Finder	Показать в Finder	在访达中显示
+Reverse scroll direction	Scrollrichtung umkehren	Invertir la dirección de desplazamiento	Inverser le sens de défilement	Inverti direzione di scorrimento	スクロール方向を反転	Inverter direção da rolagem	Обратное направление прокрутки	反转滚动方向
+Right	Rechts	Derecha	Droite	Destra	右	Direita	Справа	右
+Right Sidebar	Rechte Seitenleiste	Barra lateral derecha	Barre latérale droite	Barra laterale destra	右サイドバー	Barra lateral direita	Правая боковая панель	右侧边栏
+Right\nSidebar	Rechte\nSeitenleiste	Barra lateral\nderecha	Barre latérale\ndroite	Barra laterale\ndestra	右\nサイドバー	Barra lateral\ndireita	Правая\nпанель	右侧\n边栏
+Rock	Rock	Rock	Rock	Rock	ロック	Rock	Рок	摇滚
+Rotate	Drehen	Girar	Faire pivoter	Ruota	回転	Girar	Поворот	旋转
+Same as video	Wie Video	Igual que el vídeo	Comme la vidéo	Come il video	ビデオと同じ	Igual ao vídeo	Как у видео	与视频相同
+Saturation	Sättigung	Saturación	Saturation	Saturazione	彩度	Saturação	Насыщенность	饱和度
+Save	Sichern	Guardar	Enregistrer	Salva	保存	Salvar	Сохранить	存储
+Save Playlist	Wiedergabeliste sichern	Guardar lista	Enregistrer la liste de lecture	Salva playlist	プレイリストを保存	Salvar lista	Сохранить плейлист	存储播放列表
+Save a log	Protokoll sichern	Guardar un registro	Enregistrer un journal	Salva un registro	ログを保存	Salvar um log	Сохранять журнал	保存日志
+Save recently played items	Zuletzt abgespielte Elemente merken	Guardar elementos reproducidos recientemente	Mémoriser les éléments lus récemment	Salva elementi riprodotti di recente	最近再生した項目を保存	Salvar itens reproduzidos recentemente	Сохранять недавно воспроизведённое	保存最近播放的项目
+Save recordings to	Aufnahmen sichern in	Guardar grabaciones en	Enregistrer les enregistrements dans	Salva registrazioni in	録画の保存先	Salvar gravações em	Сохранять записи в	录制保存到
+Save to	Sichern in	Guardar en	Enregistrer dans	Salva in	保存先	Salvar em	Сохранить в	保存到
+Saved streams	Gesicherte Streams	Flujos guardados	Flux enregistrés	Flussi salvati	保存したストリーム	Transmissões salvas	Сохранённые потоки	已保存的串流
+Scale video to the window	Video an Fenster skalieren	Escalar el vídeo a la ventana	Adapter la vidéo à la fenêtre	Scala il video alla finestra	ビデオをウインドウに合わせて拡大縮小	Ajustar vídeo à janela	Масштабировать видео по окну	按窗口缩放视频
+Scope	Oszilloskop	Osciloscopio	Oscilloscope	Oscilloscopio	スコープ	Osciloscópio	Осциллограф	示波器
+Scroll wheel	Mausrad	Rueda del ratón	Molette	Rotellina	スクロールホイール	Roda de rolagem	Колесо прокрутки	滚轮
+Search Keyboard Shortcuts...	Tastenkürzel durchsuchen …	Buscar atajos de teclado…	Rechercher des raccourcis clavier…	Cerca scorciatoie da tastiera…	キーボードショートカットを検索…	Pesquisar atalhos de teclado…	Поиск сочетаний клавиш…	搜索键盘快捷键…
+Search OpenSubtitles	OpenSubtitles durchsuchen	Buscar en OpenSubtitles	Rechercher sur OpenSubtitles	Cerca su OpenSubtitles	OpenSubtitlesを検索	Pesquisar no OpenSubtitles	Искать на OpenSubtitles	搜索 OpenSubtitles
+Search Results	Suchergebnisse	Resultados de búsqueda	Résultats de recherche	Risultati della ricerca	検索結果	Resultados da pesquisa	Результаты поиска	搜索结果
+Search again	Erneut suchen	Buscar de nuevo	Rechercher à nouveau	Cerca di nuovo	再検索	Pesquisar novamente	Искать снова	再次搜索
+Security	Sicherheit	Seguridad	Sécurité	Sicurezza	セキュリティ	Segurança	Безопасность	安全
+Seek	Springen	Buscar posición	Rechercher	Posizionamento	シーク	Buscar	Перемотка	跳转
+Seek Backward / Forward	Zurück / vor springen	Retroceder / avanzar	Reculer / avancer	Indietro / avanti	後方 / 前方へシーク	Voltar / avançar	Перемотка назад / вперёд	向后 / 向前跳转
+Seek bar	Zeitleiste	Barra de progreso	Barre de progression	Barra di avanzamento	シークバー	Barra de progresso	Шкала времени	进度条
+Seek precisely	Präzise springen	Buscar con precisión	Rechercher précisément	Posizionamento preciso	正確にシーク	Buscar com precisão	Точная перемотка	精确跳转
+Seeking	Springen	Búsqueda	Recherche	Posizionamento	シーク	Busca	Перемотка	跳转
+Select Files	Dateien auswählen	Seleccionar archivos	Sélectionner des fichiers	Seleziona file	ファイルを選択	Selecionar arquivos	Выбрать файлы	选择文件
+Select an add-on to remove	Wähle ein Add-on zum Entfernen	Selecciona un complemento para quitarlo	Sélectionnez une extension à supprimer	Seleziona un componente da rimuovere	削除するアドオンを選択	Selecione um complemento para remover	Выберите дополнение для удаления	选择要移除的附加组件
+Select automatically	Automatisch auswählen	Seleccionar automáticamente	Sélectionner automatiquement	Seleziona automaticamente	自動的に選択	Selecionar automaticamente	Выбирать автоматически	自动选择
+Select your preferred theme and color.	Wähle dein bevorzugtes Design und deine Farbe.	Elige el tema y el color que prefieras.	Choisissez votre thème et votre couleur préférés.	Scegli tema e colore preferiti.	お好みのテーマと色を選択してください。	Escolha o tema e a cor preferidos.	Выберите тему и цвет.	选择你喜欢的主题和颜色。
+Sep	Sept.	sept	sept.	set	9月	set	сен	9月
+Sepia Intensity	Sepia-Intensität	Intensidad del sepia	Intensité sépia	Intensità seppia	セピアの強さ	Intensidade da sépia	Интенсивность сепии	棕褐色强度
+Services	Dienste	Servicios	Services	Servizi	サービス	Serviços	Службы	服务
+Settings…	Einstellungen …	Ajustes…	Réglages…	Impostazioni…	設定…	Configurações…	Настройки…	设置…
+Shadow	Schatten	Sombra	Ombre	Ombra	影	Sombra	Тень	阴影
+Shadow color	Schattenfarbe	Color de la sombra	Couleur de l'ombre	Colore ombra	影の色	Cor da sombra	Цвет тени	阴影颜色
+Shadow distance	Schattenabstand	Distancia de la sombra	Distance de l'ombre	Distanza ombra	影の距離	Distância da sombra	Расстояние тени	阴影距离
+Sharpen Sigma	Schärfe-Sigma	Sigma de nitidez	Sigma de netteté	Sigma nitidezza	シャープのシグマ	Sigma de nitidez	Сигма резкости	锐化 Sigma
+Short backward jump	Kurzer Sprung zurück	Salto corto atrás	Petit saut arrière	Salto breve indietro	短い後方ジャンプ	Salto curto para trás	Короткий переход назад	短后退
+Short forward jump	Kurzer Sprung vor	Salto corto adelante	Petit saut avant	Salto breve avanti	短い前方ジャンプ	Salto curto para frente	Короткий переход вперёд	短前进
+Short skip	Kurzer Sprung	Salto corto	Saut court	Salto breve	短いスキップ	Salto curto	Короткий переход	短跳转
+Show	Einblenden	Mostrar	Afficher	Mostra	表示	Mostrar	Показать	显示
+Show / Hide File Browser	Dateibrowser ein-/ausblenden	Mostrar / ocultar explorador	Afficher / masquer le navigateur	Mostra / nascondi browser file	ファイルブラウザを表示 / 隠す	Mostrar / ocultar navegador	Показать / скрыть обозреватель	显示 / 隐藏文件浏览器
+Show / Hide Queue	Warteschlange ein-/ausblenden	Mostrar / ocultar cola	Afficher / masquer la file	Mostra / nascondi coda	キューを表示 / 隠す	Mostrar / ocultar fila	Показать / скрыть очередь	显示 / 隐藏队列
+Show / hide the sidebar	Seitenleiste ein-/ausblenden	Mostrar / ocultar la barra lateral	Afficher / masquer la barre latérale	Mostra / nascondi barra laterale	サイドバーを表示 / 隠す	Mostrar / ocultar barra lateral	Показать / скрыть боковую панель	显示 / 隐藏边栏
+Show All	Alle einblenden	Mostrar todo	Tout afficher	Mostra tutto	すべてを表示	Mostrar tudo	Показать все	全部显示
+Show Queue	Warteschlange einblenden	Mostrar cola	Afficher la file d'attente	Mostra coda	キューを表示	Mostrar fila	Показать очередь	显示队列
+Show Subtitles Sooner	Untertitel früher zeigen	Mostrar subtítulos antes	Afficher les sous-titres plus tôt	Mostra sottotitoli prima	字幕を早める	Mostrar legendas antes	Показывать субтитры раньше	提前显示字幕
+Show a popup when the track changes	Bei Titelwechsel Hinweis zeigen	Mostrar aviso al cambiar de pista	Afficher une notification au changement de piste	Mostra un avviso al cambio traccia	トラック変更時にポップアップを表示	Mostrar aviso ao mudar de faixa	Показывать уведомление при смене трека	曲目改变时显示弹出窗口
+Show a preview after capture	Vorschau nach Aufnahme zeigen	Mostrar vista previa tras la captura	Afficher un aperçu après la capture	Mostra anteprima dopo l'acquisizione	キャプチャ後にプレビューを表示	Mostrar prévia após a captura	Показывать превью после снимка	捕获后显示预览
+Show a system tray icon	Symbol in der Menüleiste zeigen	Mostrar icono en la barra de menús	Afficher une icône dans la barre des menus	Mostra icona nella barra dei menu	メニューバーにアイコンを表示	Mostrar ícone na barra de menus	Показывать значок в строке меню	在菜单栏中显示图标
+Show confirmation and error dialogs	Bestätigungs- und Fehlerdialoge zeigen	Mostrar diálogos de confirmación y error	Afficher les dialogues de confirmation et d'erreur	Mostra finestre di conferma e di errore	確認とエラーのダイアログを表示	Mostrar diálogos de confirmação e erro	Показывать окна подтверждения и ошибок	显示确认和错误对话框
+Show controls in fullscreen	Steuerelemente im Vollbild zeigen	Mostrar controles en pantalla completa	Afficher les commandes en plein écran	Mostra controlli a schermo intero	フルスクリーンでコントロールを表示	Mostrar controles em tela cheia	Показывать управление в полноэкранном режиме	全屏幕时显示控制栏
+Show elapsed / remaining	Verstrichene / verbleibende Zeit	Mostrar transcurrido / restante	Afficher écoulé / restant	Mostra trascorso / rimanente	経過 / 残り時間を表示	Mostrar decorrido / restante	Прошло / осталось	显示已播放 / 剩余
+Show feedback for	Rückmeldung anzeigen für	Mostrar aviso durante	Afficher le retour pendant	Mostra riscontro per	フィードバック表示時間	Mostrar retorno por	Показывать отклик	反馈显示时长
+Show feedback for shortcuts	Rückmeldung für Tastenkürzel zeigen	Mostrar aviso de los atajos	Afficher un retour pour les raccourcis	Mostra riscontro per le scorciatoie	ショートカットのフィードバックを表示	Mostrar retorno dos atalhos	Показывать отклик на сочетания клавиш	显示快捷键反馈
+Show filename for	Dateinamen anzeigen für	Mostrar nombre durante	Afficher le nom pendant	Mostra nome file per	ファイル名の表示時間	Mostrar nome por	Показывать имя файла	文件名显示时长
+Show filename when a video starts	Dateinamen beim Videostart zeigen	Mostrar nombre al empezar un vídeo	Afficher le nom au démarrage d'une vidéo	Mostra nome file all'avvio del video	ビデオ開始時にファイル名を表示	Mostrar nome ao iniciar um vídeo	Показывать имя файла при запуске видео	视频开始时显示文件名
+Show hidden files	Unsichtbare Dateien zeigen	Mostrar archivos ocultos	Afficher les fichiers masqués	Mostra file nascosti	非表示ファイルを表示	Mostrar arquivos ocultos	Показывать скрытые файлы	显示隐藏文件
+Show in Finder	Im Finder zeigen	Mostrar en el Finder	Afficher dans le Finder	Mostra nel Finder	Finderに表示	Mostrar no Finder	Показать в Finder	在访达中显示
+Show interface controls in fullscreen	Steuerelemente im Vollbild zeigen	Mostrar controles en pantalla completa	Afficher les commandes en plein écran	Mostra controlli a schermo intero	フルスクリーンでコントロールを表示	Mostrar controles em tela cheia	Показывать управление в полноэкранном режиме	全屏幕时显示界面控制
+Show minor warnings	Kleinere Warnungen zeigen	Mostrar advertencias menores	Afficher les avertissements mineurs	Mostra avvisi minori	軽微な警告を表示	Mostrar avisos menores	Показывать незначительные предупреждения	显示次要警告
+Show playback position and time	Wiedergabeposition und Zeit zeigen	Mostrar posición y tiempo	Afficher la position et le temps	Mostra posizione e tempo	再生位置と時間を表示	Mostrar posição e tempo	Показывать позицию и время	显示播放位置与时间
+Show the file name in the title bar	Dateinamen in der Titelleiste zeigen	Mostrar el nombre en la barra de título	Afficher le nom dans la barre de titre	Mostra nome file nella barra del titolo	タイトルバーにファイル名を表示	Mostrar nome na barra de título	Показывать имя файла в заголовке	在标题栏中显示文件名
+Show the playlist as a tree	Wiedergabeliste als Baum zeigen	Mostrar la lista en árbol	Afficher la liste en arborescence	Mostra la playlist ad albero	プレイリストをツリー表示	Mostrar a lista em árvore	Показывать плейлист деревом	以树状显示播放列表
+Show thumbnail while scrubbing	Miniatur beim Scrubben zeigen	Mostrar miniatura al desplazarse	Afficher une vignette en parcourant	Mostra miniatura durante lo scorrimento	シーク中にサムネールを表示	Mostrar miniatura ao percorrer	Показывать миниатюру при перемотке	拖动时显示缩略图
+Show window decorations	Fensterrahmen zeigen	Mostrar decoración de la ventana	Afficher le cadre de la fenêtre	Mostra cornice finestra	ウインドウの枠を表示	Mostrar decoração da janela	Показывать рамку окна	显示窗口装饰
+Shows	Serien	Series	Séries	Serie	番組	Séries	Сериалы	节目
+Shuffle	Zufallswiedergabe	Aleatorio	Aléatoire	Casuale	シャッフル	Aleatório	Перемешать	随机播放
+Sidebar	Seitenleiste	Barra lateral	Barre latérale	Barra laterale	サイドバー	Barra lateral	Боковая панель	边栏
+Similarity	Ähnlichkeit	Similitud	Similarité	Somiglianza	類似度	Similaridade	Сходство	相似度
+Single click on the video	Einfacher Klick auf das Video	Un clic en el vídeo	Simple clic sur la vidéo	Clic singolo sul video	ビデオをクリック	Clique no vídeo	Одиночный щелчок по видео	单击视频
+Size	Größe	Tamaño	Taille	Dimensione	サイズ	Tamanho	Размер	大小
+Size values	Größenwerte	Valores de tamaño	Valeurs de taille	Valori dimensione	サイズの値	Valores de tamanho	Значения размера	大小值
+Ska	Ska	Ska	Ska	Ska	スカ	Ska	Ска	斯卡
+Skin	Skin	Aspecto	Habillage	Skin	スキン	Skin	Обложка	皮肤
+Skin file	Skin-Datei	Archivo de aspecto	Fichier d'habillage	File skin	スキンファイル	Arquivo de skin	Файл обложки	皮肤文件
+Skip Amounts	Sprungweiten	Saltos	Sauts	Salti	スキップ量	Saltos	Шаги перехода	跳转幅度
+Skip the H.264 loop filter	H.264-Loopfilter überspringen	Omitir el filtro de bucle H.264	Ignorer le filtre de boucle H.264	Salta il filtro loop H.264	H.264ループフィルタをスキップ	Pular o filtro de loop H.264	Пропускать фильтр H.264	跳过 H.264 环路滤波
+Sleep Timer	Ruhezustand-Timer	Temporizador	Minuterie de veille	Timer di spegnimento	スリープタイマー	Temporizador	Таймер сна	睡眠定时器
+Sleep timer	Ruhezustand-Timer	Temporizador	Minuterie de veille	Timer di spegnimento	スリープタイマー	Temporizador	Таймер сна	睡眠定时器
+Sleep timer: paused	Timer: pausiert	Temporizador: en pausa	Minuterie : en pause	Timer: in pausa	スリープタイマー: 一時停止	Temporizador: pausado	Таймер сна: пауза	睡眠定时器：已暂停
+Sleep timer: stopped after this item	Timer: Stopp nach diesem Titel	Temporizador: parar tras este elemento	Minuterie : arrêt après cet élément	Timer: stop dopo questo elemento	スリープタイマー: この項目の後に停止	Temporizador: parar após este item	Таймер сна: остановка после этого элемента	睡眠定时器：本项目后停止
+Slow	Langsam	Lento	Lent	Lento	低速	Lento	Медленно	慢速
+Slower	Langsamer	Más lento	Plus lent	Più lento	遅く	Mais lento	Медленнее	减慢
+Small	Klein	Pequeño	Petit	Piccolo	小	Pequeno	Мелкий	小
+Smaller	Kleiner	Más pequeño	Plus petit	Più piccolo	さらに小	Menor	Мельче	更小
+Smooth Playback	Flüssige Wiedergabe	Reproducción fluida	Lecture fluide	Riproduzione fluida	スムーズな再生	Reprodução suave	Плавное воспроизведение	流畅播放
+Snapshot	Schnappschuss	Instantánea	Capture d'écran	Istantanea	スナップショット	Captura	Снимок	快照
+Snapshot saved	Schnappschuss gesichert	Instantánea guardada	Capture enregistrée	Istantanea salvata	スナップショットを保存しました	Captura salva	Снимок сохранён	快照已保存
+Snapshots	Schnappschüsse	Instantáneas	Captures d'écran	Istantanee	スナップショット	Capturas	Снимки	快照
+Snapshots need ffmpeg	Schnappschüsse benötigen ffmpeg	Las instantáneas necesitan ffmpeg	Les captures nécessitent ffmpeg	Le istantanee richiedono ffmpeg	スナップショットにはffmpegが必要です	As capturas precisam do ffmpeg	Для снимков нужен ffmpeg	快照需要 ffmpeg
+Soft	Weich	Suave	Doux	Morbido	ソフト	Suave	Мягкий	柔和
+Soft rock	Soft Rock	Soft rock	Soft rock	Soft rock	ソフトロック	Soft rock	Софт-рок	软摇滚
+Sorting Options	Sortieroptionen	Opciones de orden	Options de tri	Opzioni di ordinamento	並べ替えオプション	Opções de ordenação	Параметры сортировки	排序选项
+Space	Leertaste	Espacio	Espace	Spazio	スペース	Espaço	Пробел	空格
+Spacer	Abstand	Espaciador	Espaceur	Spaziatore	スペーサー	Espaçador	Отступ	间隔
+Spanish	Spanisch	Español	Espagnol	Spagnolo	スペイン語	Espanhol	Испанский	西班牙语
+Spatial audio	Raumklang	Audio espacial	Audio spatial	Audio spaziale	空間オーディオ	Áudio espacial	Пространственный звук	空间音频
+Spatial audio mode	Raumklang-Modus	Modo de audio espacial	Mode audio spatial	Modalità audio spaziale	空間オーディオのモード	Modo de áudio espacial	Режим пространственного звука	空间音频模式
+Spatializer	Raumklang	Espacializador	Spatialiseur	Spazializzatore	空間化	Espacializador	Пространственный эффект	空间化
+Speaker setup	Lautsprecher	Configuración de altavoces	Configuration des haut-parleurs	Configurazione altoparlanti	スピーカー構成	Configuração de alto-falantes	Конфигурация динамиков	扬声器设置
+Spectometer	Spektrometer	Espectrómetro	Spectromètre	Spettrometro	スペクトロメータ	Espectrômetro	Спектрометр	频谱仪
+Spectrum	Spektrum	Espectro	Spectre	Spettro	スペクトラム	Espectro	Спектр	频谱
+Speed	Geschwindigkeit	Velocidad	Vitesse	Velocità	速度	Velocidade	Скорость	速度
+Start in compact mode	Im Kompaktmodus starten	Iniciar en modo compacto	Démarrer en mode compact	Avvia in modalità compatta	コンパクトモードで起動	Iniciar no modo compacto	Запускать в компактном режиме	以紧凑模式启动
+Start minimized to the tray	In der Menüleiste minimiert starten	Iniciar minimizado en la barra de menús	Démarrer réduit dans la barre des menus	Avvia ridotto nella barra dei menu	メニューバーに最小化して起動	Iniciar minimizado na barra de menus	Запускать свёрнутым в строку меню	启动时最小化到菜单栏
+Start playing as soon as a file opens	Wiedergabe beim Öffnen sofort starten	Reproducir en cuanto se abra un archivo	Lire dès qu'un fichier est ouvert	Riproduci appena si apre un file	ファイルを開いたらすぐに再生	Reproduzir assim que um arquivo abrir	Начинать воспроизведение сразу после открытия	打开文件后立即播放
+Start videos in fullscreen	Videos im Vollbild starten	Iniciar vídeos en pantalla completa	Démarrer les vidéos en plein écran	Avvia i video a schermo intero	ビデオをフルスクリーンで開始	Iniciar vídeos em tela cheia	Запускать видео в полноэкранном режиме	以全屏幕开始播放视频
+Startup	Start	Inicio	Démarrage	Avvio	起動	Inicialização	Запуск	启动
+Startup volume	Lautstärke beim Start	Volumen al iniciar	Volume au démarrage	Volume all'avvio	起動時の音量	Volume ao iniciar	Громкость при запуске	启动音量
+Stereo	Stereo	Estéreo	Stéréo	Stereo	ステレオ	Estéreo	Стерео	立体声
+Stereo Widener	Stereoverbreiterung	Ampliador estéreo	Élargisseur stéréo	Allargatore stereo	ステレオワイドナー	Ampliador estéreo	Расширитель стерео	立体声扩展
+Stereo widening	Stereoverbreiterung	Ampliación estéreo	Élargissement stéréo	Allargamento stereo	ステレオ拡張	Ampliação estéreo	Расширение стерео	立体声扩展
+Stop after each item	Nach jedem Titel stoppen	Detener tras cada elemento	Arrêter après chaque élément	Ferma dopo ogni elemento	各項目の後に停止	Parar após cada item	Останавливаться после каждого элемента	每个项目后停止
+Stop playback	Wiedergabe stoppen	Detener la reproducción	Arrêter la lecture	Ferma la riproduzione	再生を停止	Parar reprodução	Остановить воспроизведение	停止播放
+Stop streaming	Streaming beenden	Detener transmisión	Arrêter la diffusion	Interrompi streaming	ストリーミングを停止	Parar transmissão	Остановить трансляцию	停止串流
+Stop the screensaver during playback	Bildschirmschoner während der Wiedergabe verhindern	Evitar el salvapantallas al reproducir	Bloquer l'économiseur d'écran pendant la lecture	Blocca il salvaschermo durante la riproduzione	再生中はスクリーンセーバーを止める	Impedir o protetor de tela na reprodução	Не включать заставку во время воспроизведения	播放时阻止屏幕保护程序
+Stream	Stream	Transmitir	Diffuser	Trasmetti	ストリーム	Transmitir	Трансляция	串流
+Stream & Cast	Streamen & Übertragen	Transmitir y enviar	Diffuser et caster	Trasmetti e invia	ストリームとキャスト	Transmitir e enviar	Трансляция и показ	串流与投放
+Stream & Cast…	Streamen & Übertragen …	Transmitir y enviar…	Diffuser et caster…	Trasmetti e invia…	ストリームとキャスト…	Transmitir e enviar…	Трансляция и показ…	串流与投放…
+Stream / Cast	Streamen / Übertragen	Transmitir / enviar	Diffuser / caster	Trasmetti / invia	ストリーム / キャスト	Transmitir / enviar	Трансляция / показ	串流 / 投放
+Stream to this network	In dieses Netzwerk streamen	Transmitir a esta red	Diffuser sur ce réseau	Trasmetti su questa rete	このネットワークにストリーミング	Transmitir para esta rede	Транслировать в эту сеть	串流到此网络
+Streaming	Streaming	Transmitiendo	Diffusion	Streaming	ストリーミング中	Transmitindo	Трансляция	正在串流
+Streaming couldn't find a free network port	Kein freier Netzwerkport für das Streaming gefunden	No se encontró un puerto de red libre para transmitir	Aucun port réseau libre pour la diffusion	Nessuna porta di rete libera per lo streaming	ストリーミング用の空きポートが見つかりません	Nenhuma porta de rede livre para transmitir	Не найден свободный сетевой порт для трансляции	找不到可用于串流的网络端口
+Streaming couldn't start	Streaming konnte nicht starten	No se pudo iniciar la transmisión	Impossible de lancer la diffusion	Impossibile avviare lo streaming	ストリーミングを開始できませんでした	Não foi possível iniciar a transmissão	Не удалось начать трансляцию	无法开始串流
+Streaming stopped	Streaming beendet	Transmisión detenida	Diffusion arrêtée	Streaming interrotto	ストリーミングを停止しました	Transmissão parada	Трансляция остановлена	串流已停止
+Streams you open are kept here.	Geöffnete Streams werden hier gesichert.	Los flujos que abras se guardan aquí.	Les flux que vous ouvrez sont conservés ici.	I flussi che apri vengono conservati qui.	開いたストリームはここに保存されます。	As transmissões que você abrir ficam aqui.	Открытые вами потоки сохраняются здесь.	你打开的串流会保存在这里。
+Submit played tracks to last.fm	Gespielte Titel an last.fm senden	Enviar pistas reproducidas a last.fm	Envoyer les morceaux écoutés à last.fm	Invia i brani ascoltati a last.fm	再生した曲をlast.fmに送信	Enviar faixas tocadas ao last.fm	Отправлять прослушанные треки на last.fm	将播放的曲目提交到 last.fm
+Subtitle Defaults	Untertitel-Standards	Subtítulos predeterminados	Sous-titres par défaut	Sottotitoli predefiniti	字幕の既定値	Padrões de legenda	Субтитры по умолчанию	字幕默认设置
+Subtitle Settings	Untertiteleinstellungen	Ajustes de subtítulos	Réglages des sous-titres	Impostazioni sottotitoli	字幕設定	Configurações de legenda	Настройки субтитров	字幕设置
+Subtitle Settings…	Untertiteleinstellungen …	Ajustes de subtítulos…	Réglages des sous-titres…	Impostazioni sottotitoli…	字幕設定…	Configurações de legenda…	Настройки субтитров…	字幕设置…
+Subtitle Track	Untertitelspur	Pista de subtítulos	Piste de sous-titres	Traccia sottotitoli	字幕トラック	Faixa de legenda	Дорожка субтитров	字幕轨
+Subtitle delay	Untertitelverzögerung	Retraso de subtítulos	Décalage des sous-titres	Ritardo sottotitoli	字幕の遅延	Atraso da legenda	Задержка субтитров	字幕延迟
+Subtitle timeline	Untertitel-Zeitleiste	Línea de tiempo de subtítulos	Chronologie des sous-titres	Timeline sottotitoli	字幕タイムライン	Linha do tempo da legenda	Шкала субтитров	字幕时间线
+Subtitles	Untertitel	Subtítulos	Sous-titres	Sottotitoli	字幕	Legendas	Субтитры	字幕
+System	System	Sistema	Système	Sistema	システム	Sistema	Система	系统
+System default	Systemstandard	Predeterminado del sistema	Valeur système	Predefinito di sistema	システムのデフォルト	Padrão do sistema	Системное значение	系统默认
+System default output	Standardausgabe des Systems	Salida predeterminada del sistema	Sortie système par défaut	Uscita predefinita di sistema	システムのデフォルト出力	Saída padrão do sistema	Системный вывод по умолчанию	系统默认输出
+System language	Systemsprache	Idioma del sistema	Langue du système	Lingua di sistema	システムの言語	Idioma do sistema	Язык системы	系统语言
+System log facility	Systemprotokoll-Kategorie	Categoría del registro del sistema	Catégorie du journal système	Categoria del registro di sistema	システムログのファシリティ	Categoria do log do sistema	Категория системного журнала	系统日志设施
+System log identity	Systemprotokoll-Kennung	Identidad del registro del sistema	Identité du journal système	Identità del registro di sistema	システムログの識別名	Identidade do log do sistema	Идентификатор в системном журнале	系统日志标识
+System proxy	Systemproxy	Proxy del sistema	Proxy système	Proxy di sistema	システムプロキシ	Proxy do sistema	Системный прокси	系统代理
+TVs and speakers (DLNA)	Fernseher und Lautsprecher (DLNA)	Televisores y altavoces (DLNA)	Téléviseurs et enceintes (DLNA)	TV e altoparlanti (DLNA)	テレビとスピーカー（DLNA）	TVs e alto-falantes (DLNA)	Телевизоры и колонки (DLNA)	电视和扬声器（DLNA）
+Take Snapshot	Schnappschuss machen	Tomar instantánea	Prendre une capture	Scatta istantanea	スナップショットを撮る	Capturar imagem	Сделать снимок	拍摄快照
+Take a Snapshot	Schnappschuss machen	Tomar una instantánea	Prendre une capture	Scatta un'istantanea	スナップショットを撮る	Capturar uma imagem	Сделать снимок	拍摄快照
+Target level	Zielpegel	Nivel objetivo	Niveau cible	Livello di destinazione	目標レベル	Nível-alvo	Целевой уровень	目标电平
+Techno	Techno	Techno	Techno	Techno	テクノ	Techno	Техно	电子
+Text Color	Textfarbe	Color del texto	Couleur du texte	Colore testo	テキストの色	Cor do texto	Цвет текста	文本颜色
+Text Size	Textgröße	Tamaño del texto	Taille du texte	Dimensione testo	テキストサイズ	Tamanho do texto	Размер текста	文本大小
+Text color	Textfarbe	Color del texto	Couleur du texte	Colore testo	テキストの色	Cor do texto	Цвет текста	文本颜色
+Text encoding	Textkodierung	Codificación del texto	Encodage du texte	Codifica testo	テキストエンコーディング	Codificação do texto	Кодировка текста	文本编码
+Text opacity	Textdeckkraft	Opacidad del texto	Opacité du texte	Opacità testo	テキストの不透明度	Opacidade do texto	Непрозрачность текста	文本不透明度
+The playlist will be saved and displayed with this title and thumbnail.	Die Wiedergabeliste wird mit diesem Titel und Vorschaubild gesichert und angezeigt.	La lista se guardará y mostrará con este título y miniatura.	La liste sera enregistrée et affichée avec ce titre et cette vignette.	La playlist verrà salvata e mostrata con questo titolo e questa miniatura.	プレイリストはこのタイトルとサムネールで保存・表示されます。	A lista será salva e exibida com este título e miniatura.	Плейлист будет сохранён и показан с этим названием и миниатюрой.	播放列表将以此标题和缩略图保存并显示。
+The playlist will be saved and displayed with this title.	Die Wiedergabeliste wird mit diesem Titel gesichert und angezeigt.	La lista se guardará y mostrará con este título.	La liste sera enregistrée et affichée avec ce titre.	La playlist verrà salvata e mostrata con questo titolo.	プレイリストはこのタイトルで保存・表示されます。	A lista será salva e exibida com este título.	Плейлист будет сохранён и показан с этим названием.	播放列表将以此标题保存并显示。
+The snapshot couldn't be written	Der Schnappschuss konnte nicht gesichert werden	No se pudo guardar la instantánea	Impossible d'enregistrer la capture	Impossibile salvare l'istantanea	スナップショットを保存できませんでした	Não foi possível salvar a captura	Не удалось сохранить снимок	无法写入快照
+The stream ended	Der Stream ist beendet	La transmisión terminó	La diffusion est terminée	Lo streaming è terminato	ストリームが終了しました	A transmissão terminou	Трансляция завершилась	串流已结束
+Theme	Design	Tema	Thème	Tema	テーマ	Tema	Тема	主题
+These files will be added to the playlist.	Diese Dateien werden zur Wiedergabeliste hinzugefügt.	Estos archivos se añadirán a la lista.	Ces fichiers seront ajoutés à la liste de lecture.	Questi file verranno aggiunti alla playlist.	これらのファイルがプレイリストに追加されます。	Estes arquivos serão adicionados à lista.	Эти файлы будут добавлены в плейлист.	这些文件将被添加到播放列表。
+Thick	Dick	Grueso	Épais	Spesso	太い	Grosso	Толстый	粗
+Thin	Dünn	Fino	Fin	Sottile	細い	Fino	Тонкий	细
+This item has no picture to capture	Dieses Element hat kein Bild zum Erfassen	Este elemento no tiene imagen que capturar	Cet élément n'a pas d'image à capturer	Questo elemento non ha immagini da acquisire	この項目にはキャプチャできる画像がありません	Este item não tem imagem para capturar	У этого элемента нет изображения для снимка	此项目没有可捕获的画面
+This media has a single program	Dieses Medium hat nur ein Programm	Este medio tiene un único programa	Ce média ne contient qu'un programme	Questo media ha un solo programma	このメディアの番組は1つだけです	Esta mídia tem um único programa	В этом медиа одна программа	此媒体只有一个节目
+This media has no chapters	Dieses Medium hat keine Kapitel	Este medio no tiene capítulos	Ce média n'a pas de chapitres	Questo media non ha capitoli	このメディアにチャプターはありません	Esta mídia não tem capítulos	В этом медиа нет глав	此媒体没有章节
+This subtitle track is a picture format this player can't show	Diese Untertitelspur ist ein Bildformat, das dieser Player nicht anzeigen kann	Esta pista de subtítulos usa un formato de imagen que este reproductor no puede mostrar	Cette piste de sous-titres est un format image que ce lecteur ne peut pas afficher	Questa traccia sottotitoli è in un formato immagine che il lettore non può mostrare	この字幕トラックは表示できない画像形式です	Esta faixa de legenda é um formato de imagem que este player não exibe	Эта дорожка субтитров в графическом формате, который плеер не показывает	此字幕轨为本播放器无法显示的图像格式
+Threshold	Schwelle	Umbral	Seuil	Soglia	しきい値	Limiar	Порог	阈值
+Thumbnail	Vorschaubild	Miniatura	Vignette	Miniatura	サムネール	Miniatura	Миниатюра	缩略图
+Time-shift buffer folder	Ordner für Zeitversatzpuffer	Carpeta del búfer de diferido	Dossier du tampon de différé	Cartella buffer time-shift	タイムシフトバッファのフォルダ	Pasta do buffer de time-shift	Папка буфера сдвига времени	时移缓冲文件夹
+Time-shift buffer size	Größe des Zeitversatzpuffers	Tamaño del búfer de diferido	Taille du tampon de différé	Dimensione buffer time-shift	タイムシフトバッファのサイズ	Tamanho do buffer de time-shift	Размер буфера сдвига времени	时移缓冲大小
+Timing	Zeitsteuerung	Sincronización	Synchronisation	Tempistica	タイミング	Sincronia	Синхронизация	时间
+Title A-Z	Titel A–Z	Título A-Z	Titre A-Z	Titolo A-Z	タイトル A–Z	Título A-Z	Название А–Я	标题 A-Z
+Title Z-A	Titel Z–A	Título Z-A	Titre Z-A	Titolo Z-A	タイトル Z–A	Título Z-A	Название Я–А	标题 Z-A
+Title with extra characters	Titel mit zusätzlichen Zeichen	Título con caracteres extra	Titre avec caractères supplémentaires	Titolo con caratteri aggiuntivi	余分な文字を含むタイトル	Título com caracteres extras	Название с лишними символами	含额外字符的标题
+To This File	In diese Datei	A este archivo	Vers ce fichier	In questo file	このファイルへ	Para este arquivo	В этот файл	保存到此文件
+To This Folder	In diesen Ordner	A esta carpeta	Vers ce dossier	In questa cartella	このフォルダへ	Para esta pasta	В эту папку	保存到此文件夹
+Toggle Fullscreen	Vollbild umschalten	Alternar pantalla completa	Basculer en plein écran	Attiva/disattiva schermo intero	フルスクリーンを切り替え	Alternar tela cheia	Полноэкранный режим	切换全屏幕
+Toggle fullscreen	Vollbild umschalten	Alternar pantalla completa	Basculer en plein écran	Attiva/disattiva schermo intero	フルスクリーンを切り替え	Alternar tela cheia	Полноэкранный режим	切换全屏幕
+Top	Oben	Arriba	Haut	In alto	上	Em cima	Сверху	顶部
+Track	Spur	Pista	Piste	Traccia	トラック	Faixa	Дорожка	轨道
+Track 1	Spur 1	Pista 1	Piste 1	Traccia 1	トラック1	Faixa 1	Дорожка 1	轨道 1
+Track Number Ascending	Titelnummer aufsteigend	Número de pista ascendente	Numéro de piste croissant	Numero traccia crescente	トラック番号（昇順）	Número da faixa crescente	Номер трека по возрастанию	曲目编号升序
+Track Number Descending	Titelnummer absteigend	Número de pista descendente	Numéro de piste décroissant	Numero traccia decrescente	トラック番号（降順）	Número da faixa decrescente	Номер трека по убыванию	曲目编号降序
+Tracks	Spuren	Pistas	Pistes	Tracce	トラック	Faixas	Дорожки	轨道
+Tracks & Languages	Spuren & Sprachen	Pistas e idiomas	Pistes et langues	Tracce e lingue	トラックと言語	Faixas e idiomas	Дорожки и языки	轨道与语言
+Tuning	Abstimmung	Ajuste	Réglage	Regolazione	チューニング	Ajuste	Настройка	调校
+Two-pass	Zwei Durchgänge	Dos pasadas	Deux passes	Due passaggi	2パス	Duas passagens	Два прохода	两遍
+Type	Typ	Tipo	Type	Tipo	種類	Tipo	Тип	类型
+Type a time such as 1:30 or 1:02:03	Gib eine Zeit wie 1:30 oder 1:02:03 ein	Escribe un tiempo como 1:30 o 1:02:03	Saisissez un temps comme 1:30 ou 1:02:03	Digita un tempo come 1:30 o 1:02:03	1:30 や 1:02:03 のように時間を入力してください	Digite um tempo como 1:30 ou 1:02:03	Введите время, например 1:30 или 1:02:03	请输入时间，例如 1:30 或 1:02:03
+URI Ascending	URI aufsteigend	URI ascendente	URI croissant	URI crescente	URI（昇順）	URI crescente	URI по возрастанию	URI 升序
+URI Descending	URI absteigend	URI descendente	URI décroissant	URI decrescente	URI（降順）	URI decrescente	URI по убыванию	URI 降序
+Ultrafast	Ultraschnell	Ultrarrápido	Ultrarapide	Ultraveloce	超高速	Ultrarrápido	Сверхбыстро	极快
+Unknown	Unbekannt	Desconocido	Inconnu	Sconosciuto	不明	Desconhecido	Неизвестно	未知
+Unknown artist	Unbekannter Künstler	Artista desconocido	Artiste inconnu	Artista sconosciuto	不明なアーティスト	Artista desconhecido	Неизвестный исполнитель	未知艺人
+Unmuted	Ton an	Sonido activado	Son rétabli	Audio riattivato	消音解除	Som ativado	Звук включён	已取消静音
+Untitled	Ohne Titel	Sin título	Sans titre	Senza titolo	名称未設定	Sem título	Без названия	未命名
+Unwatched First	Ungesehene zuerst	No vistos primero	Non vus d'abord	Prima i non visti	未視聴を先に	Não assistidos primeiro	Сначала непросмотренные	未观看优先
+Use a custom skin	Eigenen Skin verwenden	Usar un aspecto personalizado	Utiliser un habillage personnalisé	Usa una skin personalizzata	カスタムスキンを使う	Usar skin personalizada	Использовать свою обложку	使用自定义皮肤
+Use the media library	Mediathek verwenden	Usar la biblioteca	Utiliser la médiathèque	Usa la libreria multimediale	メディアライブラリを使う	Usar a biblioteca de mídia	Использовать медиатеку	使用媒体库
+User	Benutzer	Usuario	Utilisateur	Utente	ユーザ	Usuário	Пользователь	用户
+Velic	Velic	Velic	Velic	Velic	Velic	Velic	Velic	Velic
+Velic Settings	Velic-Einstellungen	Ajustes de Velic	Réglages de Velic	Impostazioni Velic	Velicの設定	Configurações do Velic	Настройки Velic	Velic 设置
+Velic Wallpaper	Velic-Hintergrund	Fondo de Velic	Fond d'écran Velic	Sfondo Velic	Velic壁紙	Papel de parede Velic	Обои Velic	Velic 墙纸
+VU meter	VU-Meter	Vúmetro	VU-mètre	VU meter	VUメーター	Medidor VU	Индикатор уровня	VU 表
+Verify certificates against the system trust store	Zertifikate mit dem Systemschlüsselbund prüfen	Verificar certificados con el almacén del sistema	Vérifier les certificats avec le trousseau du système	Verifica i certificati con l'archivio di sistema	証明書をシステムの信頼ストアで検証	Verificar certificados com o repositório do sistema	Проверять сертификаты по системному хранилищу	用系统信任库验证证书
+Vertical position	Vertikale Position	Posición vertical	Position verticale	Posizione verticale	縦位置	Posição vertical	Положение по вертикали	垂直位置
+Very short skip	Sehr kurzer Sprung	Salto muy corto	Saut très court	Salto brevissimo	ごく短いスキップ	Salto muito curto	Очень короткий переход	极短跳转
+Video Defaults	Video-Standards	Vídeo predeterminado	Vidéo par défaut	Video predefinito	ビデオの既定値	Padrões de vídeo	Видео по умолчанию	视频默认设置
+Video Settings	Videoeinstellungen	Ajustes de vídeo	Réglages vidéo	Impostazioni video	ビデオ設定	Configurações de vídeo	Настройки видео	视频设置
+Video Track	Videospur	Pista de vídeo	Piste vidéo	Traccia video	ビデオトラック	Faixa de vídeo	Видеодорожка	视频轨
+Video Effects	Videoeffekte	Efectos de vídeo	Effets vidéo	Effetti video	ビデオエフェクト	Efeitos de vídeo	Видеоэффекты	视频效果
+Video post-processing	Video-Nachbearbeitung	Posprocesado de vídeo	Post-traitement vidéo	Post-elaborazione video	ビデオの後処理	Pós-processamento de vídeo	Постобработка видео	视频后处理
+VideoLAN Website	VideoLAN-Website	Sitio web de VideoLAN	Site web de VideoLAN	Sito web VideoLAN	VideoLANのWebサイト	Site do VideoLAN	Сайт VideoLAN	VideoLAN 网站
+View Options	Darstellungsoptionen	Opciones de visualización	Options de présentation	Opzioni vista	表示オプション	Opções de exibição	Параметры вида	显示选项
+Visualization	Visualisierung	Visualización	Visualisation	Visualizzazione	視覚エフェクト	Visualização	Визуализация	可视化
+Visualizer	Visualisierung	Visualizador	Visualiseur	Visualizzatore	ビジュアライザ	Visualizador	Визуализатор	可视化效果
+Volume	Lautstärke	Volumen	Volume	Volume	音量	Volume	Громкость	音量
+Volume down	Leiser	Bajar volumen	Volume -	Volume giù	音量を下げる	Diminuir volume	Тише	音量减
+Volume step	Lautstärkeschritt	Paso de volumen	Pas du volume	Incremento volume	音量の刻み	Passo do volume	Шаг громкости	音量步长
+Volume up	Lauter	Subir volumen	Volume +	Volume su	音量を上げる	Aumentar volume	Громче	音量加
+Watched First	Gesehene zuerst	Vistos primero	Vus d'abord	Prima i visti	視聴済みを先に	Assistidos primeiro	Сначала просмотренные	已观看优先
+Waveform	Wellenform	Forma de onda	Forme d'onde	Forma d'onda	波形	Forma de onda	Волна	波形
+Waveform on the seek bar	Wellenform auf der Zeitleiste	Forma de onda en la barra de progreso	Forme d'onde sur la barre de progression	Forma d'onda sulla barra di avanzamento	シークバーに波形を表示	Forma de onda na barra de progresso	Волна на шкале времени	进度条上的波形
+Web remote control	Web-Fernbedienung	Control remoto web	Télécommande web	Telecomando web	Webリモコン	Controle remoto web	Веб-пульт	网页遥控器
+Web remote stopped	Web-Fernbedienung beendet	Control remoto web detenido	Télécommande web arrêtée	Telecomando web interrotto	Webリモコンを停止しました	Controle remoto web parado	Веб-пульт остановлен	网页遥控器已停止
+Welcome to Velic!	Willkommen bei Velic!	¡Te damos la bienvenida a Velic!	Bienvenue dans Velic !	Benvenuto in Velic!	Velicへようこそ！	Boas-vindas ao Velic!	Добро пожаловать в Velic!	欢迎使用 Velic！
+Wet	Effektanteil	Húmedo	Mouillé	Effetto	ウェット	Efeito	Влажный	湿声
+When minimized	Wenn minimiert	Al minimizar	En cas de réduction	Quando ridotto	最小化したとき	Ao minimizar	При сворачивании	最小化时
+When opening a folder	Beim Öffnen eines Ordners	Al abrir una carpeta	À l'ouverture d'un dossier	All'apertura di una cartella	フォルダを開くとき	Ao abrir uma pasta	При открытии папки	打开文件夹时
+When playback finishes	Wenn die Wiedergabe endet	Al terminar la reproducción	À la fin de la lecture	Al termine della riproduzione	再生が終わったとき	Quando a reprodução terminar	Когда воспроизведение закончится	播放结束时
+When the video is larger	Wenn das Video größer ist	Si el vídeo es más grande	Si la vidéo est plus grande	Se il video è più grande	ビデオが大きいとき	Quando o vídeo for maior	Если видео больше	视频较大时
+White	Weiß	Blanco	Blanc	Bianco	白	Branco	Белый	白色
+Width	Breite	Anchura	Largeur	Larghezza	幅	Largura	Ширина	宽度
+Window	Fenster	Ventana	Fenêtre	Finestra	ウインドウ	Janela	Окно	窗口
+Work	Arbeit	Trabajo	Travail	Lavoro	仕事	Trabalho	Работа	工作
+Write to the system log	Ins Systemprotokoll schreiben	Escribir en el registro del sistema	Écrire dans le journal système	Scrivi nel registro di sistema	システムログに書き込む	Gravar no log do sistema	Писать в системный журнал	写入系统日志
+Yadif	Yadif	Yadif	Yadif	Yadif	Yadif	Yadif	Yadif	Yadif
+Yellow	Gelb	Amarillo	Jaune	Giallo	黄	Amarelo	Жёлтый	黄色
+You can enter multiple links to load.	Du kannst mehrere Links eingeben.	Puedes introducir varios enlaces.	Vous pouvez saisir plusieurs liens.	Puoi inserire più link.	複数のリンクを入力できます。	Você pode inserir vários links.	Можно ввести несколько ссылок.	你可以输入多个链接。
+Zoom	Zoomen	Zoom	Réduire/agrandir	Zoom	拡大/縮小	Zoom	Масштаб	缩放
+e.g., Favorite TV Channels	z. B. Lieblingssender	p. ej., Canales favoritos	p. ex. Chaînes préférées	es. Canali preferiti	例: お気に入りのチャンネル	ex.: Canais favoritos	например, Любимые каналы	例如：喜爱的电视频道
+e.g., Favorite Videos	z. B. Lieblingsvideos	p. ej., Vídeos favoritos	p. ex. Vidéos préférées	es. Video preferiti	例: お気に入りのビデオ	ex.: Vídeos favoritos	например, Любимые видео	例如：喜爱的视频
+or click to add files	oder klicke, um Dateien hinzuzufügen	o haz clic para añadir archivos	ou cliquez pour ajouter des fichiers	o fai clic per aggiungere file	またはクリックしてファイルを追加	ou clique para adicionar arquivos	или нажмите, чтобы добавить файлы	或点按以添加文件
+Include subtitles	Untertitel einschließen	Incluir subtítulos	Inclure les sous-titres	Includi sottotitoli	字幕を含める	Incluir legendas	Включая субтитры	包含字幕
+Zoom In	Vergrößern	Acercar	Agrandir	Ingrandisci	拡大	Ampliar	Увеличить	放大
+Minimise	Im Dock ablegen	Minimizar	Placer dans le Dock	Contrai	しまう	Minimizar	Свернуть	最小化
+Length:	Länge:	Duración:	Durée :	Durata:	長さ：	Duração:	Длительность:	时长：
+Audio tracks are linked to the files; this build plays each file's own audio	Audiospuren sind mit den Dateien verknüpft; diese Version spielt jeweils den eigenen Ton der Datei	Las pistas de audio se vinculan a los archivos; esta versión reproduce el audio propio de cada archivo	Les pistes audio sont liées aux fichiers ; cette version lit l'audio propre à chaque fichier	Le tracce audio sono collegate ai file; questa versione riproduce l'audio di ciascun file	オーディオトラックはファイルに関連付けられます。このバージョンは各ファイル自体の音声を再生します	As faixas de áudio são vinculadas aos arquivos; esta versão reproduz o áudio de cada arquivo	Аудиодорожки привязаны к файлам; эта версия воспроизводит собственный звук каждого файла	音轨与文件关联；此版本播放每个文件自带的音频
+No subtitles matched. Online search needs an OpenSubtitles account, which this build does not include; files in this folder are searched instead.	Keine passenden Untertitel. Die Online-Suche braucht ein OpenSubtitles-Konto, das diese Version nicht enthält; stattdessen wird dieser Ordner durchsucht.	No hay subtítulos coincidentes. La búsqueda en línea necesita una cuenta de OpenSubtitles que esta versión no incluye; se busca en esta carpeta.	Aucun sous-titre trouvé. La recherche en ligne nécessite un compte OpenSubtitles, absent de cette version ; ce dossier est analysé à la place.	Nessun sottotitolo trovato. La ricerca online richiede un account OpenSubtitles, non incluso in questa versione; viene cercato in questa cartella.	一致する字幕はありません。オンライン検索にはこのバージョンにないOpenSubtitlesアカウントが必要なため、このフォルダ内を検索します。	Nenhuma legenda encontrada. A pesquisa online precisa de uma conta OpenSubtitles, que esta versão não inclui; esta pasta é pesquisada no lugar.	Подходящих субтитров нет. Для поиска в сети нужна учётная запись OpenSubtitles, которой нет в этой версии; вместо этого просматривается эта папка.	没有匹配的字幕。在线搜索需要 OpenSubtitles 账户，此版本未包含；改为搜索此文件夹。
+Press a key…	Taste drücken …	Pulsa una tecla…	Appuyez sur une touche…	Premi un tasto…	キーを押してください…	Pressione uma tecla…	Нажмите клавишу…	请按一个键…
+Add Audio Track…	Audiospur hinzufügen …	Añadir pista de audio…	Ajouter une piste audio…	Aggiungi traccia audio…	オーディオトラックを追加…	Adicionar faixa de áudio…	Добавить аудиодорожку…	添加音轨…
+Converting… you can keep watching meanwhile	Wird konvertiert … du kannst währenddessen weiterschauen	Convirtiendo… puedes seguir viendo mientras tanto	Conversion… vous pouvez continuer à regarder	Conversione… puoi continuare a guardare	変換中… その間も視聴を続けられます	Convertendo… você pode continuar assistindo	Конвертация… можно продолжать смотреть	正在转换… 你可以同时继续观看
+A→B Loop: Set Start	A→B-Schleife: Start setzen	Bucle A→B: fijar inicio	Boucle A→B : définir le début	Loop A→B: imposta inizio	A→Bループ: 開始点を設定	Loop A→B: definir início	Повтор A→B: задать начало	A→B 循环：设置起点
+A→B Loop: Set End	A→B-Schleife: Ende setzen	Bucle A→B: fijar final	Boucle A→B : définir la fin	Loop A→B: imposta fine	A→Bループ: 終了点を設定	Loop A→B: definir fim	Повтор A→B: задать конец	A→B 循环：设置终点
+A→B Loop: Turn Off	A→B-Schleife: Aus	Bucle A→B: desactivar	Boucle A→B : désactiver	Loop A→B: disattiva	A→Bループ: オフ	Loop A→B: desligar	Повтор A→B: выключить	A→B 循环：关闭
+Checking for updates…	Suche nach Updates …	Buscando actualizaciones…	Recherche de mises à jour…	Controllo aggiornamenti…	アップデートを確認中…	Verificando atualizações…	Проверка обновлений…	正在检查更新…
+Convert / Save…	Konvertieren / Sichern …	Convertir / guardar…	Convertir / enregistrer…	Converti / salva…	変換 / 保存…	Converter / salvar…	Конвертировать / сохранить…	转换 / 存储…
+Looking for cameras…	Kameras werden gesucht …	Buscando cámaras…	Recherche de caméras…	Ricerca videocamere…	カメラを検索中…	Procurando câmeras…	Поиск камер…	正在查找摄像头…
+Make a Donation…	Spenden …	Hacer un donativo…	Faire un don…	Fai una donazione…	寄付する…	Fazer uma doação…	Сделать пожертвование…	捐款…
+Online Documentation…	Online-Dokumentation …	Documentación en línea…	Documentation en ligne…	Documentazione online…	オンラインドキュメント…	Documentação online…	Документация в сети…	在线文档…
+Online Forum…	Online-Forum …	Foro en línea…	Forum en ligne…	Forum online…	オンラインフォーラム…	Fórum online…	Форум…	在线论坛…
+Add Bookmark  (⌘B)	Lesezeichen hinzufügen  (⌘B)	Añadir marcador  (⌘B)	Ajouter un signet  (⌘B)	Aggiungi segnalibro  (⌘B)	ブックマークを追加  (⌘B)	Adicionar marcador  (⌘B)	Добавить закладку  (⌘B)	添加书签  (⌘B)
+Allow Velic under Local Network to find TVs…	Velic unter „Lokales Netzwerk“ erlauben, um Fernseher zu finden …	Permite Velic en «Red local» para encontrar televisores…	Autorisez Velic dans « Réseau local » pour trouver des téléviseurs…	Consenti Velic in «Rete locale» per trovare le TV…	テレビを探すには「ローカルネットワーク」でVelicを許可…	Permita o Velic em "Rede local" para encontrar TVs…	Разрешите Velic доступ к локальной сети, чтобы найти телевизоры…	在"本地网络"中允许 Velic 以查找电视…
+No TV found · Search again	Kein Fernseher gefunden · Erneut suchen	No se encontró ningún televisor · Buscar de nuevo	Aucun téléviseur trouvé · Rechercher à nouveau	Nessuna TV trovata · Cerca di nuovo	テレビが見つかりません · 再検索	Nenhuma TV encontrada · Pesquisar novamente	Телевизор не найден · Искать снова	未找到电视 · 再次搜索
+Searching…	Suche …	Buscando…	Recherche…	Ricerca…	検索中…	Pesquisando…	Поиск…	正在搜索…
+Drop media here or press ⌘O	Medien hier ablegen oder ⌘O drücken	Suelta medios aquí o pulsa ⌘O	Déposez des médias ici ou appuyez sur ⌘O	Rilascia qui i media o premi ⌘O	ここにメディアをドロップするか ⌘O を押す	Solte a mídia aqui ou pressione ⌘O	Перетащите медиа сюда или нажмите ⌘O	将媒体拖到此处或按 ⌘O
+Loading…	Wird geladen …	Cargando…	Chargement…	Caricamento…	読み込み中…	Carregando…	Загрузка…	正在载入…
+ON	EIN	SÍ	OUI	SÌ	オン	SIM	ВКЛ	开
+OFF	AUS	NO	NON	NO	オフ	NÃO	ВЫКЛ	关
+Continue from	Fortsetzen ab	Continuar desde	Reprendre à	Riprendi da	続きから再生:	Continuar de	Продолжить с	从此处继续：
+Playing on	Wiedergabe auf	Reproduciendo en	Lecture sur	In riproduzione su	再生先:	Reproduzindo em	Воспроизводится на	正在播放于
+Open this address in any player on your network	Öffne diese Adresse in einem Player in deinem Netzwerk	Abre esta dirección en cualquier reproductor de tu red	Ouvrez cette adresse dans un lecteur de votre réseau	Apri questo indirizzo in un lettore della tua rete	このアドレスをネットワーク上のプレーヤーで開いてください	Abra este endereço em qualquer player da sua rede	Откройте этот адрес в любом плеере вашей сети	在你网络中的任意播放器中打开此地址
+Saved	Gesichert:	Guardado:	Enregistré :	Salvato:	保存:	Salvo:	Сохранено:	已存储：
+Access token	Zugriffstoken	Token de acceso	Jeton d'accès	Token di accesso	アクセストークン	Token de acesso	Токен доступа	访问令牌
+Address	Adresse	Dirección	Adresse	Indirizzo	アドレス	Endereço	Адрес	地址
+Turn on the web remote to get its address	Web-Fernbedienung einschalten, um die Adresse zu sehen	Activa el control remoto web para ver su dirección	Activez la télécommande web pour obtenir son adresse	Attiva il telecomando web per vederne l'indirizzo	Webリモコンをオンにするとアドレスが表示されます	Ative o controle remoto web para ver o endereço	Включите веб-пульт, чтобы увидеть адрес	打开网页遥控器以获取地址
+Equalizer bands	Equalizer-Bänder	Bandas del ecualizador	Bandes de l'égaliseur	Bande dell'equalizzatore	イコライザーのバンド	Bandas do equalizador	Полосы эквалайзера	均衡器频段
+Stereo widener	Stereo-Verbreiterung	Ampliación estéreo	Élargisseur stéréo	Allargamento stereo	ステレオ拡張	Ampliação estéreo	Расширение стерео	立体声扩展
+Last.fm username	Last.fm-Benutzername	Nombre de usuario de Last.fm	Nom d'utilisateur Last.fm	Nome utente Last.fm	Last.fm ユーザー名	Nome de usuário do Last.fm	Имя пользователя Last.fm	Last.fm 用户名
+Confirm	Bestätigen	Confirmar	Confirmer	Conferma	確認	Confirmar	Подтвердить	确认
+Reset every setting? Your library, playlists and shortcuts are kept.	Alle Einstellungen zurücksetzen? Mediathek, Wiedergabelisten und Tastenkürzel bleiben erhalten.	¿Restablecer todos los ajustes? Se conservan la biblioteca, las listas y los atajos.	Réinitialiser tous les réglages ? La bibliothèque, les listes de lecture et les raccourcis sont conservés.	Ripristinare tutte le impostazioni? Libreria, playlist e scorciatoie vengono mantenute.	すべての設定をリセットしますか？ライブラリ、プレイリスト、ショートカットは残ります。	Redefinir todos os ajustes? A biblioteca, as playlists e os atalhos são mantidos.	Сбросить все настройки? Медиатека, плейлисты и сочетания клавиш сохранятся.	重置所有设置？媒体库、播放列表和快捷键会保留。
+Velic is a free and open source player for video and music. It opens almost any file, network stream or disc, and works the same on macOS, Windows and Linux.	Velic ist ein freier, quelloffener Player für Video und Musik. Er öffnet fast jede Datei, jeden Netzwerkstream und jedes Medium und läuft auf macOS, Windows und Linux gleich.	Velic es un reproductor libre y de código abierto para vídeo y música. Abre casi cualquier archivo, transmisión de red o disco, y funciona igual en macOS, Windows y Linux.	Velic est un lecteur vidéo et audio libre et open source. Il ouvre presque tous les fichiers, flux réseau et disques, et fonctionne de la même façon sur macOS, Windows et Linux.	Velic è un lettore libero e open source per video e musica. Apre quasi ogni file, flusso di rete o disco e funziona allo stesso modo su macOS, Windows e Linux.	Velicは、動画と音楽のための無料のオープンソースプレーヤーです。ほとんどのファイル、ネットワークストリーム、ディスクを開くことができ、macOS、Windows、Linuxで同じように使えます。	Velic é um player livre e de código aberto para vídeo e música. Abre quase qualquer arquivo, transmissão de rede ou disco e funciona da mesma forma no macOS, Windows e Linux.	Velic — свободный проигрыватель видео и музыки с открытым кодом. Он открывает почти любые файлы, сетевые потоки и диски и одинаково работает в macOS, Windows и Linux.	Velic 是一款自由开源的视频和音乐播放器。它几乎可以打开任何文件、网络串流或光盘，在 macOS、Windows 和 Linux 上用法一致。
+Velic is free software: you can use, study, share and change it under the GNU General Public License, version 3 or later.\n\nVelic is an independent player. It isn't made or endorsed by VideoLAN, the makers of VLC, and contains none of VLC's code. Its look is based on JUXTOPPOSED's “VLC Redesign”.\n\nVelic includes ffmpeg, which is also under the GPL, and the Inter typeface, under the SIL Open Font License.	Velic ist freie Software: Du darfst sie unter der GNU General Public License, Version 3 oder neuer, nutzen, untersuchen, weitergeben und ändern.\n\nVelic ist ein unabhängiger Player. Er stammt nicht von VideoLAN, den Machern von VLC, wird von ihnen nicht unterstützt und enthält keinen VLC-Code. Das Aussehen beruht auf „VLC Redesign“ von JUXTOPPOSED.\n\nVelic enthält ffmpeg, ebenfalls unter der GPL, und die Schrift Inter unter der SIL Open Font License.	Velic es software libre: puedes usarlo, estudiarlo, compartirlo y modificarlo según la Licencia Pública General de GNU, versión 3 o posterior.\n\nVelic es un reproductor independiente. No lo crea ni lo respalda VideoLAN, los autores de VLC, y no contiene código de VLC. Su aspecto se basa en «VLC Redesign» de JUXTOPPOSED.\n\nVelic incluye ffmpeg, también bajo la GPL, y la tipografía Inter, bajo la SIL Open Font License.	Velic est un logiciel libre : vous pouvez l'utiliser, l'étudier, le partager et le modifier selon la licence publique générale GNU, version 3 ou ultérieure.\n\nVelic est un lecteur indépendant. Il n'est ni créé ni approuvé par VideoLAN, les auteurs de VLC, et ne contient aucun code de VLC. Son apparence s'inspire de « VLC Redesign » de JUXTOPPOSED.\n\nVelic inclut ffmpeg, également sous GPL, et la police Inter, sous licence SIL Open Font.	Velic è software libero: puoi usarlo, studiarlo, condividerlo e modificarlo secondo la GNU General Public License, versione 3 o successiva.\n\nVelic è un lettore indipendente. Non è creato né approvato da VideoLAN, gli autori di VLC, e non contiene codice di VLC. Il suo aspetto si basa su «VLC Redesign» di JUXTOPPOSED.\n\nVelic include ffmpeg, anch'esso sotto GPL, e il carattere Inter, sotto SIL Open Font License.	Velicは自由ソフトウェアです。GNU General Public License バージョン3以降のもとで、使用、研究、共有、改変ができます。\n\nVelicは独立したプレーヤーです。VLCの開発元であるVideoLANが制作・承認したものではなく、VLCのコードは含まれていません。デザインはJUXTOPPOSEDの「VLC Redesign」に基づいています。\n\nVelicには、同じくGPLのffmpegと、SIL Open Font LicenseのInter書体が含まれています。	Velic é software livre: você pode usá-lo, estudá-lo, compartilhá-lo e modificá-lo sob a Licença Pública Geral GNU, versão 3 ou posterior.\n\nVelic é um player independente. Não é feito nem endossado pela VideoLAN, os criadores do VLC, e não contém código do VLC. Sua aparência se baseia em “VLC Redesign”, de JUXTOPPOSED.\n\nVelic inclui o ffmpeg, também sob a GPL, e a fonte Inter, sob a SIL Open Font License.	Velic — свободная программа: её можно использовать, изучать, распространять и изменять на условиях GNU General Public License версии 3 или новее.\n\nVelic — независимый проигрыватель. Он не создан и не одобрен VideoLAN, разработчиками VLC, и не содержит кода VLC. Внешний вид основан на «VLC Redesign» от JUXTOPPOSED.\n\nВ Velic входят ffmpeg, также под GPL, и шрифт Inter под SIL Open Font License.	Velic 是自由软件：你可以依据 GNU 通用公共许可证第 3 版或更高版本使用、研究、分享和修改它。\n\nVelic 是独立的播放器，并非由 VLC 的开发者 VideoLAN 制作或认可，也不包含任何 VLC 代码。其外观基于 JUXTOPPOSED 的“VLC Redesign”。\n\nVelic 包含同样采用 GPL 的 ffmpeg，以及采用 SIL 开放字体许可证的 Inter 字体。
+Version	Version	Versión	Version	Versione	バージョン	Versão	Версия	版本
+Checking for updates	Suche nach Updates	Buscando actualizaciones	Recherche de mises à jour	Ricerca aggiornamenti	アップデートを確認中	Verificando atualizações	Проверка обновлений	正在检查更新
+Velic is up to date	Velic ist aktuell	Velic está actualizado	Velic est à jour	Velic è aggiornato	Velicは最新です	O Velic está atualizado	Установлена последняя версия Velic	Velic 已是最新版本
+A new version is ready.	Eine neue Version ist da.	Hay una versión nueva.	Une nouvelle version est disponible.	È pronta una nuova versione.	新しいバージョンがあります。	Há uma nova versão.	Доступна новая версия.	有新版本可用。
+Later	Später	Más tarde	Plus tard	Più tardi	後で	Depois	Позже	稍后
+Update and restart	Aktualisieren und neu starten	Actualizar y reiniciar	Mettre à jour et relancer	Aggiorna e riavvia	更新して再起動	Atualizar e reiniciar	Обновить и перезапустить	更新并重启
+Download	Herunterladen	Descargar	Télécharger	Scarica	ダウンロード	Baixar	Скачать	下载
+Download page	Download-Seite	Página de descarga	Page de téléchargement	Pagina di download	ダウンロードページ	Página de download	Страница загрузки	下载页面
+Downloading	Wird geladen	Descargando	Téléchargement	Download in corso	ダウンロード中	Baixando	Загрузка	正在下载
+Installing	Wird installiert	Instalando	Installation	Installazione	インストール中	Instalando	Установка	正在安装
+Velic will restart in a moment.	Velic startet gleich neu.	Velic se reiniciará en un momento.	Velic va redémarrer dans un instant.	Velic si riavvierà tra un momento.	まもなくVelicが再起動します。	O Velic será reiniciado em instantes.	Velic сейчас перезапустится.	Velic 即将重启。
+You can also get it from the download page.	Du bekommst sie auch auf der Download-Seite.	También puedes obtenerla en la página de descarga.	Vous pouvez aussi l'obtenir sur la page de téléchargement.	Puoi scaricarla anche dalla pagina di download.	ダウンロードページからも入手できます。	Você também pode obtê-la na página de download.	Её также можно скачать на странице загрузки.	你也可以从下载页面获取。
+Couldn't install the update	Update konnte nicht installiert werden	No se pudo instalar la actualización	Impossible d'installer la mise à jour	Impossibile installare l'aggiornamento	アップデートをインストールできませんでした	Não foi possível instalar a atualização	Не удалось установить обновление	无法安装更新
+The download didn't finish	Der Download wurde nicht abgeschlossen	La descarga no terminó	Le téléchargement n'a pas abouti	Il download non è stato completato	ダウンロードが完了しませんでした	O download não foi concluído	Загрузка не завершилась	下载未完成
+The download was damaged, so it wasn't installed	Der Download war beschädigt und wurde nicht installiert	La descarga estaba dañada, así que no se instaló	Le téléchargement était endommagé et n'a pas été installé	Il download era danneggiato e non è stato installato	ダウンロードが破損していたため、インストールしませんでした	O download estava corrompido e não foi instalado	Загрузка повреждена и не была установлена	下载已损坏，因此未安装
+Coming soon	Demnächst	Próximamente	Bientôt disponible	In arrivo	近日対応	Em breve	Скоро	即将推出
+Check for updates	Nach Updates suchen	Buscar actualizaciones	Rechercher les mises à jour	Controlla aggiornamenti	アップデートを確認	Verificar atualizações	Проверить обновления	检查更新
+Media keys	Medientasten	Teclas multimedia	Touches multimédias	Tasti multimediali	メディアキー	Teclas de mídia	Мультимедийные клавиши	媒体键
+Play and skip with Velic's own shortcuts, which you can change.	Wiedergabe und Springen gehen mit Velics eigenen, änderbaren Tastenkürzeln.	Reproduce y salta con los atajos de Velic, que puedes cambiar.	Lisez et passez avec les raccourcis de Velic, que vous pouvez modifier.	Riproduci e salta con le scorciatoie di Velic, che puoi cambiare.	再生やスキップには、変更可能なVelicのショートカットを使えます。	Reproduza e pule com os atalhos do Velic, que você pode alterar.	Для воспроизведения и перехода есть настраиваемые сочетания клавиш Velic.	可使用 Velic 自带的快捷键播放和跳转，并可自行更改。
+DVD and Blu-ray menus	DVD- und Blu-ray-Menüs	Menús de DVD y Blu-ray	Menus DVD et Blu-ray	Menu DVD e Blu-ray	DVDとBlu-rayのメニュー	Menus de DVD e Blu-ray	Меню DVD и Blu-ray	DVD 和蓝光菜单
+Discs play title by title; copy-protected discs don't open yet.	Medien werden Titel für Titel abgespielt; kopiergeschützte öffnen noch nicht.	Los discos se reproducen título a título; los protegidos aún no se abren.	Les disques se lisent titre par titre ; les disques protégés ne s'ouvrent pas encore.	I dischi si riproducono titolo per titolo; quelli protetti non si aprono ancora.	ディスクはタイトルごとに再生されます。コピーガード付きディスクはまだ開けません。	Os discos tocam título a título; discos protegidos ainda não abrem.	Диски воспроизводятся по частям; защищённые от копирования пока не открываются.	光盘按标题播放；受版权保护的光盘暂时无法打开。
+Chromecast and AirPlay	Chromecast und AirPlay	Chromecast y AirPlay	Chromecast et AirPlay	Chromecast e AirPlay	ChromecastとAirPlay	Chromecast e AirPlay	Chromecast и AirPlay	Chromecast 和 AirPlay
+Casting reaches DLNA TVs and speakers for now.	Streamen geht vorerst an DLNA-Fernseher und -Lautsprecher.	Por ahora se transmite a televisores y altavoces DLNA.	Pour l'instant, la diffusion atteint les TV et enceintes DLNA.	Per ora si trasmette a TV e altoparlanti DLNA.	今のところ、DLNA対応のテレビとスピーカーにキャストできます。	Por enquanto, a transmissão alcança TVs e alto-falantes DLNA.	Пока трансляция работает с телевизорами и колонками DLNA.	目前可投放到 DLNA 电视和音箱。
+Tray icon on Windows and Linux	Infobereichssymbol unter Windows und Linux	Icono de bandeja en Windows y Linux	Icône de zone de notification sous Windows et Linux	Icona nell'area di notifica su Windows e Linux	WindowsとLinuxのトレイアイコン	Ícone de bandeja no Windows e Linux	Значок в трее в Windows и Linux	Windows 和 Linux 托盘图标
+The menu-bar icon is on the Mac only.	Das Menüleistensymbol gibt es nur auf dem Mac.	El icono de la barra de menús solo está en Mac.	L'icône de la barre des menus n'existe que sur Mac.	L'icona nella barra dei menu c'è solo su Mac.	メニューバーのアイコンはMacのみです。	O ícone na barra de menus existe só no Mac.	Значок в строке меню есть только на Mac.	菜单栏图标目前仅限 Mac。
+Notifications on Windows and Linux	Mitteilungen unter Windows und Linux	Notificaciones en Windows y Linux	Notifications sous Windows et Linux	Notifiche su Windows e Linux	WindowsとLinuxの通知	Notificações no Windows e Linux	Уведомления в Windows и Linux	Windows 和 Linux 通知
+“Now playing” notifications are on the Mac only.	„Aktueller Titel“-Mitteilungen gibt es nur auf dem Mac.	Las notificaciones de reproducción solo están en Mac.	Les notifications de lecture n'existent que sur Mac.	Le notifiche di riproduzione ci sono solo su Mac.	「再生中」の通知はMacのみです。	As notificações de reprodução existem só no Mac.	Уведомления о воспроизведении есть только на Mac.	“正在播放”通知目前仅限 Mac。
+Video wallpaper on Windows and Linux	Videohintergrund unter Windows und Linux	Vídeo de fondo en Windows y Linux	Fond d'écran vidéo sous Windows et Linux	Sfondo video su Windows e Linux	WindowsとLinuxの動画壁紙	Papel de parede em vídeo no Windows e Linux	Видеообои в Windows и Linux	Windows 和 Linux 视频壁纸
+Playing a video as the desktop is on the Mac only.	Videos als Schreibtischhintergrund gibt es nur auf dem Mac.	Reproducir un vídeo como escritorio solo está en Mac.	La lecture d'une vidéo en fond d'écran n'existe que sur Mac.	Riprodurre un video come sfondo è possibile solo su Mac.	動画を壁紙として再生できるのはMacのみです。	Reproduzir um vídeo como área de trabalho existe só no Mac.	Видео в качестве обоев работает только на Mac.	将视频作为桌面播放目前仅限 Mac。
+Pausing for other apps on Windows and Linux	Pause bei anderen Apps unter Windows und Linux	Pausa por otras apps en Windows y Linux	Pause pour d'autres apps sous Windows et Linux	Pausa per altre app su Windows e Linux	WindowsとLinuxでの他のアプリ再生時の一時停止	Pausar para outros apps no Windows e Linux	Пауза для других программ в Windows и Linux	Windows 和 Linux 上为其他应用暂停
+Velic can pause when another app plays sound on the Mac only.	Nur auf dem Mac pausiert Velic, wenn eine andere App Ton abspielt.	Solo en Mac puede Velic pausarse cuando suena otra app.	Velic ne se met en pause pour une autre app que sur Mac.	Velic può mettersi in pausa per un'altra app solo su Mac.	他のアプリが音を出したときに一時停止できるのはMacのみです。	O Velic só pausa quando outro app toca som no Mac.	Velic приостанавливается при звуке из другой программы только на Mac.	目前仅在 Mac 上可在其他应用发声时暂停。
+Full skins	Vollständige Skins	Skins completas	Skins complets	Skin complete	完全なスキン	Skins completas	Полные скины	完整皮肤
+Skins change the accent colour; whole VLC skin files don't load yet.	Skins ändern die Akzentfarbe; ganze VLC-Skins laden noch nicht.	Las skins cambian el color de acento; las de VLC completas aún no se cargan.	Les skins changent la couleur d'accentuation ; les skins VLC complets ne se chargent pas encore.	Le skin cambiano il colore d'accento; le skin VLC complete non si caricano ancora.	スキンではアクセントカラーを変更できます。VLCのスキンファイルはまだ読み込めません。	As skins mudam a cor de destaque; skins completas do VLC ainda não carregam.	Скины меняют цвет акцента; полные скины VLC пока не загружаются.	皮肤可更改强调色；暂不支持加载完整的 VLC 皮肤文件。
+Last.fm without a helper app	Last.fm ohne Hilfsprogramm	Last.fm sin app auxiliar	Last.fm sans application tierce	Last.fm senza app di supporto	補助アプリなしのLast.fm	Last.fm sem app auxiliar	Last.fm без вспомогательной программы	无需辅助应用的 Last.fm
+Songs you play are sent through an address you enter in Settings.	Gespielte Titel gehen über eine Adresse, die du in den Einstellungen angibst.	Las canciones se envían a una dirección que indicas en Ajustes.	Les titres joués passent par une adresse saisie dans les réglages.	I brani riprodotti passano da un indirizzo inserito nelle Impostazioni.	再生した曲は、設定で入力したアドレス経由で送信されます。	As músicas tocadas são enviadas por um endereço informado nas Configurações.	Прослушанные песни отправляются через адрес, указанный в настройках.	播放过的歌曲会通过你在设置中填写的地址发送。
+Camera recordings with sound on Linux	Kameraaufnahmen mit Ton unter Linux	Grabaciones de cámara con sonido en Linux	Enregistrements caméra avec son sous Linux	Registrazioni della fotocamera con audio su Linux	Linuxでの音声付きカメラ録画	Gravações da câmera com som no Linux	Запись с камеры со звуком в Linux	Linux 上带声音的摄像头录制
+The camera's picture is recorded without the microphone.	Das Kamerabild wird ohne Mikrofon aufgenommen.	La imagen de la cámara se graba sin el micrófono.	L'image de la caméra est enregistrée sans le micro.	L'immagine della fotocamera viene registrata senza microfono.	カメラの映像はマイクなしで録画されます。	A imagem da câmera é gravada sem o microfone.	Изображение с камеры записывается без микрофона.	摄像头画面录制时不含麦克风声音。
+Show in File Explorer	Im Datei-Explorer anzeigen	Mostrar en el Explorador de archivos	Afficher dans l'Explorateur de fichiers	Mostra in Esplora file	エクスプローラーで表示	Mostrar no Explorador de Arquivos	Показать в проводнике	在文件资源管理器中显示
+Show in Files	In Dateien anzeigen	Mostrar en Archivos	Afficher dans Fichiers	Mostra in File	ファイルで表示	Mostrar em Arquivos	Показать в файлах	在文件中显示
+Hide the picture	Bild ausblenden	Ocultar la imagen	Masquer l'image	Nascondi l'immagine	映像を隠す	Ocultar a imagem	Скрыть изображение	隐藏画面
+Show the picture	Bild einblenden	Mostrar la imagen	Afficher l'image	Mostra l'immagine	映像を表示	Mostrar a imagem	Показать изображение	显示画面
+No folder chosen yet	Noch kein Ordner gewählt	Aún no has elegido carpeta	Aucun dossier choisi	Nessuna cartella scelta	フォルダーが未選択です	Nenhuma pasta escolhida	Папка не выбрана	尚未选择文件夹
+item	Element	elemento	élément	elemento	項目	item	элемент	个项目
+Remove from Library	Aus der Mediathek entfernen	Quitar de la biblioteca	Retirer de la médiathèque	Rimuovi dalla libreria	ライブラリから削除	Remover da biblioteca	Убрать из медиатеки	从媒体库移除
+Remove from the queue	Aus der Warteschlange entfernen	Quitar de la cola	Retirer de la file	Rimuovi dalla coda	キューから削除	Remover da fila	Убрать из очереди	从队列中移除
+This couldn't be opened	Das konnte nicht geöffnet werden	No se pudo abrir	Impossible d'ouvrir ce média	Impossibile aprirlo	開けませんでした	Não foi possível abrir	Не удалось открыть	无法打开
+Screen readers	Bildschirmleseprogramme	Lectores de pantalla	Lecteurs d'écran	Lettori di schermo	スクリーンリーダー	Leitores de tela	Программы чтения с экрана	屏幕阅读器
+The window doesn't describe itself to them yet.	Das Fenster beschreibt sich ihnen noch nicht.	La ventana aún no se describe para ellos.	La fenêtre ne se décrit pas encore à eux.	La finestra non si descrive ancora per loro.	ウィンドウの内容はまだ読み上げに対応していません。	A janela ainda não se descreve para eles.	Окно пока не описывает им своё содержимое.	窗口暂时还不能被它们读取。

@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="20 768 24 24" fill="none"><g xmlns="http://www.w3.org/2000/svg" id="name=ui, direction=default, state=default, value=default, EQ=default, two-tone=no">
+<g id="Frame 1_91">
+<mask id="stroke18_0_1" fill="white">
+<path d="M23 774C23 772.343 24.3431 771 26 771H38C39.6569 771 41 772.343 41 774V786C41 787.657 39.6569 789 38 789H26C24.3431 789 23 787.657 23 786V774Z" />
+</mask>
+<path id="Rectangle 2_18" d="M26 789H38C39.6569 789 41 787.657 41 786V774C41 772.343 39.6569 771 38 771H26C24.3431 771 23 772.343 23 774V786C23 787.657 24.3431 789 26 789Z" stroke-width="3" stroke="#8F8F8F" mask="url(#stroke18_0_1)" />
+<path id="Vector 115" d="M28 776L36 784" stroke-width="1.5" stroke-linecap="round" stroke="#AB6314" />
+</g>
+</g>
+</svg>

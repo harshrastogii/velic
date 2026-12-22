@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="196 240 24 24" fill="none"><g xmlns="http://www.w3.org/2000/svg" id="name=collapse-sidebar, direction=default, state=default, value=default, EQ=default, two-tone=no">
+<g id="Frame_51">
+<mask id="stroke6_0_1" fill="white">
+<path d="M199 246C199 244.343 200.343 243 202 243H214C215.657 243 217 244.343 217 246V258C217 259.657 215.657 261 214 261H202C200.343 261 199 259.657 199 258V246Z" />
+</mask>
+<path id="Rectangle 2_7" d="M202 261H214C215.657 261 217 259.657 217 258V246C217 244.343 215.657 243 214 243H202C200.343 243 199 244.343 199 246V258C199 259.657 200.343 261 202 261Z" stroke-width="3" stroke="#8F8F8F" mask="url(#stroke6_0_1)" />
+<rect id="Rectangle 4_4" x="202" y="246" width="2" height="12" rx="0.5" fill="#8F8F8F" />
+<path id="Vector 27_2" d="M209.143 254L207 252L209.143 250M207 252H213" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" stroke="#8F8F8F" />
+</g>
+</g>
+</svg>

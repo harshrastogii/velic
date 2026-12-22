@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="108 768 24 24" fill="none"><g xmlns="http://www.w3.org/2000/svg" id="name=genre, direction=default, state=default, value=default, EQ=default, two-tone=no">
+<g id="Frame 1_93">
+<mask id="stroke20_0_1" fill="white">
+<path d="M111 772C111 770.343 112.343 769 114 769H126C127.657 769 129 770.343 129 772V788C129 789.657 127.657 791 126 791H114C112.343 791 111 789.657 111 788V772Z" />
+</mask>
+<path id="Rectangle 2_20" d="M114 791H126C127.657 791 129 789.657 129 788V772C129 770.343 127.657 769 126 769H114C112.343 769 111 770.343 111 772V788C111 789.657 112.343 791 114 791Z" stroke-width="3" stroke="#8F8F8F" mask="url(#stroke20_0_1)" />
+<circle id="Ellipse 21" cx="120" cy="783" r="4.25" stroke-width="1.5" stroke="#8F8F8F" />
+<circle id="Ellipse 23" cx="120" cy="774" r="2" fill="#8F8F8F" />
+<circle id="Ellipse 32" cx="120" cy="783" r="2" fill="#8F8F8F" />
+</g>
+</g>
+</svg>

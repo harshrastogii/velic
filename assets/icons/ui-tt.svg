@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="64 768 24 24" fill="none"><g xmlns="http://www.w3.org/2000/svg" id="name=ui, direction=default, state=default, value=default, EQ=default, two-tone=yes">
+<g id="Frame 1_92">
+<mask id="stroke19_0_1" fill="white">
+<path d="M67 774C67 772.343 68.3431 771 70 771H82C83.6569 771 85 772.343 85 774V786C85 787.657 83.6569 789 82 789H70C68.3431 789 67 787.657 67 786V774Z" />
+</mask>
+<path id="Rectangle 2_19" d="M70 789H82C83.6569 789 85 787.657 85 786V774C85 772.343 83.6569 771 82 771H70C68.3431 771 67 772.343 67 774V786C67 787.657 68.3431 789 70 789Z" stroke-width="3" stroke="#8F8F8F" mask="url(#stroke19_0_1)" />
+<path id="Vector 115_2" d="M81.0005 775H71" stroke-width="1.5" stroke-linecap="round" stroke="#AB6314" />
+<path id="Vector 116" d="M81.0005 785H71" stroke-width="1.5" stroke-linecap="round" stroke="#AB6314" />
+</g>
+</g>
+</svg>

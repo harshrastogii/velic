@@ -1,0 +1,160 @@
+# Push a tag like v0.2.0 to build every installer into a draft release.
+# Nothing is public, and no installed copy sees the update, until the draft is
+# published by hand. See CONTRIBUTING.md. Started by hand from the Actions
+# page, it only builds and tests the installers.
+name: Release
+on:
+  push:
+    tags: ["v*"]
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency: release-${{ github.ref }}
+env:
+  CARGO_TERM_COLOR: always
+  GH_TOKEN: ${{ github.token }}
+  GH_REPO: ${{ github.repository }}
+  TAG: ${{ github.ref_name }}
+jobs:
+  check:
+    runs-on: ubuntu-22.04
+    steps:
+      - uses: actions/checkout@v7
+      - name: The tag must match the version in Cargo.toml
+        if: github.ref_type == 'tag'
+        run: |
+          version="$(sed -n 's/^version = "\(.*\)"/\1/p' Cargo.toml | head -1)"
+          [ "$TAG" = "v$version" ] || { echo "::error::The tag is $TAG but Cargo.toml says $version"; exit 1; }
+          [ -s .github/release-notes.md ]
+
+  build:
+    needs: check
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { os: macos-15, name: mac-aarch64 }
+          - { os: macos-15-intel, name: mac-x64 }
+          - { os: windows-2022, name: windows-x64 }
+          - { os: ubuntu-22.04, name: linux-x64 }
+          - { os: ubuntu-22.04-arm, name: linux-aarch64 }
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v7
+      - uses: Swatinem/rust-cache@v2
+
+      - name: Build (macOS)
+        if: runner.os == 'macOS'
+        run: packaging/mac.sh
+      - name: Test the disk image (macOS)
+        if: runner.os == 'macOS'
+        run: |
+          hdiutil attach dist/*.dmg -nobrowse -mountpoint "$RUNNER_TEMP/dmg"
+          cp -R "$RUNNER_TEMP/dmg/Velic.app" "$RUNNER_TEMP/"
+          hdiutil detach "$RUNNER_TEMP/dmg"
+          codesign --verify --deep --strict "$RUNNER_TEMP/Velic.app"
+          # everything must come with the app or with macOS
+          ! otool -L "$RUNNER_TEMP"/Velic.app/Contents/{MacOS,Frameworks}/* | grep -E '@rpath|/opt/|/usr/local|/Users/'
+          packaging/smoke.sh "$RUNNER_TEMP/Velic.app/Contents/MacOS/velic" shots
+          rm -rf dist/Velic.app
+
+      - name: Build (Windows)
+        if: runner.os == 'Windows'
+        shell: pwsh
+        run: |
+          if (-not (Get-Command makensis -ErrorAction SilentlyContinue) -and -not (Test-Path "${env:ProgramFiles(x86)}\NSIS\makensis.exe")) { choco install nsis -y --no-progress }
+          packaging\windows.ps1
+      - name: Test the installer (Windows)
+        if: runner.os == 'Windows'
+        shell: pwsh
+        run: |
+          $setup = (Resolve-Path dist\Velic_windows_x64-setup.exe).Path
+          Start-Process $setup /S -Wait
+          $dir = "$env:LOCALAPPDATA\Programs\Velic"
+          .github\mesa.ps1 $dir
+          bash packaging/smoke.sh "$(cygpath -u $dir)/velic.exe" shots
+          if ($LASTEXITCODE) { exit 1 }
+          Remove-Item "$dir\opengl32.dll", "$dir\libgallium_wgl.dll"
+          # an update over a running copy, then a clean removal
+          Start-Process $setup /S -Wait
+          Start-Process "$dir\uninstall.exe" "/S _?=$dir" -Wait
+          Remove-Item "$dir\uninstall.exe" -ErrorAction SilentlyContinue
+          if (Test-Path "$dir\velic.exe") { throw "velic.exe is still there after uninstalling" }
+          if (Test-Path "$env:APPDATA\Microsoft\Windows\Start Menu\Programs\Velic.lnk") { throw "The shortcut is still there" }
+
+      - name: Build (Linux)
+        if: runner.os == 'Linux'
+        run: |
+          .github/linux-deps.sh
+          desktop-file-validate packaging/velic.desktop
+          packaging/linux.sh
+      - name: Test the packages (Linux)
+        if: runner.os == 'Linux'
+        run: |
+          # the AppImage first, while nothing is installed
+          chmod +x dist/*.AppImage
+          (cd "$RUNNER_TEMP" && "$GITHUB_WORKSPACE"/dist/*.AppImage --appimage-extract >/dev/null)
+          xvfb-run -a -s "-screen 0 1920x1200x24" packaging/smoke.sh "$RUNNER_TEMP/squashfs-root/usr/lib/velic/velic" shots/appimage
+          "$RUNNER_TEMP/squashfs-root/usr/lib/velic/curl" --cacert /etc/ssl/certs/ca-certificates.crt -sSfo /dev/null https://github.com
+          sudo apt-get install -y "$PWD"/dist/*.deb
+          xvfb-run -a -s "-screen 0 1920x1200x24" packaging/smoke.sh /usr/bin/velic shots/deb
+          sudo apt-get remove -y velic
+          rpm -qpl dist/*.rpm | grep -qx /usr/bin/velic
+
+      - uses: actions/upload-artifact@v7
+        if: always()
+        with:
+          name: pictures-${{ matrix.name }}
+          path: shots/**/*.png
+          if-no-files-found: ignore
+          retention-days: 7
+      - uses: actions/upload-artifact@v7
+        with:
+          name: files-${{ matrix.name }}
+          path: dist/Velic_*
+          if-no-files-found: error
+          retention-days: 7
+
+  fedora:
+    needs: build
+    runs-on: ubuntu-22.04
+    container: fedora:latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/download-artifact@v8
+        with: { name: files-linux-x64, path: dist }
+      - name: Test the .rpm on Fedora
+        run: |
+          dnf install -y -q dist/Velic_linux_x64.rpm xorg-x11-server-Xvfb xorg-x11-xauth mesa-dri-drivers which
+          xvfb-run -a -s "-screen 0 1920x1200x24" packaging/smoke.sh /usr/bin/velic shots
+
+  # needs every installer: a half-finished release never reaches the draft
+  draft:
+    needs: [build, fedora]
+    if: github.ref_type == 'tag'
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/download-artifact@v8
+        with: { pattern: files-*, path: dist, merge-multiple: true }
+      - name: Write and sign latest.json
+        env:
+          UPDATE_KEY: ${{ secrets.UPDATE_KEY }}
+        run: |
+          umask 077
+          printf '%s\n' "$UPDATE_KEY" > "$RUNNER_TEMP/key.pem"
+          python3 packaging/manifest.py dist "$RUNNER_TEMP/key.pem"
+          # the key must be the one installed copies trust
+          want="$(grep -A6 'PUBLIC_KEY' src/update.rs | tr -d '\n ' | grep -oE '0x[0-9a-f]{2}' | sed 's/0x//' | tr -d '\n')"
+          have="$(openssl pkey -in "$RUNNER_TEMP/key.pem" -pubout -outform DER | tail -c 32 | xxd -p -c 64)"
+          rm "$RUNNER_TEMP/key.pem"
+          [ "$want" = "$have" ] || { echo "::error::UPDATE_KEY isn't the key in src/update.rs"; exit 1; }
+      - name: Create the draft
+        run: |
+          cp install.sh install.ps1 dist/
+          (cd dist && sha256sum Velic_* > SHA256SUMS.txt)
+          ls -lh dist
+          gh release view "$TAG" >/dev/null 2>&1 || gh release create "$TAG" --draft --title "Velic ${TAG#v}" --notes-file .github/release-notes.md
+          [ "$(gh release view "$TAG" --json isDraft -q .isDraft)" = true ] || { echo "::error::$TAG is already public"; exit 1; }
+          gh release upload "$TAG" dist/* --clobber
