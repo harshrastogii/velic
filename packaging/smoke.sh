@@ -25,10 +25,16 @@ shot() { # name, arguments...
   $LIMIT "$VELIC" "$@" --screenshot "$pic" || { echo "$name: exit code $?"; exit 1; }
   [ -s "$pic" ] || { echo "$name: no picture"; exit 1; }
   # a drawn window has many brightness levels; a blank one has none
-  local range
-  range="$("$DIR/ffmpeg" -v error -i "$pic" -vf signalstats,metadata=print:key=lavfi.signalstats.YMAX:file=- -f null - | sed -n 's/.*YMAX=//p' | tr -d '\r')"
-  echo "$name: drawn, brightest $range"
-  [ "${range%.*}" -gt 100 ] || { echo "$name is blank"; exit 1; }
+  local v; v="$(level "$pic" YMAX null)"
+  echo "$name: drawn, brightest $v"
+  [ "$v" -gt 100 ] || { echo "$name is blank"; exit 1; }
 }
-shot player "$(native "$OUT/media/Test card.mp4")"
+level() { # picture, measure, filter
+  "$DIR/ffmpeg" -v error -i "$1" -vf "$3,signalstats,metadata=print:key=lavfi.signalstats.$2:file=-" -f null - | tr -d '\r' | sed -n "s/.*$2=\([0-9]*\).*/\1/p" | head -1
+}
+# three seconds in, so that the clock has to run
+VELIC_SHOT_AFTER=3 shot player "$(native "$OUT/media/Test card.mp4")"
+v="$(level "$(native "$OUT/player.png")" YAVG crop=iw/3:ih/3)"
+echo "player: the video's own brightness $v"
+[ "$v" -gt 40 ] || { echo "the video isn't showing"; exit 1; }
 shot library "$(native "$OUT/media/Test card.mp4")" "$(native "$OUT/media/Tone.mp3")" --start videos

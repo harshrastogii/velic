@@ -146,8 +146,8 @@ fn pump(mut cmd: Command, tx: &std::sync::mpsc::SyncSender<Vec<f32>>, ch: usize)
 }
 
 pub struct AudioEngine {
-    _stream: OutputStream,
-    handle: OutputStreamHandle,
+    /// None on a computer with no sound output: everything plays silently
+    out: Option<(OutputStream, OutputStreamHandle)>,
     sink: Option<Sink>,
     loaded: Option<PathBuf>,
     volume: f32,
@@ -176,10 +176,8 @@ impl AudioEngine {
 
     /// Opens a named output device ("" = system default).
     pub fn with_device(name: &str) -> Option<Self> {
-        let (stream, handle) = open_output(name)?;
         Some(Self {
-            _stream: stream,
-            handle,
+            out: open_output(name),
             sink: None,
             loaded: None,
             volume: 1.0,
@@ -214,10 +212,9 @@ impl AudioEngine {
         if name == self.device {
             return true;
         }
-        let Some((stream, handle)) = open_output(name) else { return false };
+        let Some(out) = open_output(name) else { return false };
         let pos = self.position_secs();
-        self._stream = stream;
-        self.handle = handle;
+        self.out = Some(out);
         self.device = name.to_string();
         if self.loaded.is_some() {
             self.start_at(pos);
@@ -228,6 +225,10 @@ impl AudioEngine {
     /// Prepares `path` (paused at `at` seconds).
     pub fn load(&mut self, path: &Path, pipe: Pipeline, has_audio: bool, duration: Option<f64>, at: f64) -> Result<Option<Duration>, String> {
         self.stop();
+        if self.out.is_none() {
+            // headphones or speakers may have been plugged in since
+            self.out = open_output(&self.device);
+        }
         self.loaded = Some(path.to_path_buf());
         self.pipe = pipe;
         self.has_audio = has_audio || self.pipe.external.is_some();
@@ -254,10 +255,10 @@ impl AudioEngine {
         self.eof = Arc::new(AtomicBool::new(false));
         self.wall = (if self.paused { None } else { Some(Instant::now()) }, pos);
         let Some(path) = self.loaded.clone() else { return };
-        if !self.has_audio {
+        if self.silent() {
             return;
         }
-        let Ok(sink) = Sink::try_new(&self.handle) else { return };
+        let Some(Ok(sink)) = self.out.as_ref().map(|(_, h)| Sink::try_new(h)) else { return };
         sink.set_volume(self.volume);
         sink.pause();
         if self.native {
@@ -423,7 +424,7 @@ impl AudioEngine {
         if self.loaded.is_none() {
             return false;
         }
-        if self.native {
+        if self.native && !self.silent() {
             if let Some(s) = &self.sink {
                 return s.try_seek(pos).is_ok();
             }
@@ -431,6 +432,11 @@ impl AudioEngine {
         }
         self.start_at(pos.as_secs_f64());
         true
+    }
+
+    /// Nothing to hear: no sound in the file, or no sound output here.
+    fn silent(&self) -> bool {
+        !self.has_audio || self.out.is_none()
     }
 
     fn wall_pos(&self) -> f64 {
@@ -444,7 +450,7 @@ impl AudioEngine {
     }
 
     pub fn position_secs(&self) -> f64 {
-        if !self.has_audio {
+        if self.silent() {
             let p = self.wall_pos();
             return match self.duration {
                 Some(d) => p.min(d),
@@ -470,7 +476,7 @@ impl AudioEngine {
         if self.loaded.is_none() {
             return true;
         }
-        if !self.has_audio {
+        if self.silent() {
             return if self.reverse {
                 self.wall_pos() <= 0.0
             } else {
@@ -500,7 +506,7 @@ impl AudioEngine {
         if (v - self.speed).abs() < 0.0001 {
             return;
         }
-        if self.native {
+        if self.native && !self.silent() {
             self.speed = v;
             if let Some(s) = &self.sink {
                 s.set_speed(v);
@@ -512,7 +518,7 @@ impl AudioEngine {
             self.wall = (Some(Instant::now()), self.wall_pos());
         }
         self.speed = v;
-        if self.loaded.is_some() && self.has_audio {
+        if self.loaded.is_some() && !self.silent() {
             self.start_at(pos);
         } else {
             self.wall = (self.wall.0.map(|_| Instant::now()), pos);
@@ -522,6 +528,9 @@ impl AudioEngine {
 }
 
 fn open_output(name: &str) -> Option<(OutputStream, OutputStreamHandle)> {
+    if std::env::var_os("VELIC_NO_SOUND").is_some() {
+        return None; // for tests: behave like a computer without speakers
+    }
     if !name.is_empty() {
         let host = rodio::cpal::default_host();
         if let Ok(mut devs) = host.output_devices() {
