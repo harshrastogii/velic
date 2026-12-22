@@ -5,7 +5,7 @@
 use std::io::{BufRead, BufReader};
 use std::path::{Path, PathBuf};
 use std::process::{Command, Stdio};
-use std::sync::atomic::{AtomicU64, Ordering};
+use std::sync::atomic::{AtomicBool, AtomicU64, Ordering};
 use std::sync::mpsc::{sync_channel, Receiver, TryRecvError};
 use std::sync::Arc;
 
@@ -38,6 +38,23 @@ pub struct VideoDecoder {
     pub decoded: Arc<AtomicU64>,
     pub dropped: u64,
     pub shown: u64,
+}
+
+/// Set once hardware decoding gave no picture where plain decoding did (a
+/// missing driver library makes some builds of ffmpeg quit on the spot).
+static NO_HW: AtomicBool = AtomicBool::new(false);
+
+/// The Linux ffmpeg aborts without this library; don't even try there.
+fn hw_possible() -> bool {
+    #[cfg(target_os = "linux")]
+    {
+        static FOUND: std::sync::OnceLock<bool> = std::sync::OnceLock::new();
+        *FOUND.get_or_init(|| {
+            ["/usr/lib", "/usr/lib64", "/lib", "/lib64", "/usr/lib/x86_64-linux-gnu", "/usr/lib/aarch64-linux-gnu"].iter().any(|d| Path::new(d).join("libva-drm.so.2").exists())
+        })
+    }
+    #[cfg(not(target_os = "linux"))]
+    true
 }
 
 const REVERSE_CHUNK: f64 = 1.0;
@@ -79,10 +96,10 @@ impl VideoDecoder {
         let o = o.clone();
         let fps = o.fps.clamp(1.0, 60.0);
         std::thread::spawn(move || {
-            let build = |from: f64, len: Option<f64>, rev: bool| -> Command {
+            let build = |from: f64, len: Option<f64>, rev: bool, hw: bool| -> Command {
                 let mut c = crate::media::decoder_command(&ff);
                 c.args(["-nostdin", "-v", "error"]);
-                if o.hwaccel {
+                if hw {
                     c.args(["-hwaccel", if crate::platform::MAC { "videotoolbox" } else { "auto" }]);
                 }
                 if !o.skip_loop_filter.is_empty() {
@@ -123,9 +140,9 @@ impl VideoDecoder {
                 c.stdin(Stdio::null()).stdout(Stdio::piped()).stderr(err);
                 c
             };
-            // returns false once the app no longer wants frames
-            let run = |cmd: &mut Command, first_pts: f64, step: f64| -> bool {
-                let Ok(mut child) = cmd.spawn() else { return true };
+            // whether the app still wants frames, and how many there were
+            let decode = |cmd: &mut Command, first_pts: f64, step: f64| -> (bool, u64) {
+                let Ok(mut child) = cmd.spawn() else { return (true, 0) };
                 let mut out = BufReader::with_capacity(1 << 20, child.stdout.take().expect("piped"));
                 let mut n = 0u64;
                 let mut alive = true;
@@ -140,19 +157,32 @@ impl VideoDecoder {
                 }
                 let _ = child.kill();
                 let _ = child.wait();
+                (alive, n)
+            };
+            // returns false once the app no longer wants frames
+            let run = |from: f64, len: Option<f64>, rev: bool, first_pts: f64, step: f64| -> bool {
+                let hw = o.hwaccel && hw_possible() && !NO_HW.load(Ordering::Relaxed);
+                let (alive, n) = decode(&mut build(from, len, rev, hw), first_pts, step);
+                if !hw || !alive || n > 0 {
+                    return alive;
+                }
+                let (alive, n) = decode(&mut build(from, len, rev, false), first_pts, step);
+                if n > 0 {
+                    NO_HW.store(true, Ordering::Relaxed);
+                }
                 alive
             };
             if reverse {
                 let mut end = pos;
                 while end > 0.0 {
                     let begin = (end - REVERSE_CHUNK).max(0.0);
-                    if !run(&mut build(begin, Some(end - begin), true), end - 1.0 / fps, -1.0 / fps) {
+                    if !run(begin, Some(end - begin), true, end - 1.0 / fps, -1.0 / fps) {
                         break;
                     }
                     end = begin;
                 }
             } else {
-                run(&mut build(pos, None, false), pos, 1.0 / fps);
+                run(pos, None, false, pos, 1.0 / fps);
             }
         });
         Some(Self { rx, next: None, decoded, dropped: 0, shown: 0 })

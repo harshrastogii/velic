@@ -36,7 +36,7 @@ Maintainer: Harsh Rastogi <190605854+harshrastogii@users.noreply.github.com>
 Section: video
 Priority: optional
 Depends: libasound2 | libasound2t64, libgl1, libxkbcommon0, libxkbcommon-x11-0, libx11-6, libxcursor1, libxi6, libxrandr2, curl, xdg-utils
-Recommends: xdg-desktop-portal, pkexec | policykit-1
+Recommends: libva-drm2, xdg-desktop-portal, pkexec | policykit-1
 Homepage: https://github.com/harshrastogii/velic
 Installed-Size: $(du -sk "$D/usr" | cut -f1)
 Description: Video and music player
@@ -57,6 +57,7 @@ URL: https://github.com/harshrastogii/velic
 AutoReqProv: no
 Requires: curl
 Requires: xdg-utils
+Recommends: libva
 %define _build_id_links none
 %define __os_install_post %{nil}
 %description
