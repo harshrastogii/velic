@@ -32,7 +32,9 @@ get checksums.sha256
 (cd "$TMP" && grep -E "[ *]$FILE\$" checksums.sha256 | sha256sum -c -)
 mkdir -p "$OUT" "$TMP/x"
 if [ "$EXT" = zip ]; then
-  unzip -q "$TMP/$FILE" -d "$TMP/x"
+  # Windows' own tar opens zip files; Git's bash has no unzip
+  TAR="$(cygpath -u "${SYSTEMROOT:-C:/Windows}")/System32/tar.exe"
+  "$TAR" -xf "$(cygpath -w "$TMP/$FILE")" -C "$(cygpath -w "$TMP/x")"
   cp "$TMP"/x/*/bin/{ffmpeg.exe,ffprobe.exe,*.dll} "$OUT/"
 else
   tar -xJf "$TMP/$FILE" -C "$TMP/x"
