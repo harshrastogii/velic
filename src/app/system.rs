@@ -859,7 +859,7 @@ impl VelicApp {
             let scale = (960.0 / w as f32).min(1.0);
             builder = builder.with_inner_size(vec2(w as f32 * scale, h as f32 * scale)).with_min_inner_size(vec2(320.0, 180.0));
         }
-        let id = egui::ViewportId::from_hash_of(if wallpaper { "vlc-wallpaper" } else if pip { "vlc-pip" } else { "vlc-video-window" });
+        let id = egui::ViewportId::from_hash_of(if wallpaper { "velic-wallpaper" } else if pip { "velic-pip" } else { "velic-video-window" });
         let mut closed = false;
         let mut toggle = false;
         let geometry = |app: &Self, well: Rect| app.video_geometry(well, tex.size_vec2());

@@ -1389,7 +1389,7 @@ impl VelicApp {
 
 impl VelicApp {
     /// Figma "Add-ons & Scripts": the add-on list well, then a search field
-    /// on the left and Find more extensions / Add / Remove on the right.
+    /// on the left and Open folder / Add / Remove on the right.
     fn addons_row(&mut self, ui: &mut Ui, rect: Rect) -> bool {
         let list = Rect::from_min_size(pos2(rect.left(), rect.top() + 1.0), vec2(rect.width(), 192.0));
         ui.painter().rect_filled(list, CornerRadius::same(6), BG_B2());
@@ -1398,7 +1398,11 @@ impl VelicApp {
         let q = self.ui.settings.addon_search.to_lowercase();
         let addons: Vec<PathBuf> = Self::addons().into_iter().filter(|p| q.is_empty() || p.to_string_lossy().to_lowercase().contains(&q)).collect();
         if addons.is_empty() {
-            ui.painter().text(list.center(), Align2::CENTER_CENTER, crate::i18n::trs("No add-ons. Add a script (.sh or any program) to run on startup and when media starts."), regular(13.0), FG_A3());
+            let text = crate::i18n::trs("No add-ons. Add a script (.sh or any program) to run on startup and when media starts.");
+            let mut job = egui::text::LayoutJob::simple(text.to_string(), regular(13.0), FG_A3(), list.width() - 32.0);
+            job.halign = egui::Align::Center;
+            let g = ui.painter().layout_job(job);
+            ui.painter().galley(pos2(list.center().x, list.center().y - g.size().y / 2.0), g, FG_A3());
         }
         for (i, a) in addons.iter().take(5).enumerate() {
             let r = Rect::from_min_size(pos2(list.left() + 4.0, list.top() + 4.0 + i as f32 * 36.0), vec2(list.width() - 8.0, 34.0));
@@ -1416,17 +1420,19 @@ impl VelicApp {
             }
         }
         let bar_y = list.bottom() + 8.0;
-        let search = Rect::from_min_size(pos2(rect.left(), bar_y), vec2(208.0, 34.0));
+        // the three buttons and the gaps between them take 350
+        let search_w = (rect.width() - 350.0).clamp(96.0, 208.0);
+        let search = Rect::from_min_size(pos2(rect.left(), bar_y), vec2(search_w, 34.0));
         let mut c = ui.new_child(egui::UiBuilder::new().max_rect(search));
         let mut q = std::mem::take(&mut self.ui.settings.addon_search);
-        text_field_h(&mut c, "addon-search", 208.0, 34.0, &mut q);
+        text_field_h(&mut c, "addon-search", search_w, 34.0, &mut q);
         if q.is_empty() {
             ui.painter().text(pos2(search.left() + 14.0, search.center().y), Align2::LEFT_CENTER, crate::i18n::trs("Search"), regular(14.0), FG_A3());
         }
         self.ui.settings.addon_search = q;
         let mut x = rect.right();
         let mut clicked = None;
-        for (label, w) in [("Remove", 100.0), ("Add", 100.0), ("Find more extensions", 184.0)] {
+        for (label, w) in [("Remove", 100.0), ("Add", 100.0), ("Open folder", 120.0)] {
             x -= w;
             let r = Rect::from_min_size(pos2(x, bar_y + 1.0), vec2(w, 32.0));
             let mut b = ui.new_child(egui::UiBuilder::new().max_rect(r));
@@ -1436,7 +1442,12 @@ impl VelicApp {
             x -= 10.0;
         }
         match clicked {
-            Some("Find more extensions") => ui.ctx().open_url(egui::OpenUrl::new_tab("https://addons.videolan.org")),
+            Some("Open folder") => {
+                if let Some(dir) = Self::addons_dir() {
+                    let _ = std::fs::create_dir_all(&dir);
+                    crate::platform::open(&dir);
+                }
+            }
             Some("Add") => {
                 if let (Some(f), Some(dir)) = (rfd::FileDialog::new().set_title("Add an add-on script").pick_file(), Self::addons_dir()) {
                     let _ = std::fs::create_dir_all(&dir);

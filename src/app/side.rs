@@ -1,4 +1,4 @@
-//! The player settings sidebar from the video: VLC's "extended settings"
+//! The player settings sidebar from the video: the "extended settings"
 //! window moved to a 400-pt right sidebar with four tabs (Subtitles, Audio,
 //! Video, Playback), built from the Figma sidebar components — Setting
 //! Preset (2372:8834), EQ presets (2372:8487), Audio Visualizer (2372:8639),

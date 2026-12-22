@@ -1,4 +1,4 @@
-//! The redesigned window, laid out from the Figma "VLC Redesign" frames:
+//! The redesigned window, laid out from JUXTOPPOSED's Figma frames:
 //! title bar (topbar), library sidebar, library pages (grid / list / home),
 //! the video and music players, the player side panel, the Controls bar and
 //! the mini player. Sizes are Figma points.

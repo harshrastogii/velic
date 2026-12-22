@@ -290,10 +290,8 @@ impl VelicApp {
                 item("soon", "Coming soon", "", 0, false, true),
                 item("licence", "Licence", "", 0, false, true),
                 Entry::Sep,
-                item("url:https://docs.videolan.me/vlc-user/", "Online Documentation\u{2026}", "", 0, false, true),
-                item("url:https://forum.videolan.org/", "Online Forum\u{2026}", "", 0, false, true),
-                item("url:https://www.videolan.org/", "VideoLAN Website", "", 0, false, true),
-                item("url:https://www.videolan.org/contribute.html#money", "Make a Donation\u{2026}", "", 0, false, true),
+                item("url:https://github.com/harshrastogii/velic#readme", "Online Documentation\u{2026}", "", 0, false, true),
+                item("url:https://github.com/harshrastogii/velic/issues", "Report a Problem\u{2026}", "", 0, false, true),
             ],
         };
         let _ = CTRL;

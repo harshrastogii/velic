@@ -123,7 +123,7 @@ impl VelicApp {
 
         if self.show_license {
             self.show_license = card(ctx, "licence", "Licence", vec2(480.0, 330.0), |ui, body| {
-                let text = crate::i18n::tr("Velic is free software: you can use, study, share and change it under the GNU General Public License, version 3 or later.\n\nVelic is an independent player. It isn't made or endorsed by VideoLAN, the makers of VLC, and contains none of VLC's code. Its look is based on JUXTOPPOSED's \u{201c}VLC Redesign\u{201d}.\n\nVelic includes ffmpeg, which is also under the GPL, and the Inter typeface, under the SIL Open Font License.");
+                let text = crate::i18n::tr("Velic is free software: you can use, study, share and change it under the GNU General Public License, version 3 or later.\n\nVelic is an independent player, made by Harsh Rastogi. Its look is based on a design by JUXTOPPOSED, under CC BY 4.0.\n\nVelic includes ffmpeg, which is also under the GPL, and the Inter typeface, under the SIL Open Font License.");
                 let g = ui.painter().layout(text.to_string(), regular(13.0), FG_A2(), body.width());
                 ui.painter().galley(body.min, g, FG_A2());
             });

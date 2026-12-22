@@ -58,7 +58,6 @@ fn main() -> eframe::Result {
         }
     }
 
-    platform::migrate_old_store();
     if screenshot.is_none() && app::send_to_running_instance(&files) {
         return Ok(());
     }

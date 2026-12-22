@@ -1,4 +1,4 @@
-//! Design tokens, fonts, icons and widgets taken from the Figma "VLC Redesign"
+//! Design tokens, fonts, icons and widgets taken from JUXTOPPOSED's Figma design
 //! file (dark theme). Every number here is a Figma value in points.
 
 use egui::{

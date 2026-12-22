@@ -89,7 +89,7 @@ pub fn fig_sep(ui: &mut Ui) {
 
 /// A submenu hung 11 pt to the right of `anchor` (Profiles 6648:20666).
 fn submenu_area(ctx: &egui::Context, key: &str, anchor: Rect, width: f32, add: impl FnOnce(&mut Ui)) -> Rect {
-    let area = egui::Area::new(egui::Id::new(("vlc-submenu", key)))
+    let area = egui::Area::new(egui::Id::new(("velic-submenu", key)))
         .order(egui::Order::Foreground)
         .fixed_pos(pos2(anchor.right() + 4.0 + 11.0, anchor.top() - 4.0))
         .show(ctx, |ui| {
@@ -446,7 +446,7 @@ impl VelicApp {
         let mut act: Option<&'static str> = None;
         let hidden = self.ui.force_hide;
         let has = self.has_media();
-        let area = egui::Area::new(egui::Id::new("vlc-video-menu")).order(egui::Order::Foreground).fixed_pos(pos2(x0, y0)).show(ctx, |ui| {
+        let area = egui::Area::new(egui::Id::new("velic-video-menu")).order(egui::Order::Foreground).fixed_pos(pos2(x0, y0)).show(ctx, |ui| {
             egui::Frame::popup(ui.style()).show(ui, |ui| {
                 ui.set_min_width(284.0);
                 ui.set_max_width(284.0);

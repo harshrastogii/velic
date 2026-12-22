@@ -36,7 +36,7 @@ const SOON: [(&str, &str); 11] = [
     ("Notifications on Windows and Linux", "\u{201c}Now playing\u{201d} notifications are on the Mac only."),
     ("Video wallpaper on Windows and Linux", "Playing a video as the desktop is on the Mac only."),
     ("Pausing for other apps on Windows and Linux", "Velic can pause when another app plays sound on the Mac only."),
-    ("Full skins", "Skins change the accent colour; whole VLC skin files don't load yet."),
+    ("Full skins", "Skins change the accent colour; whole skin files don't load yet."),
     ("Last.fm without a helper app", "Songs you play are sent through an address you enter in Settings."),
     ("Camera recordings with sound on Linux", "The camera's picture is recorded without the microphone."),
     ("Screen readers", "The window doesn't describe itself to them yet."),

@@ -24,10 +24,11 @@ build recipes and sources.
 [rodio](https://github.com/RustAudio/rodio), under the MIT, Apache 2.0 and
 similar licences. `Cargo.lock` lists every one with its version.
 
-**Not affiliated.** VLC and VideoLAN are trademarks of the VideoLAN
-organisation. Velic follows VLC's habits (volume steps, speed steps, shortcuts)
-so that it feels familiar, but it isn't made or endorsed by VideoLAN and
-contains none of its code.
+**VLC.** Velic began as a rebuild of how VLC media player behaves, and keeps its
+volume steps, speed steps and shortcuts. The equalizer preset values come from
+VLC, which is free software under the GNU GPL, version 2 or later. VLC and
+VideoLAN are trademarks of the VideoLAN organisation, which hasn't made or
+endorsed Velic.
 
 ---
 

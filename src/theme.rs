@@ -1,4 +1,4 @@
-//! Colors, icons and small widgets drawn to match VLC's macOS dark look.
+//! Colors, icons and small widgets for the parts the design leaves open.
 
 use egui::{
     vec2, Color32, CornerRadius, Stroke,

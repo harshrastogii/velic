@@ -4113,7 +4113,7 @@ dependencies = [
 
 [[package]]
 name = "velic"
-version = "0.1.0"
+version = "0.1.1"
 dependencies = [
  "block2 0.6.2",
  "chrono",

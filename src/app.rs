@@ -1,4 +1,4 @@
-//! The VLC-style main window: title bar, menus, playlist sidebar, video area and
+//! The main window: title bar, menus, playlist sidebar, video area and
 //! transport controls, plus the dialogs behind them.
 
 use crate::audio::AudioEngine;
@@ -78,8 +78,7 @@ use std::path::PathBuf;
 use std::sync::{Arc, Mutex};
 use std::time::Duration;
 
-// Playback behaves like VLC 3, so its habits carry over. Volume is kept in
-// 256ths (256 units = 100 %) and moves 12.5 units at a time.
+// Volume is kept in 256ths (256 units = 100 %) and moves 12.5 units at a time.
 const VOLUME_UNIT: f32 = 1.0 / 256.0;
 const VOLUME_STEP: f32 = 12.5 * VOLUME_UNIT; // 12.5 units = 4.8828125 %
 const DEFAULT_MAX_VOLUME: f32 = 2.0;

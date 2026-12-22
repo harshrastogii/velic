@@ -99,7 +99,7 @@ const COLOR_SAT: S = s("color.saturation", "Saturation", 0.0, 255.0, 50.0, 0, Un
 const COLOR_SIM: S = s("color.similarity", "Similarity", 0.0, 255.0, 50.0, 0, Unit::Hidden);
 const SEPIA: S = s("color.sepia", "Sepia Intensity", 0.0, 255.0, 90.0, 3, Unit::Hidden);
 
-/// EQ presets (VLC's table, dB for the ten bands, then the preamp).
+/// EQ presets (dB for the ten bands, then the preamp; source in THIRD_PARTY.md).
 const PRESETS: [[f32; 11]; 18] = [
     [0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 12.0],
     [-1.1, -1.1, -1.1, -1.1, -1.1, -1.1, -7.2, -7.2, -7.2, -9.6, 12.0],

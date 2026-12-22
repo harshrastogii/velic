@@ -72,7 +72,7 @@ Velic looks for a new version when it starts and offers to install it. Every upd
 - **Notifications on Windows and Linux:** “Now playing” notifications are on the Mac only.
 - **Video wallpaper on Windows and Linux:** Playing a video as the desktop is on the Mac only.
 - **Pausing for other apps on Windows and Linux:** Velic can pause when another app plays sound on the Mac only.
-- **Full skins:** Skins change the accent colour; whole VLC skin files don't load yet.
+- **Full skins:** Skins change the accent colour; whole skin files don't load yet.
 - **Last.fm without a helper app:** Songs you play are sent through an address you enter in Settings.
 - **Camera recordings with sound on Linux:** The camera's picture is recorded without the microphone.
 - **Screen readers:** The window doesn't describe itself to them yet.
@@ -83,4 +83,4 @@ You need [Rust](https://rustup.rs) and `ffmpeg` on your PATH. Then `cargo run --
 
 ## Licence
 
-The code is under the [GNU GPL 3.0](LICENSE) or later. The design is based on ["VLC Redesign" by JUXTOPPOSED](https://www.figma.com/community/file/1691465999134370980/vlc-redesign), under CC BY 4.0, with changes. [THIRD_PARTY.md](THIRD_PARTY.md) lists the rest. Velic is not affiliated with VideoLAN or VLC.
+The code is under the [GNU GPL 3.0](LICENSE) or later. The design is based on [a design by JUXTOPPOSED](https://www.figma.com/community/file/1691465999134370980), under CC BY 4.0, with changes. [THIRD_PARTY.md](THIRD_PARTY.md) lists the rest.

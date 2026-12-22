@@ -1,4 +1,4 @@
-//! Icons exported from the Figma "VLC Redesign" icon sheet (node 42:356).
+//! Icons exported from JUXTOPPOSED's Figma icon sheet (node 42:356).
 //! Generated list: one entry per SVG in assets/icons; "-tt" names are the two-tone variants.
 
 pub static ICONS: &[(&str, &[u8])] = &[

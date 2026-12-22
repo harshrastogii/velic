@@ -76,32 +76,6 @@ pub fn tilde(p: &Path) -> String {
     }
 }
 
-/// Copies the library and settings of the pre-release app, once.
-pub fn migrate_old_store() {
-    if std::env::var_os("VELIC_STORE").is_some() || !MAC {
-        return;
-    }
-    let (Some(new), Some(base)) = (data_dir(), dirs::data_dir()) else { return };
-    let old = base.join("VLC Rebuilt");
-    if new.exists() || !old.is_dir() {
-        return;
-    }
-    fn copy(from: &Path, to: &Path) -> std::io::Result<()> {
-        std::fs::create_dir_all(to)?;
-        for e in std::fs::read_dir(from)?.flatten() {
-            let dst = to.join(e.file_name());
-            let kind = e.file_type()?;
-            if kind.is_dir() {
-                copy(&e.path(), &dst)?;
-            } else if kind.is_file() {
-                std::fs::copy(e.path(), dst)?;
-            }
-        }
-        Ok(())
-    }
-    let _ = copy(&old, &new);
-}
-
 // --------------------------------------------------------------- time, place
 
 pub fn now(format: &str) -> String {

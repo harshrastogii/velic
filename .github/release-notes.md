@@ -1,1 +1,1 @@
-The first release of Velic, a video and music player for macOS, Windows and Linux.
+Velic's own name everywhere: Help opens Velic's pages, and Settings opens your add-ons folder.
