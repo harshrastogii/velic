@@ -1056,7 +1056,7 @@ impl VelicApp {
         let r = Rect::from_min_size(pos2(well.right() - 20.0 - w, well.top() + 20.0), vec2(w, lines.len() as f32 * 20.0 + 16.0));
         ui.painter().rect_filled(r, CornerRadius::same(6), Color32::from_black_alpha(170));
         for (k, l) in lines.iter().enumerate() {
-            ui.painter().text(pos2(r.left() + 12.0, r.top() + 8.0 + k as f32 * 20.0), Align2::LEFT_TOP, crate::i18n::trs(l), if k == 0 { medium(13.0) } else { regular(13.0) }, if k == 0 { FG_1() } else { FG_A2() });
+            ui.painter().text(pos2(r.left() + 12.0, r.top() + 8.0 + k as f32 * 20.0), Align2::LEFT_TOP, crate::i18n::trs(l), if k == 0 { medium(13.0) } else { regular(13.0) }, if k == 0 { d::STAGE_1 } else { d::STAGE_2 });
         }
     }
 

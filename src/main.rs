@@ -63,6 +63,7 @@ fn main() -> eframe::Result {
         return Ok(());
     }
 
+    #[cfg_attr(target_os = "linux", allow(unused_mut))]
     let mut native_options = eframe::NativeOptions {
         viewport: egui::ViewportBuilder::default()
             .with_inner_size(if figma_scale { [960.0, 540.0] } else { [1280.0, 760.0] })

@@ -9,6 +9,7 @@ pub fn set_language(i: usize) {
     LANG.store(i, Ordering::Relaxed);
 }
 
+#[cfg(target_os = "macos")]
 pub fn language() -> usize {
     LANG.load(Ordering::Relaxed)
 }

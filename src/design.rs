@@ -13,6 +13,10 @@ use std::sync::{Arc, Mutex, OnceLock};
 // Names follow the Figma color styles ("Dark/FG/A1" -> FG_A1 …).
 static LIGHT: std::sync::atomic::AtomicBool = std::sync::atomic::AtomicBool::new(false);
 
+/// Text on the video, which is dark in both themes.
+pub const STAGE_1: Color32 = Color32::from_rgb(0xf0, 0xf0, 0xf0);
+pub const STAGE_2: Color32 = Color32::from_rgb(0xa8, 0xa8, 0xa8);
+
 /// Switches every token between the Figma "Dark/…" and "Light/…" styles.
 pub fn set_light(on: bool) {
     LIGHT.store(on, Ordering::Relaxed);

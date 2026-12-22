@@ -2,7 +2,9 @@
 //! programs, opening files, keeping the screen awake, drives, fonts, keys.
 
 use std::path::{Path, PathBuf};
-use std::process::{Command, Stdio};
+use std::process::Command;
+#[cfg(unix)]
+use std::process::Stdio;
 
 pub const VERSION: &str = env!("CARGO_PKG_VERSION");
 pub const MAC: bool = cfg!(target_os = "macos");

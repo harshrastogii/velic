@@ -55,7 +55,9 @@ jobs:
           hdiutil detach "$RUNNER_TEMP/dmg"
           codesign --verify --deep --strict "$RUNNER_TEMP/Velic.app"
           # everything must come with the app or with macOS
-          ! otool -L "$RUNNER_TEMP"/Velic.app/Contents/{MacOS,Frameworks}/* | grep -E '@rpath|/opt/|/usr/local|/Users/'
+          if otool -L "$RUNNER_TEMP"/Velic.app/Contents/{MacOS,Frameworks}/* | grep -E '^\s+(@rpath|@loader_path|/opt/|/usr/local|/Users/)'; then
+            echo "::error::A library still points outside the app"; exit 1
+          fi
           packaging/smoke.sh "$RUNNER_TEMP/Velic.app/Contents/MacOS/velic" shots
           rm -rf dist/Velic.app
 
@@ -73,6 +75,7 @@ jobs:
           Start-Process $setup /S -Wait
           $dir = "$env:LOCALAPPDATA\Programs\Velic"
           .github\mesa.ps1 $dir
+          $env:GALLIUM_DRIVER = "llvmpipe"  # Mesa's Direct3D driver crashes on these machines
           bash packaging/smoke.sh "$(cygpath -u $dir)/velic.exe" shots
           if ($LASTEXITCODE) { exit 1 }
           Remove-Item "$dir\opengl32.dll", "$dir\libgallium_wgl.dll"

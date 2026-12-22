@@ -1,9 +1,12 @@
 //! The menu-bar ("system tray") icon on macOS: an NSStatusItem with a small
 //! menu. Clicks are queued for the app, which reads them every frame.
 
-use std::sync::{Mutex, OnceLock};
+use std::sync::Mutex;
+#[cfg(target_os = "macos")]
+use std::sync::OnceLock;
 
 static EVENTS: Mutex<Vec<isize>> = Mutex::new(Vec::new());
+#[cfg(target_os = "macos")]
 static CTX: OnceLock<egui::Context> = OnceLock::new();
 
 pub const SHOW: isize = 1;

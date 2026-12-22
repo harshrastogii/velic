@@ -465,7 +465,7 @@ impl VelicApp {
         } else {
             self.ui.thumb_idle += 1;
         }
-        self.ui.thumb_idle < 30
+        self.ui.thumb_idle < 8
     }
 
     fn thumb(&mut self, ctx: &egui::Context, idx: usize) -> Option<egui::TextureHandle> {
@@ -1800,8 +1800,8 @@ impl VelicApp {
                     ui.painter().rect_filled(well, radius, Color32::BLACK);
                     let elsewhere = self.video_elsewhere();
                     if let (Some(_), Some(what)) = (&self.preview, elsewhere) {
-                        d::icon(ui, Rect::from_center_size(well.center() - vec2(0.0, 30.0), Vec2::splat(48.0)), "video", 48.0, FG_A3());
-                        ui.painter().text(well.center() + vec2(0.0, 24.0), Align2::CENTER_CENTER, crate::i18n::trs(what), regular(16.0), FG_A2());
+                        d::icon(ui, Rect::from_center_size(well.center() - vec2(0.0, 30.0), Vec2::splat(48.0)), "video", 48.0, d::STAGE_2);
+                        ui.painter().text(well.center() + vec2(0.0, 24.0), Align2::CENTER_CENTER, crate::i18n::trs(what), regular(16.0), d::STAGE_1);
                     } else if let Some(tex) = &self.preview {
                         let (target, uv) = self.video_geometry(well, tex.size_vec2());
                         let clip = ui.painter().with_clip_rect(well);
@@ -1811,9 +1811,9 @@ impl VelicApp {
                         d::icon(ui, Rect::from_center_size(well.center() - vec2(0.0, 30.0), Vec2::splat(48.0)), "open", 48.0, FG_A3());
                         ui.painter().text(well.center() + vec2(0.0, 24.0), Align2::CENTER_CENTER, crate::platform::keys_in(crate::i18n::tr("Drop media here or press \u{2318}O")), regular(16.0), FG_A1());
                     } else if self.video.is_some() || self.ui.rt.opening.is_some() {
-                        ui.painter().text(well.center(), Align2::CENTER_CENTER, crate::i18n::trs("Loading\u{2026}"), regular(14.0), FG_A3());
+                        ui.painter().text(well.center(), Align2::CENTER_CENTER, crate::i18n::trs("Loading\u{2026}"), regular(14.0), d::STAGE_2);
                     } else if self.streams.is_none() && !self.playing && !is_music {
-                        ui.painter().text(well.center(), Align2::CENTER_CENTER, crate::i18n::trs("This couldn't be opened"), regular(16.0), FG_A2());
+                        ui.painter().text(well.center(), Align2::CENTER_CENTER, crate::i18n::trs("This couldn't be opened"), regular(16.0), d::STAGE_1);
                     }
                     self.draw_subtitles(ui, well);
                     self.draw_sub_timeline(ui, well);

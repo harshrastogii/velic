@@ -925,7 +925,9 @@ impl VelicApp {
         let waited = START.get_or_init(std::time::Instant::now).elapsed().as_secs_f32();
         // VELIC_SHOT_AFTER=<seconds> waits that long (to catch playback in motion)
         let after: f32 = std::env::var("VELIC_SHOT_AFTER").ok().and_then(|v| v.parse().ok()).unwrap_or(0.0);
-        if self.frames >= 120 && waited >= after && !self.screenshot_requested && (!(self.thumbs_busy() || (self.video.is_some() && self.preview.is_none())) || waited > 40.0) {
+        // a computer without a graphics card may draw one frame a second
+        let settled = self.frames >= 120 || (self.frames >= 8 && waited > 15.0);
+        if settled && waited >= after && !self.screenshot_requested && (!(self.thumbs_busy() || (self.video.is_some() && self.preview.is_none())) || waited > 40.0) {
             self.screenshot_requested = true;
             ctx.send_viewport_cmd(egui::ViewportCommand::Screenshot(egui::UserData::default()));
         }
@@ -953,7 +955,7 @@ impl VelicApp {
                 }
             }
             ctx.send_viewport_cmd(egui::ViewportCommand::Close);
-        } else if waited > 25.0 + after {
+        } else if waited > 90.0 + after {
             eprintln!("screenshot timed out");
             ctx.send_viewport_cmd(egui::ViewportCommand::Close);
         }
