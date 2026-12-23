@@ -32,7 +32,7 @@ osx-*)
   export MACOSX_DEPLOYMENT_TARGET=11.0
   export PKG_CONFIG_LIBDIR="$OUT/lib/pkgconfig:$OUT/share/pkgconfig"
   export CC="clang -arch $CPU" OBJC="clang -arch $CPU" CXX="clang++ -arch $CPU"
-  export LDFLAGS="-L$OUT/lib -Wl,-rpath,$OUT/lib -Wl,-headerpad_max_install_names -framework Foundation -framework CoreVideo -framework IOSurface $OUT/lib/libiconv.dylib"
+  export LDFLAGS="-L$OUT/lib -Wl,-rpath,$OUT/lib -Wl,-headerpad_max_install_names -framework Foundation -framework CoreVideo -framework IOSurface -lobjc $OUT/lib/libiconv.dylib"
   mpv_source
   # the decoder's OpenGL side needs the OpenGL framework, not mpv's own Mac window
   sed -i '' "s/features\['cocoa'\] and GL.found()/GL.found()/" "$TMP/mpv/meson.build"
@@ -83,21 +83,23 @@ linux*)
   ;;
 
 win64)
+  native() { cygpath -w "$1" 2>/dev/null || echo "$1"; }
   API=https://api.github.com/repos/shinchiro/mpv-winbuild-cmake/releases/latest
   AUTH=(); [ -z "${GH_TOKEN:-}" ] || AUTH=(-H "Authorization: Bearer $GH_TOKEN")
   fetch ${AUTH[@]+"${AUTH[@]}"} -o "$TMP/release.json" "$API"
   # its plain 64-bit build (x86_64-v3 needs a newer processor)
-  read -r URL SHA < <(python - "$(cygpath -w "$TMP/release.json" 2>/dev/null || echo "$TMP/release.json")" <<'PY'
+  read -r URL SHA < <(python - "$(native "$TMP/release.json")" <<'PY'
 import json, re, sys
+sys.stdout.reconfigure(newline="\n")  # a CR LF line end would stick to the checksum
 for a in json.load(open(sys.argv[1], encoding="utf-8"))["assets"]:
     if re.fullmatch(r"mpv-dev-x86_64-\d+-git-\w+\.7z", a["name"]):
         print(a["browser_download_url"], a["digest"].removeprefix("sha256:"))
 PY
 )
-  [ -n "$URL" ] && [ "${#SHA}" = 64 ]
+  [ -n "$URL" ] && [ "${#SHA}" = 64 ] || { echo "no libmpv for Windows in $API" >&2; exit 1; }
   fetch -o "$TMP/mpv.7z" "$URL"
   echo "$SHA  $TMP/mpv.7z" | sha256sum -c -
-  7z e -y -bso0 "-o$OUT" "$TMP/mpv.7z" libmpv-2.dll
+  7z e -y -bso0 "-o$(native "$OUT")" "$(native "$TMP/mpv.7z")" libmpv-2.dll
   ;;
 esac
 ls -lh "$OUT"/libmpv* "$OUT"/lib/libmpv* 2>/dev/null || true
