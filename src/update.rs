@@ -95,7 +95,7 @@ pub fn is_newer(a: &str, b: &str) -> bool {
     parts(a) > parts(b)
 }
 
-fn fetch(url: &str) -> Result<Vec<u8>, String> {
+pub fn fetch(url: &str) -> Result<Vec<u8>, String> {
     let out = crate::media::curl().args(["-s", "-S", "-f", "-L", "-m", "20", url]).output().map_err(|e| format!("curl: {e}"))?;
     if out.status.success() {
         Ok(out.stdout)
@@ -150,10 +150,15 @@ impl Download {
 }
 
 pub fn download(f: &UpdateFile, ctx: egui::Context) -> Download {
+    download_to(f, "update", ctx)
+}
+
+/// The same for another file, through a cache folder of its own.
+pub fn download_to(f: &UpdateFile, folder: &'static str, ctx: egui::Context) -> Download {
     let d = Download { total: f.size, got: Default::default(), result: Default::default() };
     let (d2, f) = (d.clone(), f.clone());
     std::thread::spawn(move || {
-        let r = fetch_file(&f, &d2.got, &ctx);
+        let r = fetch_file(&f, folder, &d2.got, &ctx);
         if let Ok(mut g) = d2.result.lock() {
             *g = Some(r);
         }
@@ -162,8 +167,8 @@ pub fn download(f: &UpdateFile, ctx: egui::Context) -> Download {
     d
 }
 
-fn fetch_file(f: &UpdateFile, got: &AtomicU64, ctx: &egui::Context) -> Result<PathBuf, String> {
-    let dir = platform::cache_dir().ok_or("There is no cache folder")?.join("update");
+fn fetch_file(f: &UpdateFile, folder: &str, got: &AtomicU64, ctx: &egui::Context) -> Result<PathBuf, String> {
+    let dir = platform::cache_dir().ok_or("There is no cache folder")?.join(folder);
     let _ = std::fs::remove_dir_all(&dir);
     std::fs::create_dir_all(&dir).map_err(|e| e.to_string())?;
     let name = f.url.rsplit('/').next().filter(|n| !n.is_empty() && !n.contains(['\\', ':'])).unwrap_or("velic-update");

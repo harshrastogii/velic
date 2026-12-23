@@ -441,6 +441,13 @@ impl VelicApp {
             let pick = if i == 0 { None } else { choices.get(i - 1).map(|c| c.1.clone()) };
             self.choose_subtitle(pick);
         }
+        if self.mpv().is_some() && !choices.is_empty() {
+            label(ui, "Second subtitles", "");
+            let sel = self.ui.trk.sub2.as_ref().and_then(|c| choices.iter().position(|(_, x)| x == c)).map(|i| i + 1).unwrap_or(0);
+            if let Some(i) = side_dropdown(ui, "sub-track2", &rows, sel, &no_icon) {
+                self.ui.trk.sub2 = if i == 0 { None } else { choices.get(i - 1).map(|c| c.1.clone()) };
+            }
+        }
         ui.add_space(8.0);
         if d::flat_button(ui, "Add Subtitles\u{2026}", vec2(CW, 36.0)).clicked() {
             self.ui.add_tracks = Some(super::dialogs::TrackKind::Subtitles);
@@ -782,6 +789,10 @@ impl VelicApp {
     }
 
     /// "End of current item" for the sleep timer.
+    pub(super) fn sleeps_after_item(&self) -> bool {
+        SLEEP[self.ui.side.sleep].1 == u32::MAX
+    }
+
     pub(super) fn sleep_after_item(&mut self) -> bool {
         if SLEEP[self.ui.side.sleep].1 == u32::MAX {
             self.ui.side.sleep = 0;
@@ -896,7 +907,8 @@ impl VelicApp {
         let track = self.subtitle.as_ref()?;
         let st = &self.ui.side.st;
         let delay = st.sub_delay + self.ui.settings.number("subs.delay");
-        let t = ((self.position.as_secs_f64() - st.audio_delay as f64 - delay as f64) * st.sub_speed as f64).max(0.0);
+        let sound = if self.mpv().is_some() { 0.0 } else { st.audio_delay as f64 };
+        let t = ((self.position.as_secs_f64() - sound - delay as f64) * st.sub_speed as f64).max(0.0);
         track
             .cues
             .iter()
@@ -928,10 +940,8 @@ impl VelicApp {
         f
     }
 
-    /// The image rect and uv window for the video: aspect ratio (sidebar,
-    /// else Settings › Video), the Settings zoom / scale / position, the
-    /// monitor's pixel aspect, then the sidebar zoom as a centred crop.
-    pub(super) fn video_geometry(&self, well: Rect, tex: Vec2) -> (Rect, Rect) {
+    /// The chosen aspect ratio: sidebar, else Settings › Video (0 = the file's).
+    pub(super) fn wanted_aspect(&self) -> f32 {
         let st = &self.ui.side.st;
         let s = &self.ui.settings;
         let mut ar = ASPECTS[st.aspect.min(ASPECTS.len() - 1)].1;
@@ -944,6 +954,16 @@ impl VelicApp {
                 s.user_text("video.custom_aspects").map(|t| super::engine::parse_ratios(&t)).and_then(|v| v.get(i - fixed.len()).and_then(|r| r.1)).unwrap_or(0.0)
             };
         }
+        ar
+    }
+
+    /// The image rect and uv window for the video: aspect ratio (sidebar,
+    /// else Settings › Video), the Settings zoom / scale / position, the
+    /// monitor's pixel aspect, then the sidebar zoom as a centred crop.
+    pub(super) fn video_geometry(&self, well: Rect, tex: Vec2) -> (Rect, Rect) {
+        let st = &self.ui.side.st;
+        let s = &self.ui.settings;
+        let ar = self.wanted_aspect();
         let mut size = if ar > 0.0 { vec2(tex.y * ar, tex.y) } else { tex };
         // a monitor whose pixels aren't square
         if let Some(par) = s.user_text("video.monitor_par").and_then(|t| super::engine::parse_ratios(&t).first().and_then(|r| r.1)) {
@@ -1099,7 +1119,10 @@ impl VelicApp {
         };
         p.text(pos2(card.center().x, card.bottom() - 18.0), Align2::CENTER_CENTER, crate::i18n::trs(theme::fmt_time(Duration::from_secs(secs as u64))), regular(14.0), FG_A2());
         if !ready {
-            self.ui.side.thumb_want = Some((path, bucket, std::time::Instant::now()));
+            // counted from when the pointer came here, not from the last redraw
+            if !matches!(&self.ui.side.thumb_want, Some((p, b, _)) if *p == path && *b == bucket) {
+                self.ui.side.thumb_want = Some((path, bucket, std::time::Instant::now()));
+            }
             ui.ctx().request_repaint_after(Duration::from_millis(120));
         }
     }

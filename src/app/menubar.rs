@@ -158,6 +158,8 @@ impl VelicApp {
                 Entry::Sep,
                 item("back", "Jump Backward", mm::LEFT, CMD | OPT, false, has),
                 item("fwd", "Jump Forward", mm::RIGHT, CMD | OPT, false, has),
+                item("frame:1", "Next Frame", mm::RIGHT, OPT, false, has && !self.current_is_audio()),
+                item("frame:-1", "Previous Frame", mm::LEFT, OPT, false, has && !self.current_is_audio()),
                 item("jump", "Jump to Time\u{2026}", "j", CMD, false, has),
                 sub("Playback Speed", speed_menu),
                 item("reverse", "Play in Reverse", "", 0, self.engine.as_ref().is_some_and(|e| e.reverse()), has && self.duration.is_some()),
@@ -236,6 +238,12 @@ impl VelicApp {
         let cur_sub = self.ui.trk.sub_choice.clone();
         let mut stracks = vec![Entry::Item { id: "strack:off".into(), title: tr("Disabled").into(), key: String::new(), mods: 0, checked: cur_sub.is_none(), enabled: true }];
         stracks.extend(srows.iter().enumerate().map(|(i, (n, c))| plain(format!("strack:{i}"), n.clone(), cur_sub.as_ref() == Some(c))));
+        let cur_sub2 = self.ui.trk.sub2.clone();
+        let mut stracks2 = Vec::new();
+        if self.mpv().is_some() {
+            stracks2.push(Entry::Item { id: "strack2:off".into(), title: tr("Disabled").into(), key: String::new(), mods: 0, checked: cur_sub2.is_none(), enabled: true });
+            stracks2.extend(srows.iter().enumerate().map(|(i, (n, c))| plain(format!("strack2:{i}"), n.clone(), cur_sub2.as_ref() == Some(c))));
+        }
         let st = &self.ui.side.st;
         let sizes: Vec<Entry> = super::side::REL_SIZES.iter().enumerate().map(|(i, (n, _))| Entry::Item { id: format!("ssize:{i}"), title: tr(n).to_string(), key: String::new(), mods: 0, checked: !st.sub_precise && st.sub_rel == i, enabled: true }).collect();
         let colors: Vec<Entry> = super::side::SUB_COLORS.iter().enumerate().map(|(i, (n, _))| Entry::Item { id: format!("scolor:{i}"), title: tr(n).to_string(), key: String::new(), mods: 0, checked: st.sub_color == i, enabled: true }).collect();
@@ -248,6 +256,10 @@ impl VelicApp {
             items: vec![
                 item("sub-open", "Add Subtitle File\u{2026}", "", 0, false, has),
                 sub("Subtitle Track", stracks),
+                sub("Second Subtitles", stracks2),
+                item("sub-toggle", "Hide Subtitles", "", 0, self.ui.rt.subs_hidden, has),
+                item("subseek:1", "Next Subtitle", mm::RIGHT, SHIFT, false, has && cur_sub.is_some()),
+                item("subseek:-1", "Previous Subtitle", mm::LEFT, SHIFT, false, has && cur_sub.is_some()),
                 Entry::Sep,
                 sub("Text Size", sizes),
                 sub("Text Color", colors),
@@ -303,21 +315,26 @@ impl VelicApp {
         if self.screenshot_path.is_some() {
             return;
         }
-        let model = self.menubar_model();
+        let mut model = self.menubar_model();
+        if self.iina_keys() {
+            super::keys::retune(&mut model);
+        }
         mm::set(ctx, &model);
         for id in mm::take_actions() {
             self.menubar_action(ctx, &id);
         }
         // A→B loop
         if let (Some(a), Some(b)) = self.ui.mb.ab {
-            if self.playing && self.position.as_secs_f64() >= b {
+            if self.mpv().is_none() && self.playing && self.position.as_secs_f64() >= b {
                 self.seek_to(Duration::from_secs_f64(a));
             }
-            ctx.request_repaint_after(Duration::from_millis(50));
+            if self.mpv().is_none() {
+                ctx.request_repaint_after(Duration::from_millis(50));
+            }
         }
     }
 
-    fn side_change(&mut self, f: impl FnOnce(&mut super::side::SideState)) {
+    pub(super) fn side_change(&mut self, f: impl FnOnce(&mut super::side::SideState)) {
         let before = self.ui.side.st.clone();
         f(&mut self.ui.side.st);
         self.apply_side_pub(&before);
@@ -513,7 +530,9 @@ impl VelicApp {
             "url" => {
                 crate::platform::open(arg);
             }
-            _ => {}
+            _ => {
+                self.fine_action(ctx, head, arg);
+            }
         }
     }
 }

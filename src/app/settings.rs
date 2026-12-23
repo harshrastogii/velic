@@ -131,6 +131,10 @@ pub fn pages() -> &'static [PageDef] {
                     r("general.confirm", "Show confirmation and error dialogs", OFF),
                     r("general.updates", "Check for updates automatically", ON),
                 ]),
+                s("Default Player", vec![
+                    rn("general.default_video", "Open videos with Velic", Ctl::Button("Set as default")),
+                    rn("general.default_audio", "Open music with Velic", Ctl::Button("Set as default")),
+                ]),
                 s("Diagnostics", vec![
                     r("general.devmode", "Developer mode", OFF),
                     r("general.savelog", "Save a log", OFF),
@@ -199,6 +203,8 @@ pub fn pages() -> &'static [PageDef] {
             ]},
             PageDef { name: "Controls", title: "Mouse, Keyboard & Remote Controls", icon: "hotkeys", group: "App", sections: vec![
                 s("Keyboard Shortcuts", vec![
+                    rn("controls.keys", "Shortcut set", Ctl::Drop(&["Velic", "IINA"], 0)),
+                    rn("controls.mediakeys", "Media keys and Now Playing", ON),
                     rn("controls.edit", "Defaults", Ctl::WideButton("Edit Keyboard Shortcuts")),
                     rn("controls.reset", "Reset all shortcuts", Ctl::WideButton("Reset")),
                 ]),
@@ -288,6 +294,7 @@ pub fn pages() -> &'static [PageDef] {
                     r("video.snap_format", "Format", Ctl::Drop(&["PNG", "JPG"], 0)),
                     r("video.snap_size", "Size", Ctl::Drop(&["Same as video", "Custom"], 0)),
                     r("video.snap_seq", "Number files sequentially", ON),
+                    rn("video.snap_subs", "Include the subtitles", OFF),
                     r("video.snap_preview", "Show a preview after capture", ON),
                 ]),
                 s("", vec![
@@ -347,7 +354,7 @@ pub fn pages() -> &'static [PageDef] {
                 s("Tracks & Languages", vec![
                     r("subs.enable", "Enable subtitles", ON),
                     r("subs.lang", "Preferred language", Ctl::Drop(&["System language", "English"], 0)),
-                    r("subs.encoding", "Text encoding", Ctl::Drop(&["Automatic", "UTF-8", "Windows-1252", "ISO-8859-1"], 0)),
+                    r("subs.encoding", "Text encoding", Ctl::Drop(&["Automatic", "UTF-8", "Windows-1252", "ISO-8859-1", "Central European", "Cyrillic", "Cyrillic (KOI8-R)", "Greek", "Turkish", "Hebrew", "Arabic", "Baltic", "Vietnamese", "Thai", "Japanese", "Simplified Chinese", "Traditional Chinese", "Korean"], 0)),
                 ]),
                 s("Loading Subtitles", vec![
                     r("subs.autoload", "Load subtitle files automatically", ON),
@@ -387,6 +394,7 @@ pub fn pages() -> &'static [PageDef] {
                     r("library.fm", "Apply to files opened from the file manager", ON),
                     r("library.enqueue", "Add to the playlist instead of replacing it", OFF),
                     r("library.folder", "When opening a folder", Ctl::Drop(&["Include subfolders", "Only this folder"], 0)),
+                    rn("library.siblings", "Queue the rest of the folder when a file is opened", ON),
                     r("library.hidden", "Show hidden files", OFF),
                 ]),
                 s("Metadata & Artwork", vec![
@@ -665,8 +673,6 @@ impl VelicApp {
                     if !e.set_device(&name) {
                         self.log(format!("Couldn't open the output device {name}"));
                     }
-                } else {
-                    self.engine = crate::audio::AudioEngine::with_device(&name);
                 }
             }
             "video.enable" => {
@@ -782,6 +788,13 @@ impl VelicApp {
             "controls.web_addr" => {
                 if let Some(url) = self.ui.sys.remote.as_ref().map(|r| r.lan_url.clone()) {
                     crate::platform::open(url);
+                }
+            }
+            "general.default_video" | "general.default_audio" => {
+                let what = if key.ends_with("video") { crate::defaults::What::Video } else { crate::defaults::What::Audio };
+                match crate::defaults::set(what) {
+                    Ok(t) => self.log(t),
+                    Err(e) => self.log(e),
                 }
             }
             "general.openconfig" => {
@@ -1215,13 +1228,15 @@ impl VelicApp {
                 }
             }
             Ctl::Button(label) => {
-                cui(ui, vec2(100.0, 32.0), &mut |ui| {
+                // wider where the words need it (Japanese, German, Russian)
+                let bw = (d::text_width(ui, &crate::i18n::trs(label), semibold(14.0)) + 24.0).ceil().max(100.0);
+                cui(ui, vec2(bw, 32.0), &mut |ui| {
                     if key == "general.reset" {
                         // destructive: #1a1111 well, #d33718 label (Figma 3046:9551)
                         // asks in place (a second click within 5 s), not with a
                         // system alert that floats away from the window
                         let armed = reset_armed();
-                        let (r, resp) = ui.allocate_exact_size(vec2(100.0, 32.0), Sense::click());
+                        let (r, resp) = ui.allocate_exact_size(vec2(bw, 32.0), Sense::click());
                         let bg = if resp.hovered() || armed { d::lerp(BG_A4(), Color32::from_rgb(0xd3, 0x37, 0x18), 0.18) } else { d::lerp(BG_A4(), Color32::from_rgb(0xd3, 0x37, 0x18), 0.08) };
                         ui.painter().rect_filled(r, CornerRadius::same(6), bg);
                         let text = if armed { "Confirm" } else { label };
@@ -1237,7 +1252,7 @@ impl VelicApp {
                         if armed {
                             ui.ctx().request_repaint_after(std::time::Duration::from_millis(250));
                         }
-                    } else if d::flat_button(ui, label, vec2(100.0, 32.0)).clicked() {
+                    } else if d::flat_button(ui, label, vec2(bw, 32.0)).clicked() {
                         changed = true;
                     }
                 });

@@ -122,6 +122,12 @@ pub fn parse_microdvd(name: &str, text: &str, fps: f64) -> SubtitleTrack {
     SubtitleTrack { name: name.to_string(), cues }
 }
 
+/// Settings › Subtitles › Text encoding, as libmpv calls them ("+" = even if
+/// the text happens to be valid UTF-8).
+pub const ENCODINGS: [&str; 18] = [
+    "auto", "+utf-8", "+cp1252", "+latin1", "+cp1250", "+cp1251", "+koi8-r", "+cp1253", "+cp1254", "+cp1255", "+cp1256", "+cp1257", "+cp1258", "+cp874", "+shift_jis", "+gb18030", "+big5", "+cp949",
+];
+
 /// Bytes to text: `enc` 0 = automatic (UTF-8, else Windows-1252),
 /// 1 = UTF-8, 2 = Windows-1252, 3 = ISO-8859-1.
 pub fn decode(bytes: &[u8], enc: usize) -> String {

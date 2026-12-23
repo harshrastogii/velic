@@ -579,6 +579,14 @@ impl VelicApp {
         if hue.abs() > 0.01 {
             f.push(format!("hue=h={hue:.1}"));
         }
+        f.extend(self.picture_effects());
+        f.extend(self.side_filters());
+        f.join(",")
+    }
+
+    /// The effects that need their own ffmpeg filters on either engine.
+    pub(super) fn picture_effects(&self) -> Vec<String> {
+        let mut f = Vec::new();
         let sharpen = self.ui.fx.vals.get("vfx.sharpen").copied().unwrap_or(0.0);
         if sharpen > 0.01 {
             f.push(format!("unsharp=5:5:{sharpen:.2}"));
@@ -630,8 +638,7 @@ impl VelicApp {
                 mix(0.0, 0.272), mix(0.0, 0.534), mix(1.0, 0.131)
             ));
         }
-        f.extend(self.side_filters());
-        f.join(",")
+        f
     }
 }
 

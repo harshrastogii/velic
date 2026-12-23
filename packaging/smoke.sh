@@ -30,10 +30,11 @@ shot() { # name, arguments...
   [ "$v" -gt 100 ] || { echo "$name is blank"; exit 1; }
 }
 level() { # picture, measure, filter
-  "$DIR/ffmpeg" -v error -i "$1" -vf "$3,signalstats,metadata=print:key=lavfi.signalstats.$2:file=-" -f null - | tr -d '\r' | sed -n "s/.*$2=\([0-9]*\).*/\1/p" | head -1
+  "$DIR/ffmpeg" -v error -i "$1" -vf "$3,signalstats,metadata=print:key=lavfi.signalstats.$2:file=-" -f null - | tr -d '\r' | sed -n "s/.*$2=\([0-9]*\).*/\1/p" | sed -n 1p
 }
 # three seconds in, so that the clock has to run
-VELIC_SHOT_AFTER=3 shot player "$(native "$OUT/media/Test card.mp4")"
+VELIC_DEBUG=1 VELIC_SHOT_AFTER=3 shot player "$(native "$OUT/media/Test card.mp4")" 2>&1 | tee "$OUT/player.txt"
+grep -q "libmpv shows the picture" "$OUT/player.txt" || { echo "the video was played without libmpv"; exit 1; }
 v="$(level "$(native "$OUT/player.png")" YAVG crop=iw/3:ih/3)"
 echo "player: the video's own brightness $v"
 [ "$v" -gt 40 ] || { echo "the video isn't showing"; exit 1; }

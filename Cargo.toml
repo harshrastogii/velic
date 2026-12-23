@@ -13,7 +13,7 @@ eframe = { version = "0.31", default-features = false, features = ["glow", "defa
 egui = "0.31"
 rodio = "0.20"
 rfd = "0.15"
-image = { version = "0.25", default-features = false, features = ["png"] }
+image = { version = "0.25", default-features = false, features = ["png", "jpeg"] }
 winit = "0.30"
 egui_extras = { version = "0.31", default-features = false, features = ["svg", "file", "image"] }
 chrono = { version = "0.4", default-features = false, features = ["clock", "std"] }
@@ -22,6 +22,8 @@ sys-locale = "0.3"
 trash = "5"
 serde_json = "1"
 sha2 = "0.10"
+libloading = "0.8"
+memmap2 = "0.9"
 ed25519-dalek = { version = "2", default-features = false, features = ["std"] }
 
 [target.'cfg(target_os = "macos")'.dependencies]
@@ -29,9 +31,15 @@ objc2 = "0.6"
 objc2-foundation = "0.3"
 objc2-app-kit = "0.3"
 block2 = "0.6"
+souvlaki = { version = "0.9", default-features = false }
 
 [target.'cfg(target_os = "windows")'.dependencies]
+raw-window-handle = "0.6"
+souvlaki = { version = "0.9", default-features = false }
 windows-sys = { version = "0.59", features = ["Win32_Foundation", "Win32_Storage_FileSystem", "Win32_System_Power", "Win32_System_Threading", "Win32_Graphics_Dwm", "Win32_UI_WindowsAndMessaging"] }
+
+[target.'cfg(all(unix, not(target_os = "macos")))'.dependencies]
+souvlaki = { version = "0.9", default-features = false, features = ["use_zbus"] }
 
 [profile.release]
 strip = "debuginfo"

@@ -72,6 +72,7 @@ Backward 15s	15 s zurück	Atrás 15 s	Reculer 15 s	Indietro 15 s	15秒戻る	Vol
 Backward\n10s	10 s\nzurück	Atrás\n10 s	Reculer\n10 s	Indietro\n10 s	10秒\n戻る	Voltar\n10 s	Назад\n10 с	后退\n10 秒
 Backward\n15s	15 s\nzurück	Atrás\n15 s	Reculer\n15 s	Indietro\n15 s	15秒\n戻る	Voltar\n15 s	Назад\n15 с	后退\n15 秒
 Balanced	Ausgewogen	Equilibrado	Équilibré	Bilanciato	バランス	Equilibrado	Сбалансированный	均衡
+Baltic	Baltisch	Báltico	Balte	Baltico	バルト語	Báltico	Балтийская	波罗的海文
 Banding Removal Radius	Radius der Streifenentfernung	Radio de eliminación de bandas	Rayon de suppression des bandes	Raggio rimozione bande	バンディング除去の半径	Raio de remoção de faixas	Радиус удаления полос	色带消除半径
 Basic	Einfach	Básico	Essentiel	Base	基本	Básico	Основные	基本
 Best available	Beste verfügbare	La mejor disponible	Meilleure disponible	Migliore disponibile	利用可能な最高画質	Melhor disponível	Лучшее доступное	最佳可用
@@ -92,6 +93,7 @@ Cartoon	Cartoon	Dibujos animados	Dessin animé	Cartone	カートゥーン	Desenh
 Cast quality	Übertragungsqualität	Calidad de envío	Qualité de diffusion	Qualità trasmissione	キャストの画質	Qualidade da transmissão	Качество трансляции	投放质量
 Casting	Übertragung	Enviando	Diffusion	Trasmissione	キャスト中	Transmitindo	Трансляция	投放
 Center	Mitte	Centro	Centre	Centro	中央	Centro	По центру	居中
+Central European	Mitteleuropäisch	Europa Central	Europe centrale	Europa centrale	中央ヨーロッパ言語	Europa Central	Центральноевропейская	中欧
 Chapter	Kapitel	Capítulo	Chapitre	Capitolo	チャプター	Capítulo	Глава	章节
 Chapters	Kapitel	Capítulos	Chapitres	Capitoli	チャプター	Capítulos	Главы	章节
 Check for updates automatically	Automatisch nach Updates suchen	Buscar actualizaciones automáticamente	Rechercher automatiquement les mises à jour	Controlla aggiornamenti automaticamente	アップデートを自動的に確認	Verificar atualizações automaticamente	Автоматически проверять обновления	自动检查更新
@@ -99,6 +101,7 @@ Check for Updates…	Nach Updates suchen …	Buscar actualizaciones…	Recherche
 Chinese	Chinesisch	Chino	Chinois	Cinese	中国語	Chinês	Китайский	中文
 Choose a Media Folder to get started with	Wähle einen Medienordner für den Anfang	Elige una carpeta de medios para empezar	Choisissez un dossier de médias pour commencer	Scegli una cartella multimediale per iniziare	はじめにメディアフォルダを選択	Escolha uma pasta de mídia para começar	Выберите папку с медиа, чтобы начать	选择一个媒体文件夹开始
 Choose a file	Datei auswählen	Elige un archivo	Choisir un fichier	Scegli un file	ファイルを選択	Escolha um arquivo	Выберите файл	选择文件
+Choose Velic for the file types you want	Wähle Velic für die gewünschten Dateitypen	Elige Velic para los tipos de archivo que quieras	Choisissez Velic pour les types de fichiers voulus	Scegli Velic per i tipi di file che vuoi	使いたいファイルの種類にVelicを選んでください	Escolha o Velic para os tipos de arquivo desejados	Выберите Velic для нужных типов файлов	为所需的文件类型选择 Velic
 Chorus/flanger	Chorus/Flanger	Chorus/flanger	Chorus/flanger	Chorus/flanger	コーラス/フランジャー	Chorus/flanger	Хорус/флэнджер	合唱/镶边
 Cipher preference	Verschlüsselungsvorgabe	Preferencia de cifrado	Préférence de chiffrement	Preferenza cifratura	暗号の優先設定	Preferência de criptografia	Предпочтение шифрования	加密偏好
 Classical	Klassik	Clásica	Classique	Classica	クラシック	Clássica	Классика	古典
@@ -141,6 +144,8 @@ Custom crop ratios	Eigene Zuschnittverhältnisse	Recortes personalizados	Rognage
 Cyan	Cyan	Cian	Cyan	Ciano	シアン	Ciano	Голубой	青色
 Cycle Audio Track	Audiospur wechseln	Cambiar pista de audio	Changer de piste audio	Cambia traccia audio	オーディオトラックを切り替え	Alternar faixa de áudio	Сменить аудиодорожку	切换音轨
 Cycle Subtitle Track	Untertitelspur wechseln	Cambiar pista de subtítulos	Changer de piste de sous-titres	Cambia traccia sottotitoli	字幕トラックを切り替え	Alternar faixa de legenda	Сменить дорожку субтитров	切换字幕轨
+Cyrillic	Kyrillisch	Cirílico	Cyrillique	Cirillico	キリル文字	Cirílico	Кириллица	西里尔文
+Cyrillic (KOI8-R)	Kyrillisch (KOI8-R)	Cirílico (KOI8-R)	Cyrillique (KOI8-R)	Cirillico (KOI8-R)	キリル文字 (KOI8-R)	Cirílico (KOI8-R)	Кириллица (KOI8-R)	西里尔文 (KOI8-R)
 Daemon	Dienst	Servicio	Démon	Demone	デーモン	Serviço	Демон	守护进程
 Damp	Dämpfung	Amortiguación	Amortissement	Smorzamento	ダンプ	Amortecimento	Затухание	阻尼
 Dance	Dance	Dance	Dance	Dance	ダンス	Dance	Танцевальная	舞曲
@@ -151,6 +156,7 @@ Decoding	Dekodierung	Decodificación	Décodage	Decodifica	デコード	Decodific
 Decoding threads	Dekodierungs-Threads	Hilos de decodificación	Fils de décodage	Thread di decodifica	デコードスレッド	Threads de decodificação	Потоки декодирования	解码线程
 Decrease Volume	Leiser	Bajar volumen	Baisser le volume	Abbassa volume	音量を下げる	Diminuir volume	Уменьшить громкость	降低音量
 Default	Standard	Predeterminado	Par défaut	Predefinito	デフォルト	Padrão	По умолчанию	默认
+Default Player	Standardplayer	Reproductor predeterminado	Lecteur par défaut	Lettore predefinito	デフォルトのプレーヤー	Reprodutor padrão	Проигрыватель по умолчанию	默认播放器
 Default Preset	Standardvorgabe	Ajuste predeterminado	Préréglage par défaut	Preset predefinito	デフォルトのプリセット	Predefinição padrão	Набор по умолчанию	默认预设
 Default audio track	Standard-Audiospur	Pista de audio predeterminada	Piste audio par défaut	Traccia audio predefinita	デフォルトのオーディオトラック	Faixa de áudio padrão	Аудиодорожка по умолчанию	默认音轨
 Default optical drive	Standard-Laufwerk	Unidad óptica predeterminada	Lecteur optique par défaut	Unità ottica predefinita	デフォルトの光学ドライブ	Unidade óptica padrão	Оптический привод по умолчанию	默认光驱
@@ -230,8 +236,27 @@ File name matching	Dateinamenabgleich	Coincidencia de nombre	Correspondance du n
 File name prefix	Dateinamenpräfix	Prefijo del nombre	Préfixe du nom	Prefisso nome file	ファイル名の接頭辞	Prefixo do nome	Префикс имени файла	文件名前缀
 File size	Dateigröße	Tamaño del archivo	Taille du fichier	Dimensione file	ファイルサイズ	Tamanho do arquivo	Размер файла	文件大小
 Files & Discs	Dateien & Discs	Archivos y discos	Fichiers et disques	File e dischi	ファイルとディスク	Arquivos e discos	Файлы и диски	文件与光盘
+Files of this kind now open with Velic	Dateien dieser Art öffnen sich jetzt mit Velic	Los archivos de este tipo se abren ahora con Velic	Les fichiers de ce type s’ouvrent désormais avec Velic	I file di questo tipo ora si aprono con Velic	この種類のファイルはVelicで開くようになりました	Arquivos deste tipo agora abrem no Velic	Файлы этого типа теперь открываются в Velic	此类文件现在用 Velic 打开
 Film	Film	Película	Film	Film	フィルム	Filme	Фильм	电影
 Film Grain Variance	Filmkorn-Varianz	Varianza del grano	Variance du grain	Varianza grana	フィルムグレインの分散	Variação de granulação	Дисперсия зерна	胶片颗粒方差
+Get it	Holen	Obtener	Obtenir	Scarica	入手	Obter	Загрузить	获取
+Greek	Griechisch	Griego	Grec	Greco	ギリシャ語	Grego	Греческая	希腊文
+HDR films are shown in normal brightness, not yet in the screen's extra brightness.	HDR-Filme werden in normaler Helligkeit gezeigt, noch nicht mit der zusätzlichen Helligkeit des Bildschirms.	Las películas HDR se muestran con brillo normal; todavía no usan el brillo adicional de la pantalla.	Les films HDR s'affichent en luminosité normale, pas encore avec la luminosité supplémentaire de l'écran.	I film HDR vengono mostrati con luminosità normale, non ancora con quella aggiuntiva dello schermo.	HDR映画は通常の明るさで表示されます。画面の高輝度表示にはまだ対応していません。	Os filmes HDR aparecem com brilho normal, ainda sem o brilho extra da tela.	Фильмы HDR показываются с обычной яркостью, пока без повышенной яркости экрана.	HDR 影片以普通亮度显示，暂不使用屏幕的额外亮度。
+HDR on HDR screens	HDR auf HDR-Bildschirmen	HDR en pantallas HDR	HDR sur les écrans HDR	HDR sugli schermi HDR	HDR画面でのHDR表示	HDR em telas HDR	HDR на HDR-экранах	在 HDR 屏幕上显示 HDR
+Hebrew	Hebräisch	Hebreo	Hébreu	Ebraico	ヘブライ語	Hebraico	Иврит	希伯来文
+Hide or show subtitles	Untertitel aus- oder einblenden	Ocultar o mostrar los subtítulos	Masquer ou afficher les sous-titres	Nascondi o mostra i sottotitoli	字幕の表示/非表示	Ocultar ou mostrar as legendas	Скрыть или показать субтитры	隐藏或显示字幕
+Hide Subtitles	Untertitel ausblenden	Ocultar subtítulos	Masquer les sous-titres	Nascondi sottotitoli	字幕を隠す	Ocultar legendas	Скрыть субтитры	隐藏字幕
+Include the subtitles	Untertitel einschließen	Incluir los subtítulos	Inclure les sous-titres	Includi i sottotitoli	字幕を含める	Incluir as legendas	Включать субтитры	包含字幕
+Media keys and Now Playing	Medientasten und „Jetzt läuft“	Teclas multimedia y «En reproducción»	Touches multimédias et « À l’écoute »	Tasti multimediali e «In riproduzione»	メディアキーと再生中の表示	Teclas de mídia e “Reproduzindo”	Медиаклавиши и «Сейчас играет»	媒体键与“正在播放”
+Media keys aren't available on this system	Medientasten sind auf diesem System nicht verfügbar	Las teclas multimedia no están disponibles en este sistema	Les touches multimédias ne sont pas disponibles sur ce système	I tasti multimediali non sono disponibili su questo sistema	このシステムではメディアキーを使えません	As teclas de mídia não estão disponíveis neste sistema	Медиаклавиши недоступны в этой системе	此系统不支持媒体键
+Move Velic to Applications and open it from there first	Bewege Velic zuerst in den Ordner „Programme“ und öffne es dort	Primero mueve Velic a Aplicaciones y ábrelo desde ahí	Déplacez d’abord Velic dans Applications et ouvrez-le depuis là	Sposta prima Velic in Applicazioni e aprilo da lì	先にVelicを「アプリケーション」に移して開いてください	Primeiro mova o Velic para Aplicativos e abra-o de lá	Сначала переместите Velic в «Программы» и откройте оттуда	请先将 Velic 移到“应用程序”并从那里打开
+Next frame	Nächstes Bild	Fotograma siguiente	Image suivante	Fotogramma successivo	次のフレーム	Quadro seguinte	Следующий кадр	下一帧
+Next Frame	Nächstes Bild	Fotograma siguiente	Image suivante	Fotogramma successivo	次のフレーム	Quadro seguinte	Следующий кадр	下一帧
+Next subtitle	Nächster Untertitel	Subtítulo siguiente	Sous-titre suivant	Sottotitolo successivo	次の字幕	Legenda seguinte	Следующий субтитр	下一条字幕
+Next Subtitle	Nächster Untertitel	Subtítulo siguiente	Sous-titre suivant	Sottotitolo successivo	次の字幕	Legenda seguinte	Следующий субтитр	下一条字幕
+No subtitles	Keine Untertitel	Sin subtítulos	Pas de sous-titres	Nessun sottotitolo	字幕なし	Sem legendas	Нет субтитров	无字幕
+No subtitles are on	Es sind keine Untertitel aktiv	No hay subtítulos activos	Aucun sous-titre n’est actif	Nessun sottotitolo attivo	字幕がオンになっていません	Nenhuma legenda está ativa	Субтитры не включены	未开启字幕
+Online subtitle search	Online-Suche nach Untertiteln	Búsqueda de subtítulos en línea	Recherche de sous-titres en ligne	Ricerca di sottotitoli online	オンライン字幕検索	Busca de legendas on-line	Поиск субтитров в интернете	在线字幕搜索
 Open folder	Ordner öffnen	Abrir carpeta	Ouvrir le dossier	Apri cartella	フォルダを開く	Abrir pasta	Открыть папку	打开文件夹
 Find the full list in the menu.	Die vollständige Liste findest du im Menü.	Encontrarás la lista completa en el menú.	La liste complète se trouve dans le menu.	L'elenco completo è nel menu.	一覧はメニューにあります。	A lista completa está no menu.	Полный список — в меню.	完整列表请见菜单。
 Finish	Fertig	Terminar	Terminer	Fine	完了	Concluir	Готово	完成
@@ -457,6 +482,7 @@ Open Equalizer	Equalizer öffnen	Abrir ecualizador	Ouvrir l'égaliseur	Apri equa
 Open File	Datei öffnen	Abrir archivo	Ouvrir un fichier	Apri file	ファイルを開く	Abrir arquivo	Открыть файл	打开文件
 Open File…	Datei öffnen …	Abrir archivo…	Ouvrir un fichier…	Apri file…	ファイルを開く…	Abrir arquivo…	Открыть файл…	打开文件…
 Open Folder…	Ordner öffnen …	Abrir carpeta…	Ouvrir un dossier…	Apri cartella…	フォルダを開く…	Abrir pasta…	Открыть папку…	打开文件夹…
+Open music with Velic	Musik mit Velic öffnen	Abrir música con Velic	Ouvrir la musique avec Velic	Apri la musica con Velic	音楽をVelicで開く	Abrir músicas com o Velic	Открывать музыку в Velic	用 Velic 打开音乐
 Open Network Stream…	Netzwerkstream öffnen …	Abrir flujo de red…	Ouvrir un flux réseau…	Apri flusso di rete…	ネットワークストリームを開く…	Abrir transmissão de rede…	Открыть сетевой поток…	打开网络串流…
 Open Disc…	Medium öffnen …	Abrir disco…	Ouvrir un disque…	Apri disco…	ディスクを開く…	Abrir disco…	Открыть диск…	打开光盘…
 Open configurations folder	Konfigurationsordner öffnen	Abrir carpeta de configuración	Ouvrir le dossier de configuration	Apri cartella configurazioni	設定フォルダを開く	Abrir pasta de configurações	Открыть папку настроек	打开配置文件夹
@@ -466,6 +492,7 @@ Open something to record first	Öffne zuerst etwas zum Aufnehmen	Abre primero al
 Open something to stream first	Öffne zuerst etwas zum Streamen	Abre primero algo para transmitir	Ouvrez d'abord quelque chose à diffuser	Apri prima qualcosa da trasmettere	先にストリーミングするものを開いてください	Abra algo para transmitir primeiro	Сначала откройте что-нибудь для трансляции	请先打开要串流的内容
 Open the address shown in Velic (it includes a code).	Öffne die in Velic angezeigte Adresse (sie enthält einen Code).	Abre la dirección que muestra Velic (incluye un código).	Ouvrez l'adresse affichée dans Velic (elle contient un code).	Apri l'indirizzo mostrato in Velic (include un codice).	Velicに表示されたアドレスを開いてください（コードが含まれています）。	Abra o endereço mostrado no Velic (ele inclui um código).	Откройте адрес, показанный в Velic (в нём есть код).	打开 Velic 中显示的地址（其中包含代码）。
 Open the player	Player öffnen	Abrir el reproductor	Ouvrir le lecteur	Apri il lettore	プレーヤーを開く	Abrir o player	Открыть плеер	打开播放器
+Open videos with Velic	Videos mit Velic öffnen	Abrir vídeos con Velic	Ouvrir les vidéos avec Velic	Apri i video con Velic	動画をVelicで開く	Abrir vídeos com o Velic	Открывать видео в Velic	用 Velic 打开视频
 Opening Files	Dateien öffnen	Abrir archivos	Ouverture des fichiers	Apertura file	ファイルを開くとき	Abertura de arquivos	Открытие файлов	打开文件
 Orange	Orange	Naranja	Orange	Arancione	オレンジ	Laranja	Оранжевый	橙色
 Order	Reihenfolge	Orden	Ordre	Ordine	順序	Ordem	Порядок	顺序
@@ -509,6 +536,7 @@ Player Settings	Player-Einstellungen	Ajustes del reproductor	Réglages du lecteu
 Player settings	Player-Einstellungen	Ajustes del reproductor	Réglages du lecteur	Impostazioni lettore	プレーヤー設定	Configurações do player	Настройки плеера	播放器设置
 Playing behind live	Wiedergabe hinter Live	Reproduciendo con retraso	Lecture en différé	Riproduzione in differita	ライブより遅れて再生中	Reproduzindo atrás do ao vivo	Воспроизведение с отставанием от эфира	落后于直播播放
 Playing forwards	Vorwärts abspielen	Reproducción hacia delante	Lecture normale	Riproduzione in avanti	順方向に再生中	Reproduzindo para frente	Воспроизведение вперёд	正向播放
+Playing from web pages needs the free helper yt-dlp	Für Videos von Webseiten wird das kostenlose Hilfsprogramm yt-dlp benötigt	Para reproducir desde páginas web se necesita el programa gratuito yt-dlp	La lecture depuis des pages web demande l’outil gratuit yt-dlp	Per riprodurre dalle pagine web serve lo strumento gratuito yt-dlp	Webページの再生には無料の補助ソフトyt-dlpが必要です	Para reproduzir páginas da web é preciso o programa gratuito yt-dlp	Для воспроизведения с веб-страниц нужна бесплатная программа yt-dlp	播放网页内容需要免费的辅助工具 yt-dlp
 Playing in its own window	Wiedergabe im eigenen Fenster	Reproduciendo en su propia ventana	Lecture dans sa propre fenêtre	Riproduzione nella sua finestra	専用ウインドウで再生中	Reproduzindo em janela própria	Воспроизведение в отдельном окне	在独立窗口中播放
 Playing in picture-in-picture	Wiedergabe im Bild-in-Bild	Reproduciendo en imagen en imagen	Lecture en image dans l'image	Riproduzione in picture in picture	ピクチャ・イン・ピクチャで再生中	Reproduzindo em picture in picture	Воспроизведение в режиме «картинка в картинке»	以画中画播放
 Playing in reverse	Rückwärtswiedergabe	Reproducción al revés	Lecture à l'envers	Riproduzione al contrario	逆再生中	Reproduzindo ao contrário	Обратное воспроизведение	正在倒放
@@ -535,6 +563,10 @@ Presets	Vorgaben	Ajustes	Préréglages	Preset	プリセット	Predefinições	Н
 Previous	Zurück	Anterior	Précédent	Precedente	前へ	Anterior	Назад	上一个
 Previous / Next Frame	Vorheriges / nächstes Bild	Fotograma anterior / siguiente	Image précédente / suivante	Fotogramma precedente / successivo	前 / 次のフレーム	Quadro anterior / próximo	Предыдущий / следующий кадр	上一帧 / 下一帧
 Previous / Next Item	Vorheriger / nächster Titel	Elemento anterior / siguiente	Élément précédent / suivant	Elemento precedente / successivo	前 / 次の項目	Item anterior / próximo	Предыдущий / следующий элемент	上一个 / 下一个项目
+Previous frame	Vorheriges Bild	Fotograma anterior	Image précédente	Fotogramma precedente	前のフレーム	Quadro anterior	Предыдущий кадр	上一帧
+Previous Frame	Vorheriges Bild	Fotograma anterior	Image précédente	Fotogramma precedente	前のフレーム	Quadro anterior	Предыдущий кадр	上一帧
+Previous subtitle	Vorheriger Untertitel	Subtítulo anterior	Sous-titre précédent	Sottotitolo precedente	前の字幕	Legenda anterior	Предыдущий субтитр	上一条字幕
+Previous Subtitle	Vorheriger Untertitel	Subtítulo anterior	Sous-titre précédent	Sottotitolo precedente	前の字幕	Legenda anterior	Предыдущий субтитр	上一条字幕
 Previous track	Vorheriger Titel	Pista anterior	Piste précédente	Traccia precedente	前のトラック	Faixa anterior	Предыдущая дорожка	上一曲
 Primary screen	Hauptbildschirm	Pantalla principal	Écran principal	Schermo principale	メイン画面	Tela principal	Основной экран	主屏幕
 Privacy	Datenschutz	Privacidad	Confidentialité	Privacy	プライバシー	Privacidade	Конфиденциальность	隐私
@@ -546,6 +578,7 @@ Profiles…	Profile …	Perfiles…	Profils…	Profili…	プロファイル…	
 Properties	Eigenschaften	Propiedades	Propriétés	Proprietà	プロパティ	Propriedades	Свойства	属性
 Properties & Metadata	Eigenschaften & Metadaten	Propiedades y metadatos	Propriétés et métadonnées	Proprietà e metadati	プロパティとメタデータ	Propriedades e metadados	Свойства и метаданные	属性与元数据
 Proxy	Proxy	Proxy	Proxy	Proxy	プロキシ	Proxy	Прокси	代理
+Queue the rest of the folder when a file is opened	Beim Öffnen einer Datei den Rest des Ordners einreihen	Poner en cola el resto de la carpeta al abrir un archivo	Ajouter le reste du dossier à l’ouverture d’un fichier	Accoda il resto della cartella quando si apre un file	ファイルを開いたらフォルダの残りも再生リストに入れる	Enfileirar o restante da pasta ao abrir um arquivo	Добавлять остальные файлы папки при открытии файла	打开文件时将文件夹中的其余文件加入队列
 Quit	Beenden	Salir	Quitter	Esci	終了	Sair	Выйти	退出
 Quit Velic	Velic beenden	Salir de Velic	Quitter Velic	Esci da Velic	Velicを終了	Sair do Velic	Выйти из Velic	退出 Velic
 Quit after Playback	Nach Wiedergabe beenden	Salir tras la reproducción	Quitter après la lecture	Esci dopo la riproduzione	再生後に終了	Sair após a reprodução	Выйти после воспроизведения	播放后退出
@@ -609,6 +642,8 @@ Search Keyboard Shortcuts...	Tastenkürzel durchsuchen …	Buscar atajos de tecl
 Search OpenSubtitles	OpenSubtitles durchsuchen	Buscar en OpenSubtitles	Rechercher sur OpenSubtitles	Cerca su OpenSubtitles	OpenSubtitlesを検索	Pesquisar no OpenSubtitles	Искать на OpenSubtitles	搜索 OpenSubtitles
 Search Results	Suchergebnisse	Resultados de búsqueda	Résultats de recherche	Risultati della ricerca	検索結果	Resultados da pesquisa	Результаты поиска	搜索结果
 Search again	Erneut suchen	Buscar de nuevo	Rechercher à nouveau	Cerca di nuovo	再検索	Pesquisar novamente	Искать снова	再次搜索
+Second Subtitles	Zweite Untertitel	Segundos subtítulos	Seconds sous-titres	Secondi sottotitoli	2つ目の字幕	Segundas legendas	Вторые субтитры	第二字幕
+Second subtitles	Zweite Untertitel	Segundos subtítulos	Seconds sous-titres	Secondi sottotitoli	2つ目の字幕	Segundas legendas	Вторые субтитры	第二字幕
 Security	Sicherheit	Seguridad	Sécurité	Sicurezza	セキュリティ	Segurança	Безопасность	安全
 Seek	Springen	Buscar posición	Rechercher	Posizionamento	シーク	Buscar	Перемотка	跳转
 Seek Backward / Forward	Zurück / vor springen	Retroceder / avanzar	Reculer / avancer	Indietro / avanti	後方 / 前方へシーク	Voltar / avançar	Перемотка назад / вперёд	向后 / 向前跳转
@@ -622,6 +657,7 @@ Select your preferred theme and color.	Wähle dein bevorzugtes Design und deine 
 Sep	Sept.	sept	sept.	set	9月	set	сен	9月
 Sepia Intensity	Sepia-Intensität	Intensidad del sepia	Intensité sépia	Intensità seppia	セピアの強さ	Intensidade da sépia	Интенсивность сепии	棕褐色强度
 Services	Dienste	Servicios	Services	Servizi	サービス	Serviços	Службы	服务
+Set as default	Als Standard festlegen	Establecer como predeterminado	Définir par défaut	Imposta come predefinito	デフォルトに設定	Definir como padrão	Сделать основным	设为默认
 Settings…	Einstellungen …	Ajustes…	Réglages…	Impostazioni…	設定…	Configurações…	Настройки…	设置…
 Shadow	Schatten	Sombra	Ombre	Ombra	影	Sombra	Тень	阴影
 Shadow color	Schattenfarbe	Color de la sombra	Couleur de l'ombre	Colore ombra	影の色	Cor da sombra	Цвет тени	阴影颜色
@@ -630,6 +666,7 @@ Sharpen Sigma	Schärfe-Sigma	Sigma de nitidez	Sigma de netteté	Sigma nitidezza	
 Short backward jump	Kurzer Sprung zurück	Salto corto atrás	Petit saut arrière	Salto breve indietro	短い後方ジャンプ	Salto curto para trás	Короткий переход назад	短后退
 Short forward jump	Kurzer Sprung vor	Salto corto adelante	Petit saut avant	Salto breve avanti	短い前方ジャンプ	Salto curto para frente	Короткий переход вперёд	短前进
 Short skip	Kurzer Sprung	Salto corto	Saut court	Salto breve	短いスキップ	Salto curto	Короткий переход	短跳转
+Shortcut set	Tastenbelegung	Conjunto de atajos	Jeu de raccourcis	Set di scorciatoie	ショートカットの種類	Conjunto de atalhos	Набор сочетаний клавиш	快捷键方案
 Show	Einblenden	Mostrar	Afficher	Mostra	表示	Mostrar	Показать	显示
 Show / Hide File Browser	Dateibrowser ein-/ausblenden	Mostrar / ocultar explorador	Afficher / masquer le navigateur	Mostra / nascondi browser file	ファイルブラウザを表示 / 隠す	Mostrar / ocultar navegador	Показать / скрыть обозреватель	显示 / 隐藏文件浏览器
 Show / Hide Queue	Warteschlange ein-/ausblenden	Mostrar / ocultar cola	Afficher / masquer la file	Mostra / nascondi coda	キューを表示 / 隠す	Mostrar / ocultar fila	Показать / скрыть очередь	显示 / 隐藏队列
@@ -660,6 +697,7 @@ Shows	Serien	Series	Séries	Serie	番組	Séries	Сериалы	节目
 Shuffle	Zufallswiedergabe	Aleatorio	Aléatoire	Casuale	シャッフル	Aleatório	Перемешать	随机播放
 Sidebar	Seitenleiste	Barra lateral	Barre latérale	Barra laterale	サイドバー	Barra lateral	Боковая панель	边栏
 Similarity	Ähnlichkeit	Similitud	Similarité	Somiglianza	類似度	Similaridade	Сходство	相似度
+Simplified Chinese	Vereinfachtes Chinesisch	Chino simplificado	Chinois simplifié	Cinese semplificato	簡体字中国語	Chinês simplificado	Китайская упрощённая	简体中文
 Single click on the video	Einfacher Klick auf das Video	Un clic en el vídeo	Simple clic sur la vidéo	Clic singolo sul video	ビデオをクリック	Clique no vídeo	Одиночный щелчок по видео	单击视频
 Size	Größe	Tamaño	Taille	Dimensione	サイズ	Tamanho	Размер	大小
 Size values	Größenwerte	Valores de tamaño	Valeurs de taille	Valori dimensione	サイズの値	Valores de tamanho	Значения размера	大小值
@@ -725,6 +763,9 @@ Subtitle Track	Untertitelspur	Pista de subtítulos	Piste de sous-titres	Traccia 
 Subtitle delay	Untertitelverzögerung	Retraso de subtítulos	Décalage des sous-titres	Ritardo sottotitoli	字幕の遅延	Atraso da legenda	Задержка субтитров	字幕延迟
 Subtitle timeline	Untertitel-Zeitleiste	Línea de tiempo de subtítulos	Chronologie des sous-titres	Timeline sottotitoli	字幕タイムライン	Linha do tempo da legenda	Шкала субтитров	字幕时间线
 Subtitles	Untertitel	Subtítulos	Sous-titres	Sottotitoli	字幕	Legendas	Субтитры	字幕
+Subtitles come from files for now.	Untertitel kommen vorerst aus Dateien.	Por ahora, los subtítulos se cargan desde archivos.	Pour l'instant, les sous-titres viennent de fichiers.	Per ora i sottotitoli vengono dai file.	今のところ、字幕はファイルから読み込みます。	Por enquanto, as legendas vêm de arquivos.	Пока субтитры загружаются только из файлов.	目前字幕只能来自文件。
+Subtitles hidden	Untertitel ausgeblendet	Subtítulos ocultos	Sous-titres masqués	Sottotitoli nascosti	字幕を隠しました	Legendas ocultas	Субтитры скрыты	字幕已隐藏
+Subtitles shown	Untertitel eingeblendet	Subtítulos visibles	Sous-titres affichés	Sottotitoli visibili	字幕を表示しました	Legendas visíveis	Субтитры показаны	字幕已显示
 System	System	Sistema	Système	Sistema	システム	Sistema	Система	系统
 System default	Systemstandard	Predeterminado del sistema	Valeur système	Predefinito di sistema	システムのデフォルト	Padrão do sistema	Системное значение	系统默认
 System default output	Standardausgabe des Systems	Salida predeterminada del sistema	Sortie système par défaut	Uscita predefinita di sistema	システムのデフォルト出力	Saída padrão do sistema	Системный вывод по умолчанию	系统默认输出
@@ -732,6 +773,13 @@ System language	Systemsprache	Idioma del sistema	Langue du système	Lingua di si
 System log facility	Systemprotokoll-Kategorie	Categoría del registro del sistema	Catégorie du journal système	Categoria del registro di sistema	システムログのファシリティ	Categoria do log do sistema	Категория системного журнала	系统日志设施
 System log identity	Systemprotokoll-Kennung	Identidad del registro del sistema	Identité du journal système	Identità del registro di sistema	システムログの識別名	Identidade do log do sistema	Идентификатор в системном журнале	系统日志标识
 System proxy	Systemproxy	Proxy del sistema	Proxy système	Proxy di sistema	システムプロキシ	Proxy do sistema	Системный прокси	系统代理
+Thai	Thailändisch	Tailandés	Thaï	Thailandese	タイ語	Tailandês	Тайская	泰文
+This file has no chapters	Diese Datei hat keine Kapitel	Este archivo no tiene capítulos	Ce fichier n’a pas de chapitres	Questo file non ha capitoli	このファイルにチャプターはありません	Este arquivo não tem capítulos	В этом файле нет глав	此文件没有章节
+This is the first chapter	Das ist das erste Kapitel	Este es el primer capítulo	C’est le premier chapitre	Questo è il primo capitolo	最初のチャプターです	Este é o primeiro capítulo	Это первая глава	这是第一章
+This is the last chapter	Das ist das letzte Kapitel	Este es el último capítulo	C’est le dernier chapitre	Questo è l’ultimo capitolo	最後のチャプターです	Este é o último capítulo	Это последняя глава	这是最后一章
+Traditional Chinese	Traditionelles Chinesisch	Chino tradicional	Chinois traditionnel	Cinese tradizionale	繁体字中国語	Chinês tradicional	Китайская традиционная	繁体中文
+Try again	Erneut versuchen	Reintentar	Réessayer	Riprova	再試行	Tentar de novo	Повторить	重试
+Turkish	Türkisch	Turco	Turc	Turco	トルコ語	Turco	Турецкая	土耳其文
 TVs and speakers (DLNA)	Fernseher und Lautsprecher (DLNA)	Televisores y altavoces (DLNA)	Téléviseurs et enceintes (DLNA)	TV e altoparlanti (DLNA)	テレビとスピーカー（DLNA）	TVs e alto-falantes (DLNA)	Телевизоры и колонки (DLNA)	电视和扬声器（DLNA）
 Take Snapshot	Schnappschuss machen	Tomar instantánea	Prendre une capture	Scatta istantanea	スナップショットを撮る	Capturar imagem	Сделать снимок	拍摄快照
 Take a Snapshot	Schnappschuss machen	Tomar una instantánea	Prendre une capture	Scatta un'istantanea	スナップショットを撮る	Capturar uma imagem	Сделать снимок	拍摄快照
@@ -789,8 +837,10 @@ Use a custom skin	Eigenen Skin verwenden	Usar un aspecto personalizado	Utiliser 
 Use the media library	Mediathek verwenden	Usar la biblioteca	Utiliser la médiathèque	Usa la libreria multimediale	メディアライブラリを使う	Usar a biblioteca de mídia	Использовать медиатеку	使用媒体库
 User	Benutzer	Usuario	Utilisateur	Utente	ユーザ	Usuário	Пользователь	用户
 Velic	Velic	Velic	Velic	Velic	Velic	Velic	Velic	Velic
+Velic can't open that link	Velic kann diesen Link nicht öffnen	Velic no puede abrir ese enlace	Velic ne peut pas ouvrir ce lien	Velic non può aprire questo link	Velicはこのリンクを開けません	O Velic não consegue abrir esse link	Velic не может открыть эту ссылку	Velic 无法打开该链接
 Velic Settings	Velic-Einstellungen	Ajustes de Velic	Réglages de Velic	Impostazioni Velic	Velicの設定	Configurações do Velic	Настройки Velic	Velic 设置
 Velic Wallpaper	Velic-Hintergrund	Fondo de Velic	Fond d'écran Velic	Sfondo Velic	Velic壁紙	Papel de parede Velic	Обои Velic	Velic 墙纸
+Vietnamese	Vietnamesisch	Vietnamita	Vietnamien	Vietnamita	ベトナム語	Vietnamita	Вьетнамская	越南文
 VU meter	VU-Meter	Vúmetro	VU-mètre	VU meter	VUメーター	Medidor VU	Индикатор уровня	VU 表
 Verify certificates against the system trust store	Zertifikate mit dem Systemschlüsselbund prüfen	Verificar certificados con el almacén del sistema	Vérifier les certificats avec le trousseau du système	Verifica i certificati con l'archivio di sistema	証明書をシステムの信頼ストアで検証	Verificar certificados com o repositório do sistema	Проверять сертификаты по системному хранилищу	用系统信任库验证证书
 Vertical position	Vertikale Position	Posición vertical	Position verticale	Posizione verticale	縦位置	Posição vertical	Положение по вертикали	垂直位置
@@ -826,6 +876,7 @@ Write to the system log	Ins Systemprotokoll schreiben	Escribir en el registro de
 Yadif	Yadif	Yadif	Yadif	Yadif	Yadif	Yadif	Yadif	Yadif
 Yellow	Gelb	Amarillo	Jaune	Giallo	黄	Amarelo	Жёлтый	黄色
 You can enter multiple links to load.	Du kannst mehrere Links eingeben.	Puedes introducir varios enlaces.	Vous pouvez saisir plusieurs liens.	Puoi inserire più link.	複数のリンクを入力できます。	Você pode inserir vários links.	Можно ввести несколько ссылок.	你可以输入多个链接。
+yt-dlp couldn't be reached	yt-dlp ist nicht erreichbar	No se pudo acceder a yt-dlp	yt-dlp est injoignable	yt-dlp non è raggiungibile	yt-dlpに接続できませんでした	Não foi possível acessar o yt-dlp	Не удалось получить yt-dlp	无法获取 yt-dlp
 Zoom	Zoomen	Zoom	Réduire/agrandir	Zoom	拡大/縮小	Zoom	Масштаб	缩放
 e.g., Favorite TV Channels	z. B. Lieblingssender	p. ej., Canales favoritos	p. ex. Chaînes préférées	es. Canali preferiti	例: お気に入りのチャンネル	ex.: Canais favoritos	например, Любимые каналы	例如：喜爱的电视频道
 e.g., Favorite Videos	z. B. Lieblingsvideos	p. ej., Vídeos favoritos	p. ex. Vidéos préférées	es. Video preferiti	例: お気に入りのビデオ	ex.: Vídeos favoritos	например, Любимые видео	例如：喜爱的视频

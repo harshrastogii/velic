@@ -2,7 +2,7 @@
 
 ## Build and run
 
-You need [Rust](https://rustup.rs) and `ffmpeg` with `ffprobe` on your PATH.
+You need [Rust](https://rustup.rs) and `ffmpeg` with `ffprobe` on your PATH, and libmpv: `brew install mpv` on a Mac, `libmpv2` on Ubuntu or Debian, `libmpv-2.dll` next to `velic.exe` on Windows. `VELIC_MPV` names another copy. Without libmpv Velic falls back to its plain ffmpeg playback, so if the picture looks wrong, `VELIC_DEBUG=1` prints whether libmpv is drawing it and keeps its log in the cache folder.
 
 On Ubuntu or Debian, also:
 
@@ -22,7 +22,9 @@ Set `VELIC_STORE` to an empty folder to try things without touching your own lib
 | | |
 |---|---|
 | `src/app.rs`, `src/app/` | the window: pages, player, panels, settings |
-| `src/audio.rs`, `src/video.rs`, `src/media.rs` | playing: ffmpeg runs as a separate program and sends raw sound and pictures |
+| `src/mpv.rs`, `src/app/player.rs` | playing: libmpv, loaded when Velic starts, draws into the window; settings become its properties |
+| `src/audio.rs`, `src/video.rs`, `src/media.rs` | what libmpv can't do (cameras, going back in live streams, playing in reverse): ffmpeg runs as a separate program and sends raw sound and pictures |
+| `src/app/keys.rs` | the shortcut sets |
 | `src/design.rs`, `src/theme.rs` | colours, icons and controls |
 | `src/platform.rs` | everything that differs between macOS, Windows and Linux |
 | `src/update.rs` | the updater |
@@ -44,4 +46,4 @@ Set `VELIC_STORE` to an empty folder to try things without touching your own lib
 
 `latest.json` is signed with the `UPDATE_KEY` secret. Its public half is in `src/update.rs`, and installed copies accept nothing else. If the private key is lost, they can't be updated any more and have to be reinstalled by hand, so keep a copy somewhere safe and never commit it.
 
-`packaging/mac.sh`, `packaging/linux.sh` and `packaging/windows.ps1` build the installers on their own system. Signing on macOS is ad hoc: there is no paid certificate.
+`packaging/mac.sh`, `packaging/linux.sh` and `packaging/windows.ps1` build the installers on their own system. `packaging/ffmpeg.sh` and `packaging/libmpv.sh` fetch or build what goes inside; on Linux the packages in `.github/linux-deps.sh` are needed for that. Signing on macOS is ad hoc: there is no paid certificate.

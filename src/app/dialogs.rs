@@ -194,6 +194,11 @@ pub const HOTKEYS: &[Hotkey] = &[
     Hotkey { id: "slower", section: "Playback", label: "Slower", default: Key::OpenBracket, editable: true },
     Hotkey { id: "jump_fwd", section: "Navigation", label: "Short forward jump", default: Key::ArrowRight, editable: true },
     Hotkey { id: "jump_back", section: "Navigation", label: "Short backward jump", default: Key::ArrowLeft, editable: true },
+    Hotkey { id: "frame_fwd", section: "Navigation", label: "Next frame", default: Key::Period, editable: true },
+    Hotkey { id: "frame_back", section: "Navigation", label: "Previous frame", default: Key::Comma, editable: true },
+    Hotkey { id: "sub_next", section: "Navigation", label: "Next subtitle", default: Key::Quote, editable: true },
+    Hotkey { id: "sub_prev", section: "Navigation", label: "Previous subtitle", default: Key::Semicolon, editable: true },
+    Hotkey { id: "sub_toggle", section: "Basic", label: "Hide or show subtitles", default: Key::V, editable: true },
     Hotkey { id: "vol_up", section: "Audio", label: "Volume up", default: Key::ArrowUp, editable: true },
     Hotkey { id: "vol_down", section: "Audio", label: "Volume down", default: Key::ArrowDown, editable: true },
     Hotkey { id: "mute", section: "Audio", label: "Mute", default: Key::M, editable: true },
@@ -820,6 +825,11 @@ impl VelicApp {
             "vol_up" => self.set_volume(self.volume + self.volume_step()),
             "vol_down" => self.set_volume(self.volume - self.volume_step()),
             "mute" => self.toggle_mute(),
+            "frame_fwd" => self.menubar_action(ctx, "frame:1"),
+            "frame_back" => self.menubar_action(ctx, "frame:-1"),
+            "sub_next" => self.menubar_action(ctx, "subseek:1"),
+            "sub_prev" => self.menubar_action(ctx, "subseek:-1"),
+            "sub_toggle" => self.menubar_action(ctx, "sub-toggle"),
             _ => {}
         }
     }

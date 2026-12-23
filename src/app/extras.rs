@@ -861,7 +861,7 @@ impl VelicApp {
             "faster" | "slower" => format!("Speed {:.2}\u{00d7}", self.rate),
             "jump_fwd" => format!("Forward {} s", self.skip_secs("controls.short", 10.0)),
             "jump_back" => format!("Back {} s", self.skip_secs("controls.short", 10.0)),
-            "show_time" | "show_controls" | "close" | "record" => return,
+            "show_time" | "show_controls" | "close" | "record" | "frame_fwd" | "frame_back" | "sub_next" | "sub_prev" | "sub_toggle" => return,
             _ => h.label.to_string(),
         };
         self.osd_key(&key, &action);

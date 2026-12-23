@@ -181,7 +181,7 @@ impl VelicApp {
                 // forget cached thumbnails and re-read the folders on disk
                 self.ui.thumbs.clear();
                 let dirs: Vec<PathBuf> = {
-                    let mut v: Vec<PathBuf> = self.playlist.iter().filter_map(|it| it.path.parent().map(|p| p.to_path_buf())).collect();
+                    let mut v: Vec<PathBuf> = self.playlist.iter().filter(|it| !it.guest).filter_map(|it| it.path.parent().map(|p| p.to_path_buf())).collect();
                     v.sort();
                     v.dedup();
                     v

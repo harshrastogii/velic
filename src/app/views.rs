@@ -78,6 +78,7 @@ pub struct Redesign {
     pub sort: usize,
     pub favorites: std::collections::HashSet<PathBuf>,
     pub rt: super::engine::Runtime,
+    pub now: super::nowplaying::NowPlaying,
     pub trk: super::tracks::TrackState,
     pub vis: super::visual::VisState,
     pub st: super::stream::StreamState,
@@ -132,6 +133,7 @@ pub struct Redesign {
 impl Default for Redesign {
     fn default() -> Self {
         Self {
+            now: Default::default(),
             in_player: false,
             loc: Location { page: Page::Home, folder: None },
             back: Vec::new(),
@@ -405,7 +407,7 @@ impl VelicApp {
         let q = self.ui.lib_search.to_lowercase();
         // the Playlists page shows the queue as it will play
         let queue = self.ui.loc.page == Page::Playlists && self.ui.loc.folder.is_none();
-        let all: Vec<usize> = if queue { self.play_order() } else { (0..self.playlist.len()).collect() };
+        let all: Vec<usize> = if queue { self.play_order() } else { (0..self.playlist.len()).filter(|&i| !self.playlist[i].guest).collect() };
         let mut v: Vec<usize> = all
             .into_iter()
             .filter(|&i| {
@@ -1075,7 +1077,7 @@ impl VelicApp {
             return;
         }
         let videos: Vec<usize> = {
-            let mut v: Vec<usize> = (0..self.playlist.len()).filter(|&i| self.playlist[i].kind == MediaKind::Video).collect();
+            let mut v: Vec<usize> = (0..self.playlist.len()).filter(|&i| self.playlist[i].kind == MediaKind::Video && !self.playlist[i].guest).collect();
             // started-but-unfinished first, like "Continue Watching"
             v.sort_by(|&a, &b| {
                 let pa = self.progress_of(a);
@@ -1086,7 +1088,7 @@ impl VelicApp {
             });
             v
         };
-        let audio: Vec<usize> = (0..self.playlist.len()).filter(|&i| self.playlist[i].kind == MediaKind::Audio).collect();
+        let audio: Vec<usize> = (0..self.playlist.len()).filter(|&i| self.playlist[i].kind == MediaKind::Audio && !self.playlist[i].guest).collect();
         if !videos.is_empty() {
             let started = videos.iter().any(|&i| (0.001..0.95).contains(&self.progress_of(i)));
             self.section_title(ui, if started { "Continue Watching" } else { "Videos" }, Some(Page::Videos));
@@ -1113,7 +1115,7 @@ impl VelicApp {
         }
         // Frequently visited folders: parents of the items, most items first.
         let mut folders: Vec<(PathBuf, usize)> = Vec::new();
-        for it in &self.playlist {
+        for it in self.playlist.iter().filter(|it| !it.guest) {
             if let Some(p) = it.path.parent() {
                 match folders.iter_mut().find(|(f, _)| f == p) {
                     Some(e) => e.1 += 1,
@@ -1345,8 +1347,10 @@ impl VelicApp {
                 ui.set_opacity(shown);
                 let p = ui.painter().clone();
                 p.rect_filled(video_r, CornerRadius::same(6), Color32::from_rgb(0x30, 0x30, 0x30));
-                if let Some(tex) = &self.preview {
+                if let Some(super::player::Picture::Frame(tex)) = &self.preview {
                     d::paint_texture_rounded(ui, video_r.shrink(2.0), tex, 4, false);
+                } else if self.preview.is_some() {
+                    self.paint_video(ui, video_r.shrink(2.0), CornerRadius::same(4));
                 } else if item.kind == MediaKind::Audio {
                     let tile = Rect::from_center_size(video_r.center(), Vec2::splat(video_r.height() - 30.0));
                     match self.thumb(ui.ctx(), cur) {
@@ -1386,7 +1390,7 @@ impl VelicApp {
                 if (bresp.clicked() || bresp.dragged()) && dur > 0.0 {
                     if let Some(pp) = bresp.interact_pointer_pos() {
                         let nf = ((pp.x - bar.left()) / bar.width()).clamp(0.0, 1.0);
-                        self.seek_to(Duration::from_secs_f32(dur * nf));
+                        self.seek_with(Duration::from_secs_f32(dur * nf), !bresp.dragged());
                     }
                 }
                 // info block
@@ -1802,15 +1806,14 @@ impl VelicApp {
                     if let (Some(_), Some(what)) = (&self.preview, elsewhere) {
                         d::icon(ui, Rect::from_center_size(well.center() - vec2(0.0, 30.0), Vec2::splat(48.0)), "video", 48.0, d::STAGE_2);
                         ui.painter().text(well.center() + vec2(0.0, 24.0), Align2::CENTER_CENTER, crate::i18n::trs(what), regular(16.0), d::STAGE_1);
-                    } else if let Some(tex) = &self.preview {
-                        let (target, uv) = self.video_geometry(well, tex.size_vec2());
-                        let clip = ui.painter().with_clip_rect(well);
-                        clip.image(tex.id(), target, uv, Color32::WHITE);
+                    } else if self.preview.is_some() {
+                        self.ui.rt.well_px = well.height() * ui.ctx().pixels_per_point();
+                        self.paint_video(ui, well, radius);
                     } else if self.current.is_none() {
                         ui.painter().rect_filled(well, radius, BG_B1());
                         d::icon(ui, Rect::from_center_size(well.center() - vec2(0.0, 30.0), Vec2::splat(48.0)), "open", 48.0, FG_A3());
                         ui.painter().text(well.center() + vec2(0.0, 24.0), Align2::CENTER_CENTER, crate::platform::keys_in(crate::i18n::tr("Drop media here or press \u{2318}O")), regular(16.0), FG_A1());
-                    } else if self.video.is_some() || self.ui.rt.opening.is_some() {
+                    } else if self.has_video() || self.ui.rt.opening.is_some() {
                         ui.painter().text(well.center(), Align2::CENTER_CENTER, crate::i18n::trs("Loading\u{2026}"), regular(14.0), d::STAGE_2);
                     } else if self.streams.is_none() && !self.playing && !is_music {
                         ui.painter().text(well.center(), Align2::CENTER_CENTER, crate::i18n::trs("This couldn't be opened"), regular(16.0), d::STAGE_1);
@@ -1848,12 +1851,7 @@ impl VelicApp {
                     self.open_dialog();
                 }
                 if resp.hovered() && self.current.is_some() {
-                    let d = ui.ctx().input(|i| i.raw_scroll_delta);
-                    if d.y.abs() > 0.5 && d.y.abs() >= d.x.abs() {
-                        self.wheel_action(d.y.signum(), false);
-                    } else if d.x.abs() > 0.5 {
-                        self.hwheel_action(d.x.signum());
-                    }
+                    self.stage_gestures(ui.ctx());
                 }
                 self.draw_dev_overlay(ui, rect.shrink(10.0));
                 if ui.ctx().input(|i| !i.raw.hovered_files.is_empty()) {

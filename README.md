@@ -4,11 +4,11 @@
 
 ![The player](docs/player.png)
 
-Velic plays almost any video or music file, network stream or disc. It is written in Rust with [egui](https://github.com/emilk/egui), and does its decoding with the copy of ffmpeg it brings along.
+Velic plays almost any video or music file, network stream or disc. It is written in Rust with [egui](https://github.com/emilk/egui). Playback runs on [libmpv](https://mpv.io), the player core that IINA and mpv use, with decoding and scaling on the graphics card; ffmpeg does the converting, recording and streaming. Velic brings both along.
 
 ## Install
 
-**macOS** (11 or newer, Apple silicon or Intel)
+**macOS** (12 or newer on Apple silicon, 11 or newer on Intel)
 
 ```sh
 brew install --cask harshrastogii/tap/velic
@@ -54,18 +54,19 @@ Velic looks for a new version when it starts and offers to install it. Every upd
 ![The library](docs/library.png)
 
 - **Library:** videos and music from your folders, with covers, artists, albums, genres, favourites, playlists and Continue Watching.
-- **Player:** subtitles in all common formats, audio and subtitle sync, bookmarks, A–B loop, speed from 0.25× to 2×, playing in reverse, frame by frame, snapshots and recording.
+- **Player:** hardware decoding up to 4K HDR, subtitles in all common formats with their full styling, the next episode or song from the same folder, audio and subtitle sync, bookmarks, A–B loop, speed from 0.25× to 2×, playing in reverse, frame by frame, snapshots and recording.
 - **Sound and picture:** equalizer, compressor, spatial sound and visualizers; colour, crop, rotate, sharpen, deinterlace and many effects.
-- **Sources:** files, network streams (HLS, DASH, RTSP and more), discs, cameras, microphones and your screen.
+- **Sources:** files, network streams (HLS, DASH, RTSP and more), pages of video sites through [yt-dlp](https://github.com/yt-dlp/yt-dlp), discs, cameras, microphones and your screen.
 - **Sending:** convert files, stream to your network, cast to DLNA TVs, or control Velic from a phone's browser.
-- **Yours to arrange:** drag the buttons of the player bar where you want them, change every shortcut, pick a light or dark theme and an accent colour, and save it all as profiles.
+- **Yours to arrange:** drag the buttons of the player bar where you want them, change every shortcut or switch to the set IINA uses, control playback with the media keys, pick a light or dark theme and an accent colour, and save it all as profiles.
 - **Nine languages:** English, German, Spanish, French, Italian, Japanese, Portuguese, Russian and Chinese.
 
 ![The light theme](docs/light.png)
 
 ## Coming soon
 
-- **Media keys:** Play and skip with Velic's own shortcuts, which you can change.
+- **HDR on HDR screens:** HDR films are shown in normal brightness, not yet in the screen's extra brightness.
+- **Online subtitle search:** Subtitles come from files for now.
 - **DVD and Blu-ray menus:** Discs play title by title; copy-protected discs don't open yet.
 - **Chromecast and AirPlay:** Casting reaches DLNA TVs and speakers for now.
 - **Tray icon on Windows and Linux:** The menu-bar icon is on the Mac only.
@@ -79,7 +80,7 @@ Velic looks for a new version when it starts and offers to install it. Every upd
 
 ## Build it yourself
 
-You need [Rust](https://rustup.rs) and `ffmpeg` on your PATH. Then `cargo run --release`. [CONTRIBUTING.md](CONTRIBUTING.md) has the Linux packages, the installers and how a release is made.
+You need [Rust](https://rustup.rs), `ffmpeg` on your PATH and libmpv (`brew install mpv`, or `libmpv2` on Ubuntu and Debian). Then `cargo run --release`. [CONTRIBUTING.md](CONTRIBUTING.md) has the Linux packages, the installers and how a release is made.
 
 ## Licence
 

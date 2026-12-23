@@ -113,6 +113,7 @@ impl VelicApp {
         let (path, artist, title, album) = (item.path.clone(), item.artist.clone(), item.title.clone(), item.album.clone());
         let slot = Arc::new(Mutex::new(None));
         let s2 = slot.clone();
+        let shown = self.ui.now.cover.clone();
         std::thread::spawn(move || {
             let mut pic = media::decode_picture(&path, 600);
             if pic.is_none() {
@@ -132,6 +133,9 @@ impl VelicApp {
                 if let Some(f) = fetch_cover_online(&artist, &title, &album) {
                     pic = media::decode_picture(&f, 600);
                 }
+            }
+            if let Some(p) = &pic {
+                super::nowplaying::save_cover(&shown, &path, p);
             }
             if let Ok(mut g) = s2.lock() {
                 *g = Some(pic);

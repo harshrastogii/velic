@@ -8,8 +8,22 @@ new name and logo, and screens the design doesn't have. JUXTOPPOSED has not
 endorsed Velic. Velic was made by Harsh Rastogi and designed by
 JUXTOPPOSED.
 
-**ffmpeg and ffprobe** do the decoding, encoding and streaming. They are
-separate programs shipped next to Velic, under the GNU General Public License
+**libmpv** plays the files: it is the core of the
+[mpv](https://github.com/mpv-player/mpv) player, by the mpv developers, as a
+library next to Velic, under the GNU General Public License, version 2 or
+later. For macOS and Linux it is built from mpv 0.42.0 by
+`packaging/libmpv.sh`, which holds the exact recipe and the few lines it
+changes. The Windows copy comes from
+[mpv-winbuild-cmake](https://github.com/shinchiro/mpv-winbuild-cmake), whose
+page has the build recipe and the sources. Inside or next to it are
+[libass](https://github.com/libass/libass) (ISC licence), which draws the
+subtitles, [libplacebo](https://code.videolan.org/videolan/libplacebo)
+(LGPL 2.1 or later), [Little CMS](https://www.littlecms.com) (MIT) and, on
+Linux, the headers of
+[nv-codec-headers](https://github.com/FFmpeg/nv-codec-headers) (MIT).
+
+**ffmpeg and ffprobe** do the encoding, recording and streaming, and their
+libraries decode for libmpv. They are separate programs shipped next to Velic, under the GNU General Public License
 (they include x264 and x265). Source: <https://ffmpeg.org/download.html>.
 The Windows and Linux copies come from
 [BtbN's builds](https://github.com/BtbN/FFmpeg-Builds), the Mac copies from
@@ -21,14 +35,23 @@ build recipes and sources.
 
 **Rust libraries**, among them [egui](https://github.com/emilk/egui),
 [winit](https://github.com/rust-windowing/winit) and
-[rodio](https://github.com/RustAudio/rodio), under the MIT, Apache 2.0 and
+[rodio](https://github.com/RustAudio/rodio) and
+[souvlaki](https://github.com/Sinono3/souvlaki) (media keys), under the MIT, Apache 2.0 and
 similar licences. `Cargo.lock` lists every one with its version.
+
+**yt-dlp** isn't part of Velic. If you open a page of a video site and don't have
+it, Velic offers to download it from
+[its own releases](https://github.com/yt-dlp/yt-dlp/releases). It is in the public
+domain (the Unlicense).
 
 **VLC.** Velic began as a rebuild of how VLC media player behaves, and keeps its
 volume steps, speed steps and shortcuts. The equalizer preset values come from
 VLC, which is free software under the GNU GPL, version 2 or later. VLC and
 VideoLAN are trademarks of the VideoLAN organisation, which hasn't made or
 endorsed Velic.
+
+**IINA.** The shortcut set named after it follows IINA's default keys. No code of
+IINA is in Velic, and its developers haven't made or endorsed Velic.
 
 ---
 

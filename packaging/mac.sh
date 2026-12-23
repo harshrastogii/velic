@@ -1,5 +1,5 @@
 #!/bin/bash
-# Builds dist/Velic.app: the player plus its own copy of ffmpeg / ffprobe and
+# Builds dist/Velic.app: the player plus its own ffmpeg, ffprobe, libmpv and
 # every library they load, so nothing else has to be installed. Then packs it
 # as a disk image and as the archive the updater downloads.
 #
@@ -18,7 +18,7 @@ case "$ARCH" in
   x64) TARGET=x86_64-apple-darwin CONDA=osx-64 ;;
 esac
 FF="${FFMPEG_DIR:-target/ffmpeg-$CONDA}"
-[ -x "$FF/bin/ffprobe" ] || packaging/ffmpeg.sh "$CONDA" "$PWD/$FF"
+[ -f "$FF/lib/libmpv.2.dylib" ] || packaging/ffmpeg.sh "$CONDA" "$PWD/$FF"
 FFMPEG="$FF/bin/ffmpeg" FFPROBE="$FF/bin/ffprobe"
 
 export MACOSX_DEPLOYMENT_TARGET=11.0
@@ -32,8 +32,11 @@ cp assets/app/velic.icns "$APP/Contents/Resources/Velic.icns"
 cp LICENSE THIRD_PARTY.md "$APP/Contents/Resources/"
 chmod u+w "$APP/Contents/MacOS/"*
 
-# copy every non-system library ffmpeg / ffprobe need, and point them inside the app
-python3 -I - "$APP" "$(realpath "$FFMPEG")" "$(realpath "$FFPROBE")" <<'PY'
+cp "$(realpath "$FF/lib/libmpv.2.dylib")" "$APP/Contents/Frameworks/libmpv.2.dylib"
+chmod u+w "$APP/Contents/Frameworks/"*
+
+# copy every non-system library they need, and point them inside the app
+python3 -I - "$APP" "$(realpath "$FFMPEG")" "$(realpath "$FFPROBE")" "$(realpath "$FF/lib/libmpv.2.dylib")" <<'PY'
 import os, re, shutil, subprocess, sys
 app = sys.argv[1]
 macos, fw = f"{app}/Contents/MacOS", f"{app}/Contents/Frameworks"
@@ -62,7 +65,11 @@ def resolve(ref, loader_real):
     return os.path.realpath(ref) if os.path.exists(ref) else None
 
 copied = {}                      # real source path -> bundled name
-todo = [(f"{macos}/ffmpeg", sys.argv[2]), (f"{macos}/ffprobe", sys.argv[3])]  # (bundled file, its original)
+mpv = f"{fw}/libmpv.2.dylib"
+subprocess.run(["install_name_tool", "-id", "@executable_path/../Frameworks/libmpv.2.dylib", mpv], check=True, stderr=subprocess.DEVNULL)
+for rp in rpaths(mpv):
+    subprocess.run(["install_name_tool", "-delete_rpath", rp, mpv], check=True, stderr=subprocess.DEVNULL)
+todo = [(f"{macos}/ffmpeg", sys.argv[2]), (f"{macos}/ffprobe", sys.argv[3]), (mpv, sys.argv[4])]  # (bundled file, its original)
 while todo:
     target, real = todo.pop()
     for ref in deps(target):
@@ -83,8 +90,22 @@ print(f"bundled {len(copied)} libraries")
 PY
 
 # libraries only run on the macOS they were built for, or newer
-MIN_OS="$(for f in "$APP/Contents/MacOS/"* "$APP/Contents/Frameworks/"*; do otool -l "$f" | awk '/LC_BUILD_VERSION/{b=1} b&&/minos/{print $2; exit} /LC_VERSION_MIN_MACOSX/{v=1} v&&/version/{print $2; exit}'; done | sort -V | tail -1)"
+MIN_OS="$(for f in "$APP/Contents/MacOS/"* "$APP/Contents/Frameworks/"*; do otool -l "$f" | awk '/LC_BUILD_VERSION/{b=1} b&&!n&&/minos/{print $2; n=1} /LC_VERSION_MIN_MACOSX/{v=1} v&&!n&&/version/{print $2; n=1}'; done | sort -V | tail -1)"
 echo "runs on macOS $MIN_OS or newer"
+
+strings() { for x in "$@"; do printf '<string>%s</string>' "$x"; done; }
+# formats macOS has no name of its own for
+types() { # what they are, extensions...
+  local is="$1"; shift
+  for x in "$@"; do
+    printf '    <dict><key>UTTypeIdentifier</key><string>io.github.harshrastogii.velic.%s</string><key>UTTypeDescription</key><string>%s file</string>' "$x" "$(echo "$x" | tr a-z A-Z)"
+    printf '<key>UTTypeConformsTo</key><array><string>%s</string></array>' "$is"
+    printf '<key>UTTypeTagSpecification</key><dict><key>public.filename-extension</key><array><string>%s</string></array></dict></dict>\n' "$x"
+  done
+}
+VIDEO=(mkv mk3d vob divx xvid amv trp h264 h265 hevc vc1 y4m)
+AUDIO=(mka ape dff dsf dts mpc spx tak thd tta voc vox wv aa3)
+TEXT=(xspf srt ass ssa)
 
 cat > "$APP/Contents/Info.plist" <<PLIST
 <?xml version="1.0" encoding="UTF-8"?>
@@ -110,7 +131,9 @@ cat > "$APP/Contents/Info.plist" <<PLIST
       <key>CFBundleTypeRole</key><string>Viewer</string>
       <key>LSHandlerRank</key><string>Alternate</string>
       <key>LSItemContentTypes</key><array>
-        <string>public.movie</string><string>public.audio</string><string>public.audiovisual-content</string><string>public.m3u-playlist</string>
+        <string>public.movie</string><string>public.audio</string><string>public.audiovisual-content</string>
+        <string>public.m3u-playlist</string><string>public.pls-playlist</string><string>org.w3.webvtt</string>
+        $(for x in "${VIDEO[@]}" "${AUDIO[@]}" "${TEXT[@]}"; do strings "io.github.harshrastogii.velic.$x"; done)
       </array>
     </dict>
     <dict>
@@ -118,11 +141,26 @@ cat > "$APP/Contents/Info.plist" <<PLIST
       <key>CFBundleTypeRole</key><string>Viewer</string>
       <key>LSHandlerRank</key><string>Alternate</string>
       <key>CFBundleTypeExtensions</key><array>
-        <string>mkv</string><string>webm</string><string>flv</string><string>avi</string><string>ts</string><string>m2ts</string><string>mts</string>
-        <string>ogg</string><string>ogv</string><string>opus</string><string>flac</string><string>wma</string><string>wmv</string><string>xspf</string>
-        <string>srt</string><string>ass</string><string>vtt</string>
+        $(strings "${VIDEO[@]}" "${AUDIO[@]}" "${TEXT[@]}" webm flv f4v avi wmv asf ts m2ts mts m2v mxf ogm rm rmvb ogg oga ogv opus flac wma ra w64 vtt pls)
       </array>
     </dict>
+    <dict>
+      <key>CFBundleTypeName</key><string>Folder</string>
+      <key>CFBundleTypeRole</key><string>Viewer</string>
+      <key>LSHandlerRank</key><string>None</string>
+      <key>LSItemContentTypes</key><array><string>public.folder</string></array>
+    </dict>
+  </array>
+  <key>CFBundleURLTypes</key><array>
+    <dict>
+      <key>CFBundleURLName</key><string>Velic link</string>
+      <key>CFBundleURLSchemes</key><array><string>velic</string></array>
+    </dict>
+  </array>
+  <key>UTImportedTypeDeclarations</key><array>
+$(types public.movie "${VIDEO[@]}")
+$(types public.audio "${AUDIO[@]}")
+$(types public.text "${TEXT[@]}")
   </array>
 </dict></plist>
 PLIST

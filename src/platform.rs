@@ -506,6 +506,43 @@ pub fn pressed(i: &mut egui::InputState, mods: egui::Modifiers, key: egui::Key) 
     i.events.len() != before
 }
 
+/// macOS' "Natural scrolling": the page follows the fingers, so scrolling up
+/// arrives as down.
+pub fn natural_scrolling() -> bool {
+    #[cfg(target_os = "macos")]
+    {
+        static ON: std::sync::OnceLock<bool> = std::sync::OnceLock::new();
+        *ON.get_or_init(|| {
+            use objc2_foundation::{NSString, NSUserDefaults};
+            let (d, k) = (NSUserDefaults::standardUserDefaults(), NSString::from_str("com.apple.swipescrolldirection"));
+            d.objectForKey(&k).is_none() || d.boolForKey(&k)
+        })
+    }
+    #[cfg(not(target_os = "macos"))]
+    false
+}
+
+/// The colour profile of the display the window is on (macOS). Elsewhere the
+/// system either converts by itself or has none set: empty.
+pub fn display_profile() -> Vec<u8> {
+    #[cfg(target_os = "macos")]
+    {
+        use objc2::{msg_send, rc::Retained, runtime::AnyObject};
+        use objc2_app_kit::{NSApplication, NSScreen};
+        let Some(mtm) = objc2::MainThreadMarker::new() else { return Vec::new() };
+        let app = NSApplication::sharedApplication(mtm);
+        let Some(screen) = app.mainWindow().and_then(|w| w.screen()).or_else(|| NSScreen::mainScreen(mtm)) else { return Vec::new() };
+        // SAFETY: both messages take nothing and give an object or nil
+        unsafe {
+            let space: Option<Retained<AnyObject>> = msg_send![&*screen, colorSpace];
+            let data: Option<Retained<objc2_foundation::NSData>> = space.and_then(|s| msg_send![&*s, ICCProfileData]);
+            data.map(|d| d.to_vec()).unwrap_or_default()
+        }
+    }
+    #[cfg(not(target_os = "macos"))]
+    Vec::new()
+}
+
 // ------------------------------------------------------------------ settings
 
 /// Settings rows this system has nothing to offer for; they are not shown.

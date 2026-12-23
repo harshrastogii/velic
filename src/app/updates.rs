@@ -28,8 +28,9 @@ pub struct UpdateState {
 }
 
 /// What the player doesn't do yet: (title, what works now).
-const SOON: [(&str, &str); 11] = [
-    ("Media keys", "Play and skip with Velic's own shortcuts, which you can change."),
+const SOON: [(&str, &str); 12] = [
+    ("HDR on HDR screens", "HDR films are shown in normal brightness, not yet in the screen's extra brightness."),
+    ("Online subtitle search", "Subtitles come from files for now."),
     ("DVD and Blu-ray menus", "Discs play title by title; copy-protected discs don't open yet."),
     ("Chromecast and AirPlay", "Casting reaches DLNA TVs and speakers for now."),
     ("Tray icon on Windows and Linux", "The menu-bar icon is on the Mac only."),

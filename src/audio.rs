@@ -5,12 +5,14 @@
 //! are the clock. Media without sound run on a wall clock. Without ffmpeg,
 //! rodio decodes plain audio files itself.
 
+use crate::mpv::Mpv;
 use rodio::cpal::traits::{DeviceTrait, HostTrait};
 use rodio::{Decoder, OutputStream, OutputStreamHandle, Sink, Source};
 use std::fs::File;
 use std::io::{BufReader, Read};
 use std::path::{Path, PathBuf};
 use std::process::{Command, Stdio};
+use std::rc::Rc;
 use std::sync::atomic::{AtomicBool, AtomicU64, Ordering};
 use std::sync::mpsc::{sync_channel, Receiver, TryRecvError};
 use std::sync::{Arc, Mutex};
@@ -146,6 +148,10 @@ fn pump(mut cmd: Command, tx: &std::sync::mpsc::SyncSender<Vec<f32>>, ch: usize)
 }
 
 pub struct AudioEngine {
+    /// the libmpv player, when the library is there
+    mpv: Option<Rc<Mpv>>,
+    /// the loaded file plays on it (else on the ffmpeg pipelines below)
+    on_mpv: bool,
     /// None on a computer with no sound output: everything plays silently
     out: Option<(OutputStream, OutputStreamHandle)>,
     sink: Option<Sink>,
@@ -170,14 +176,47 @@ pub struct AudioEngine {
 }
 
 impl AudioEngine {
-    pub fn new() -> Option<Self> {
-        Self::with_device("")
+    pub fn new(mpv: Option<Rc<Mpv>>) -> Self {
+        let mut e = Self::with_device("", mpv.is_none());
+        e.mpv = mpv;
+        e
+    }
+
+    /// The libmpv player while it plays the loaded file.
+    pub fn mpv(&self) -> Option<&Rc<Mpv>> {
+        self.mpv.as_ref().filter(|_| self.on_mpv)
+    }
+
+    /// The libmpv player, whatever plays now.
+    pub fn any_mpv(&self) -> Option<&Rc<Mpv>> {
+        self.mpv.as_ref()
+    }
+
+    pub fn has_mpv(&self) -> bool {
+        self.mpv.is_some()
+    }
+
+    /// Hands `path` over to libmpv, paused; the caller loads it there.
+    pub fn begin_mpv(&mut self, path: &Path) {
+        self.stop();
+        let Some(m) = &self.mpv else { return };
+        m.set("pause", "yes");
+        self.loaded = Some(path.to_path_buf());
+        self.on_mpv = true;
+        self.paused = true;
+    }
+
+    /// libmpv went on to `path` by itself: keep up, without touching the sound.
+    pub fn adopt(&mut self, path: &Path) {
+        self.loaded = Some(path.to_path_buf());
     }
 
     /// Opens a named output device ("" = system default).
-    pub fn with_device(name: &str) -> Option<Self> {
-        Some(Self {
-            out: open_output(name),
+    fn with_device(name: &str, open: bool) -> Self {
+        Self {
+            mpv: None,
+            on_mpv: false,
+            out: if open { open_output(name) } else { None },
             sink: None,
             loaded: None,
             volume: 1.0,
@@ -194,7 +233,7 @@ impl AudioEngine {
             wall: (None, 0.0),
             tap: Arc::new(Mutex::new(Vec::new())),
             device: name.to_string(),
-        })
+        }
     }
 
     /// Names of the output devices.
@@ -211,6 +250,14 @@ impl AudioEngine {
     pub fn set_device(&mut self, name: &str) -> bool {
         if name == self.device {
             return true;
+        }
+        if let Some(m) = &self.mpv {
+            m.set_device(name);
+            self.device = name.to_string();
+            if self.on_mpv || self.loaded.is_none() {
+                self.out = None; // opened again when the ffmpeg pipeline needs it
+                return true;
+            }
         }
         let Some(out) = open_output(name) else { return false };
         let pos = self.position_secs();
@@ -353,7 +400,7 @@ impl AudioEngine {
     }
 
     pub fn set_pipeline(&mut self, pipe: Pipeline) {
-        if pipe != self.pipe {
+        if !self.on_mpv && pipe != self.pipe {
             let had_ext = self.pipe.external.is_some();
             self.pipe = pipe;
             if had_ext != self.pipe.external.is_some() && self.pipe.external.is_some() {
@@ -380,6 +427,9 @@ impl AudioEngine {
     }
 
     pub fn play(&mut self) {
+        if let Some(m) = self.mpv() {
+            m.set("pause", "no");
+        }
         if let Some(s) = &self.sink {
             s.play();
         }
@@ -390,6 +440,9 @@ impl AudioEngine {
     }
 
     pub fn pause(&mut self) {
+        if let Some(m) = self.mpv() {
+            m.set("pause", "yes");
+        }
         if !self.paused {
             let p = self.wall_pos();
             self.wall = (None, p);
@@ -405,6 +458,10 @@ impl AudioEngine {
     }
 
     pub fn stop(&mut self) {
+        if let Some(m) = self.mpv() {
+            m.stop();
+        }
+        self.on_mpv = false;
         if let Some(s) = self.sink.take() {
             s.stop();
         }
@@ -423,6 +480,10 @@ impl AudioEngine {
     pub fn seek(&mut self, pos: Duration) -> bool {
         if self.loaded.is_none() {
             return false;
+        }
+        if let Some(m) = self.mpv() {
+            m.seek(pos.as_secs_f64(), true);
+            return true;
         }
         if self.native && !self.silent() {
             if let Some(s) = &self.sink {
@@ -450,6 +511,9 @@ impl AudioEngine {
     }
 
     pub fn position_secs(&self) -> f64 {
+        if let Some(m) = self.mpv() {
+            return m.position((!self.paused).then_some(self.speed));
+        }
         if self.silent() {
             let p = self.wall_pos();
             return match self.duration {
@@ -476,6 +540,9 @@ impl AudioEngine {
         if self.loaded.is_none() {
             return true;
         }
+        if let Some(m) = self.mpv() {
+            return m.finished();
+        }
         if self.silent() {
             return if self.reverse {
                 self.wall_pos() <= 0.0
@@ -497,6 +564,9 @@ impl AudioEngine {
 
     pub fn set_volume(&mut self, v: f32) {
         self.volume = v;
+        if let Some(m) = &self.mpv {
+            m.set("volume", crate::mpv::volume(v));
+        }
         if let Some(s) = &self.sink {
             s.set_volume(v);
         }
@@ -505,6 +575,13 @@ impl AudioEngine {
     pub fn set_speed(&mut self, v: f32) {
         if (v - self.speed).abs() < 0.0001 {
             return;
+        }
+        if let Some(m) = &self.mpv {
+            m.set("speed", v);
+            if self.on_mpv {
+                self.speed = v;
+                return;
+            }
         }
         if self.native && !self.silent() {
             self.speed = v;

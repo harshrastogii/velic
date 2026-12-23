@@ -74,10 +74,13 @@ mod imp {
                 // a single file comes as one descriptor, several as a list (1-based)
                 let items: Vec<Retained<objc2_foundation::NSAppleEventDescriptor>> = if n == 0 { vec![list] } else { (1..=n).filter_map(|i| list.descriptorAtIndex(i)).collect() };
                 for d in items {
-                    if let Some(url) = d.fileURLValue() {
-                        if let Some(p) = url.path() {
-                            found.push(std::path::PathBuf::from(p.to_string()));
-                        }
+                    if let Some(p) = d.fileURLValue().and_then(|u| u.path()) {
+                        found.push(std::path::PathBuf::from(p.to_string()));
+                        continue;
+                    }
+                    // an address comes as its text
+                    if let Some(l) = d.stringValue().map(|s| s.to_string()).filter(|s| crate::media::is_url(std::path::Path::new(s)) && !s.starts_with("file:")) {
+                        found.push(l.into());
                     }
                 }
                 if std::env::var_os("VELIC_DEBUG").is_some() {
@@ -132,6 +135,7 @@ mod imp {
             let mgr = objc2_foundation::NSAppleEventManager::sharedAppleEventManager();
             let obj: &AnyObject = handler;
             let _: () = msg_send![&*mgr, setEventHandler: obj, andSelector: sel!(handleOpen:withReply:), forEventClass: u32::from_be_bytes(*b"aevt"), andEventID: u32::from_be_bytes(*b"odoc")];
+            let _: () = msg_send![&*mgr, setEventHandler: obj, andSelector: sel!(handleOpen:withReply:), forEventClass: u32::from_be_bytes(*b"GURL"), andEventID: u32::from_be_bytes(*b"GURL")];
         }
     }
 

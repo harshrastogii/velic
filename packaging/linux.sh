@@ -35,8 +35,8 @@ Architecture: $DEB
 Maintainer: Harsh Rastogi <190605854+harshrastogii@users.noreply.github.com>
 Section: video
 Priority: optional
-Depends: libasound2 | libasound2t64, libgl1, libxkbcommon0, libxkbcommon-x11-0, libx11-6, libxcursor1, libxi6, libxrandr2, curl, xdg-utils
-Recommends: libva-drm2, xdg-desktop-portal, pkexec | policykit-1
+Depends: libasound2 | libasound2t64, libgl1, libxkbcommon0, libxkbcommon-x11-0, libx11-6, libxcursor1, libxi6, libxrandr2, libegl1, libva2, libva-drm2, libpulse0 | libpulse0t64, libfribidi0, libharfbuzz0b, libfreetype6 | libfreetype6t64, libfontconfig1, zlib1g, curl, xdg-utils
+Recommends: va-driver-all, xdg-desktop-portal, pkexec | policykit-1
 Homepage: https://github.com/harshrastogii/velic
 Installed-Size: $(du -sk "$D/usr" | cut -f1)
 Description: Video and music player
@@ -66,7 +66,14 @@ Requires: libX11.so.6()(64bit)
 Requires: libXcursor.so.1()(64bit)
 Requires: libXi.so.6()(64bit)
 Requires: libXrandr.so.2()(64bit)
-Recommends: libva
+Requires: libva.so.2()(64bit)
+Requires: libva-drm.so.2()(64bit)
+Requires: libpulse.so.0()(64bit)
+Requires: libfribidi.so.0()(64bit)
+Requires: libharfbuzz.so.0()(64bit)
+Requires: libfreetype.so.6()(64bit)
+Requires: libfontconfig.so.1()(64bit)
+Requires: libz.so.1()(64bit)
 %define _build_id_links none
 %define __os_install_post %{nil}
 %description
@@ -96,6 +103,17 @@ ldd /usr/bin/curl | awk '$3 ~ /^\// {print $3}' | grep -vE '/(ld-linux|libc|libm
   patchelf --force-rpath --set-rpath '$ORIGIN' "$A/usr/lib/velic/$(basename "$l")"
 done
 patchelf --force-rpath --set-rpath '$ORIGIN' "$A/usr/lib/velic/curl"
+# spare copies of what libmpv takes from the desktop, used only where it is
+# missing (load_spares in src/mpv.rs)
+SPARE="$A/usr/lib/velic/spare"
+mkdir "$SPARE"
+SYSTEM='/(ld-linux.*|libc|libm|libdl|librt|libpthread|libresolv|libgcc_s|libstdc\+\+|libGL.*|libEGL|libasound|libX.*|libxcb.*|libdrm|libwayland.*)[-.]'
+for l in libva.so.2 libva-drm.so.2 libdrm.so.2 libpulse.so.0 libz.so.1 libfreetype.so.6 libfontconfig.so.1 libharfbuzz.so.0 libfribidi.so.0; do
+  echo "$l" >> "$SPARE/needed"
+  p="$(ldconfig -p | awk -v l="$l" '$1 == l && !n++ {print $NF}')"
+  { echo "$p"; ldd "$p" | awk '$3 ~ /^\// {print $3}' | grep -vE "$SYSTEM" || true; } | while read -r f; do cp -Ln "$f" "$SPARE/"; done
+done
+for f in "$SPARE"/*.so*; do patchelf --force-rpath --set-rpath '$ORIGIN' "$f"; done
 ln -s usr/lib/velic/velic "$A/AppRun"
 cp packaging/velic.desktop "$A/io.github.harshrastogii.velic.desktop"
 cp assets/app/velic.png "$A/velic.png"

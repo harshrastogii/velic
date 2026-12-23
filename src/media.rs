@@ -4,11 +4,12 @@ use std::path::{Path, PathBuf};
 use std::time::Duration;
 
 pub const AUDIO_EXTS: &[&str] = &[
-    "mp3", "wav", "flac", "ogg", "oga", "opus", "m4a", "aac", "aiff", "aif", "wma", "mka",
+    "mp3", "wav", "flac", "ogg", "oga", "opus", "m4a", "m4b", "aac", "aiff", "aif", "wma", "mka", "ac3", "eac3", "aa3", "acm", "amr", "ape", "au",
+    "caf", "dff", "dsf", "dts", "mp2", "mpc", "pcm", "ra", "spx", "tak", "thd", "tta", "voc", "vox", "w64", "wv",
 ];
 pub const VIDEO_EXTS: &[&str] = &[
-    "mp4", "mkv", "avi", "mov", "m4v", "webm", "flv", "wmv", "mpg", "mpeg", "ts", "m2ts", "3gp",
-    "ogv", "vob", "divx", "mp2", "mts",
+    "mp4", "mkv", "avi", "mov", "m4v", "webm", "flv", "wmv", "mpg", "mpeg", "ts", "m2ts", "3gp", "ogv", "vob", "divx", "mts", "3g2", "amv", "asf",
+    "dat", "dv", "f4v", "gif", "h264", "h265", "hevc", "m2v", "m4p", "mk3d", "mpe", "mxf", "ogm", "qt", "rm", "rmvb", "swf", "trp", "vc1", "xvid", "y4m", "yuv",
 ];
 pub const PLAYLIST_EXTS: &[&str] = &["m3u", "m3u8", "pls", "xspf"];
 
@@ -28,6 +29,8 @@ pub struct MediaItem {
     pub artist: String,
     pub album: String,
     pub genre: String,
+    /// queued because it lies next to an opened file; not in the library
+    pub guest: bool,
 }
 
 /// True for `http://…`, `rtsp://…` and other stream addresses kept in a PathBuf.
@@ -36,6 +39,23 @@ pub fn is_url(p: &Path) -> bool {
         let s = s.trim();
         s.find("://").is_some_and(|i| i > 1 && s[..i].chars().all(|c| c.is_ascii_alphanumeric() || c == '+'))
     })
+}
+
+/// `velic://open?url=…` (links on web pages, bookmarklets) → the address in it.
+/// Only addresses pass: a page can't make Velic open a file on this computer.
+pub fn unwrap_link(p: PathBuf) -> PathBuf {
+    let Some(rest) = p.to_str().and_then(|s| s.strip_prefix("velic:")) else { return p };
+    let value = rest.split_once('?').map_or("", |x| x.1).split('&').find_map(|kv| kv.strip_prefix("url=")).unwrap_or("");
+    let (mut out, b) = (Vec::new(), value.as_bytes());
+    let mut i = 0;
+    while i < b.len() {
+        let hex = (b[i] == b'%').then(|| value.get(i + 1..i + 3).and_then(|h| u8::from_str_radix(h, 16).ok())).flatten();
+        out.push(hex.unwrap_or(b[i]));
+        i += if hex.is_some() { 3 } else { 1 };
+    }
+    let url = String::from_utf8_lossy(&out).into_owned();
+    let ok = ["http://", "https://", "rtsp://", "rtmp://", "rtmps://", "mms://", "ftp://", "srt://", "udp://"].iter().any(|s| url.to_lowercase().starts_with(s));
+    PathBuf::from(if ok { url } else { String::new() })
 }
 
 impl MediaItem {
@@ -47,15 +67,21 @@ impl MediaItem {
             .to_lowercase()
     }
 
+    /// A neighbour of an opened file; its running time is read later.
+    pub fn neighbour(path: PathBuf, kind: MediaKind) -> Self {
+        let title = path.file_stem().map(|s| s.to_string_lossy().into_owned()).unwrap_or_default();
+        Self { path, title, duration: None, kind, artist: String::new(), album: String::new(), genre: String::new(), guest: true }
+    }
+
     pub fn probe(path: PathBuf) -> Self {
         if let Some((v, a, name)) = capture_parts(&path) {
             let _ = (v, a);
-            return Self { path, title: name, duration: None, kind: MediaKind::Video, artist: String::new(), album: String::new(), genre: String::new() };
+            return Self { path, title: name, duration: None, kind: MediaKind::Video, artist: String::new(), album: String::new(), genre: String::new(), guest: false };
         }
         if is_url(&path) {
             let s = path.to_string_lossy().to_string();
             let title = s.trim_end_matches('/').rsplit('/').next().filter(|t| !t.is_empty()).unwrap_or(&s).to_string();
-            return Self { path, title, duration: None, kind: MediaKind::Video, artist: String::new(), album: String::new(), genre: String::new() };
+            return Self { path, title, duration: None, kind: MediaKind::Video, artist: String::new(), album: String::new(), genre: String::new(), guest: false };
         }
         let ext = path
             .extension()
@@ -72,27 +98,17 @@ impl MediaItem {
             .and_then(|s| s.to_str())
             .unwrap_or("Untitled")
             .to_string();
-        let duration = match kind {
-            MediaKind::Audio => probe_audio_duration(&path),
-            MediaKind::Video => probe_video_duration(&path),
-        };
         Self {
             path,
             title,
-            duration,
+            duration: None, // read in the background with the tags
             kind,
             artist: String::new(),
             album: String::new(),
             genre: String::new(),
+            guest: false,
         }
     }
-}
-
-pub fn probe_audio_duration(path: &Path) -> Option<Duration> {
-    let file = std::fs::File::open(path).ok()?;
-    let dec = rodio::Decoder::new(std::io::BufReader::new(file)).ok()?;
-    use rodio::Source;
-    dec.total_duration()
 }
 
 pub fn find_tool(name: &str) -> Option<PathBuf> {
@@ -205,29 +221,6 @@ pub fn curl() -> std::process::Command {
 
 pub fn ffprobe() -> Option<PathBuf> {
     find_tool("ffprobe")
-}
-
-pub fn probe_video_duration(path: &Path) -> Option<Duration> {
-    let probe = ffprobe()?;
-    let out = crate::platform::command(probe)
-        .args([
-            "-v",
-            "error",
-            "-show_entries",
-            "format=duration",
-            "-of",
-            "default=nw=1:nk=1",
-        ])
-        .arg(path)
-        .output()
-        .ok()?;
-    let text = String::from_utf8_lossy(&out.stdout);
-    let secs: f64 = text.trim().parse().ok()?;
-    if secs.is_finite() && secs > 0.0 {
-        Some(Duration::from_secs_f64(secs))
-    } else {
-        None
-    }
 }
 
 /// Extract one frame of a video as an RGBA image.
@@ -405,6 +398,8 @@ pub struct Streams {
     pub fps: f64,
     pub duration: Option<f64>,
     pub hdr: bool,
+    /// width of a pixel compared to its height (DVDs aren't square)
+    pub par: f32,
     pub interlaced: bool,
     pub tags: std::collections::HashMap<String, String>,
 }
@@ -463,6 +458,7 @@ pub fn probe_streams(path: &Path) -> Option<Streams> {
                             st.fps = a / b;
                         }
                     }
+                    st.par = get("sample_aspect_ratio").split_once(':').and_then(|(a, b)| Some(a.parse::<f32>().ok()? / b.parse::<f32>().ok()?)).filter(|p| p.is_finite() && *p > 0.0).unwrap_or(1.0);
                     let trc = get("color_transfer");
                     st.hdr = trc == "smpte2084" || trc == "arib-std-b67";
                     let fo = get("field_order");

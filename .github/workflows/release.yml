@@ -103,7 +103,7 @@ jobs:
           sudo apt-get install -y "$PWD"/dist/*.deb
           xvfb-run -a -s "-screen 0 1920x1200x24" packaging/smoke.sh /usr/bin/velic shots/deb
           sudo apt-get remove -y velic
-          rpm -qpl dist/*.rpm | grep -qx /usr/bin/velic
+          rpm -qpl dist/*.rpm | grep -x /usr/bin/velic
 
       - uses: actions/upload-artifact@v7
         if: always()

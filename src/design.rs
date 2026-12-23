@@ -162,13 +162,19 @@ fn font_defs(sub: Option<Vec<u8>>) -> egui::FontDefinitions {
         .cloned()
         .unwrap_or_default();
     // Chinese, Japanese and Korean (interface languages, file names, tags)
-    // come from the system's own fonts, read once
+    // come from the system's own fonts, opened once
     static CJK: std::sync::OnceLock<Vec<(&'static str, Arc<egui::FontData>)>> = std::sync::OnceLock::new();
     let cjk = CJK.get_or_init(|| {
         let mut v = Vec::new();
         for (name, path) in crate::platform::cjk_fonts() {
-            if let Ok(bytes) = std::fs::read(path) {
-                v.push((name, Arc::new(egui::FontData::from_owned(bytes))));
+            // SAFETY: a system font file: the system replaces such files, it
+            // doesn't rewrite them in place. Mapped, only the parts that get
+            // drawn take up memory (read whole, these fonts need 160 MB).
+            let map = std::fs::File::open(path).and_then(|f| unsafe { memmap2::Mmap::map(&f) });
+            if let Ok(map) = map {
+                let bytes: &'static [u8] = Box::leak(Box::new(map));
+                let tweak = egui::FontTweak { baseline_offset_factor: baseline_shift(bytes), ..Default::default() };
+                v.push((name, Arc::new(egui::FontData::from_static(bytes).tweak(tweak))));
             }
         }
         v
@@ -201,6 +207,32 @@ fn font_defs(sub: Option<Vec<u8>>) -> egui::FontDefinitions {
         fonts.families.insert(FontFamily::Name(family.into()), list);
     }
     fonts
+}
+
+/// How far down (in font sizes) a fallback font has to move to share Inter's
+/// baseline: egui centers lines of different heights instead.
+fn baseline_shift(font: &[u8]) -> f32 {
+    // baseline measured from the middle of the line, from `head` and `hhea`
+    fn baseline(b: &[u8]) -> Option<f32> {
+        let long = |at: usize| Some(u32::from_be_bytes(b.get(at..at + 4)?.try_into().ok()?) as usize);
+        let short = |at: usize| Some(i16::from_be_bytes(b.get(at..at + 2)?.try_into().ok()?) as f32);
+        let start = if b.starts_with(b"ttcf") { long(12)? } else { 0 };
+        let table = |tag: &[u8]| (0..short(start + 4)? as usize).map(|i| start + 12 + 16 * i).find(|&e| b.get(e..e + 4) == Some(tag)).and_then(|e| long(e + 8));
+        let (em, hhea) = (short(table(b"head")? + 18)?, table(b"hhea")?);
+        let (up, down, gap) = (short(hhea + 4)?, short(hhea + 6)?, short(hhea + 8)?);
+        (em > 0.0).then(|| (up - (up - down + gap) / 2.0) / em)
+    }
+    let inter = baseline(include_bytes!("../assets/fonts/Inter-Regular.ttf"));
+    match (inter, baseline(font)) {
+        (Some(a), Some(b)) => (a - b).clamp(-0.4, 0.4),
+        _ => 0.0,
+    }
+}
+
+#[test]
+fn inter_is_on_its_own_baseline() {
+    assert_eq!(baseline_shift(include_bytes!("../assets/fonts/Inter-Medium.ttf")), 0.0);
+    assert_eq!(baseline_shift(b"not a font"), 0.0);
 }
 
 pub fn regular(size: f32) -> FontId {

@@ -12,6 +12,68 @@ pub struct VisState {
     pub peaks: Vec<f32>,
     /// rolling loudness history (waveform visualizer)
     pub history: std::collections::VecDeque<f32>,
+    /// the sound around the clock, when libmpv plays
+    ahead: Ahead,
+}
+
+/// What libmpv is playing, decoded a second time in pieces of 20 seconds:
+/// libmpv keeps the samples it plays to itself.
+#[derive(Default)]
+struct Ahead {
+    of: Option<(PathBuf, usize)>,
+    /// (second it starts at, samples)
+    pieces: std::collections::VecDeque<(f64, Vec<f32>)>,
+    job: Option<(f64, Arc<Mutex<Option<Vec<f32>>>>)>,
+}
+
+const PIECE: f64 = 20.0;
+
+impl Ahead {
+    /// The 2048 samples that lead up to `at`.
+    fn samples(&mut self, path: &std::path::Path, track: usize, at: f64) -> Vec<f32> {
+        if self.of.as_ref().is_none_or(|(p, t)| p != path || *t != track) {
+            *self = Self { of: Some((path.to_path_buf(), track)), ..Default::default() };
+        }
+        if let Some((from, slot)) = &self.job {
+            let done = slot.lock().ok().and_then(|mut g| g.take());
+            if let Some(v) = done {
+                self.pieces.push_back((*from, v));
+                while self.pieces.len() > 3 {
+                    self.pieces.pop_front();
+                }
+                self.job = None;
+            }
+        }
+        // the piece for now, or the one for soon
+        for t in [at, at + PIECE / 2.0] {
+            let from = (t / PIECE).floor() * PIECE;
+            if self.job.is_none() && !self.pieces.iter().any(|p| p.0 == from) {
+                let slot = Arc::new(Mutex::new(None));
+                let (s2, path) = (slot.clone(), path.to_path_buf());
+                std::thread::spawn(move || {
+                    let v = decode_piece(&path, track, from);
+                    if let Ok(mut g) = s2.lock() {
+                        *g = Some(v);
+                    }
+                });
+                self.job = Some((from, slot));
+            }
+        }
+        let from = (at / PIECE).floor() * PIECE;
+        let Some((_, v)) = self.pieces.iter().find(|p| p.0 == from) else { return Vec::new() };
+        let end = (((at - from) * crate::audio::RATE as f64) as usize).min(v.len());
+        v[end.saturating_sub(2048)..end].to_vec()
+    }
+}
+
+fn decode_piece(path: &std::path::Path, track: usize, from: f64) -> Vec<f32> {
+    let Some(ff) = media::ffmpeg() else { return Vec::new() };
+    let out = crate::platform::command(ff)
+        .args(["-v", "error", "-nostdin", "-ss", &from.to_string(), "-t", &PIECE.to_string(), "-i"])
+        .arg(path)
+        .args(["-map", &format!("0:a:{track}"), "-ac", "1", "-ar", &crate::audio::RATE.to_string(), "-f", "f32le", "-"])
+        .output();
+    out.map(|o| o.stdout.chunks_exact(4).map(|b| f32::from_le_bytes([b[0], b[1], b[2], b[3]])).collect()).unwrap_or_default()
 }
 
 /// Level of one frequency in `x` (48 kHz), Goertzel.
@@ -51,7 +113,17 @@ impl VelicApp {
         if kind == 0 {
             return;
         }
-        let samples: Vec<f32> = self.engine.as_ref().and_then(|e| e.tap.lock().ok().map(|t| t.clone())).unwrap_or_default();
+        let samples: Vec<f32> = if self.mpv().is_some() {
+            let src = self.play_source();
+            if media::is_url(&src) {
+                Vec::new() // a second connection to the server isn't worth it
+            } else {
+                let (track, at) = (self.audio_track.unwrap_or(0), self.position.as_secs_f64());
+                self.ui.vis.ahead.samples(&src, track, at)
+            }
+        } else {
+            self.engine.as_ref().and_then(|e| e.tap.lock().ok().map(|t| t.clone())).unwrap_or_default()
+        };
         let playing = self.playing;
         let vis = &mut self.ui.vis;
         let p = ui.painter();

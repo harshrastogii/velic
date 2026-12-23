@@ -162,7 +162,7 @@ impl VelicApp {
         let mut out = String::from("# Velic library\n");
         if s.flag("library.medialib") {
             for it in &self.playlist {
-                if !self.may_remember(&it.path) {
+                if it.guest || !self.may_remember(&it.path) {
                     continue;
                 }
                 let kind = if it.kind == MediaKind::Audio { "a" } else { "v" };
@@ -248,6 +248,7 @@ impl VelicApp {
                         artist: artist.to_string(),
                         album: album.to_string(),
                         genre: genre.to_string(),
+                        guest: false,
                     });
                 }
                 ["recent", path] => {
@@ -488,7 +489,7 @@ impl VelicApp {
     /// (folder by folder when the playlist shows as a tree).
     pub(super) fn play_order(&self) -> Vec<usize> {
         if self.ui.lib.queue.is_empty() {
-            let mut v: Vec<usize> = (0..self.playlist.len()).collect();
+            let mut v: Vec<usize> = (0..self.playlist.len()).filter(|&i| !self.playlist[i].guest).collect();
             self.sort_items(&mut v);
             if self.ui.settings.flag("interface.tree") {
                 let mut folders: Vec<Option<&Path>> = Vec::new();
@@ -508,10 +509,40 @@ impl VelicApp {
         self.ui.lib.queue.iter().filter_map(|p| at.get(p.as_path()).copied()).collect()
     }
 
+    /// Settings › Library › "Add the rest of the folder": queues the media of
+    /// the same kind next to an opened file, in natural order. They join the
+    /// library only when they are played. False when there is nothing to add.
+    pub(super) fn queue_folder(&mut self, idx: usize) -> bool {
+        let (path, kind) = (self.playlist[idx].path.clone(), self.playlist[idx].kind);
+        if !self.ui.settings.flag("library.siblings") || media::is_url(&path) {
+            return false;
+        }
+        let Some(dir) = path.parent() else { return false };
+        let mut v: Vec<PathBuf> = std::fs::read_dir(dir)
+            .map(|rd| {
+                rd.flatten()
+                    .map(|e| e.path())
+                    .filter(|p| !p.file_name().is_some_and(|n| n.to_string_lossy().starts_with('.')))
+                    .filter(|p| media::kind_of_ext(&p.extension().and_then(|e| e.to_str()).unwrap_or("").to_lowercase()) == Some(kind))
+                    .collect()
+            })
+            .unwrap_or_default();
+        if v.len() < 2 || !v.contains(&path) {
+            return false;
+        }
+        crate::matching::sort_paths(&mut v);
+        let known: HashSet<PathBuf> = self.playlist.iter().map(|it| it.path.clone()).collect();
+        for p in v.iter().filter(|p| !known.contains(*p)) {
+            self.playlist.push(MediaItem::neighbour(p.clone(), kind));
+        }
+        self.ui.lib.queue = v;
+        true
+    }
+
     /// Queues everything of the item's kind, in the library's order.
     pub(super) fn queue_like(&mut self, idx: usize) {
         let kind = self.playlist[idx].kind;
-        let mut v: Vec<usize> = (0..self.playlist.len()).filter(|&i| self.playlist[i].kind == kind).collect();
+        let mut v: Vec<usize> = (0..self.playlist.len()).filter(|&i| self.playlist[i].kind == kind && !self.playlist[i].guest).collect();
         self.sort_items(&mut v);
         self.set_queue(&v);
     }

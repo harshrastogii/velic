@@ -36,8 +36,28 @@ pub struct Runtime {
     pub test_done: bool,
     pub last_seek: Option<std::time::Instant>,
     pub pending_seek: Option<Duration>,
+    /// playing backwards, which libmpv doesn't do well: ffmpeg's job
+    pub reversing: bool,
+    /// libmpv couldn't open this one; ffmpeg gets it
+    pub mpv_failed: Option<PathBuf>,
+    pub mpv_sent: super::player::Sent,
+    /// height in pixels of the area the picture is shown in
+    pub well_px: f32,
+    /// the seek bar is held at this second
+    pub scrub: Option<f32>,
+    /// two fingers slide over the picture: (last moved, sideways)
+    pub slide: Option<(std::time::Instant, bool)>,
+    pub subs_hidden: bool,
+    pub sub2_hidden: bool,
+    /// the next song, already queued in libmpv
+    pub up_next: Option<PathBuf>,
+    /// `play_index` is catching up with a song libmpv already plays
+    pub adopting: bool,
     /// a network address being looked at: (item, address, answer)
-    pub opening: Option<(usize, PathBuf, std::sync::mpsc::Receiver<(Option<(PathBuf, String)>, Option<media::Streams>)>)>,
+    pub opening: Option<(usize, PathBuf, std::sync::mpsc::Receiver<super::weblinks::Opened>)>,
+    /// what plays was found behind a web page
+    pub web: Option<super::weblinks::Found>,
+    pub web_offer: Option<super::weblinks::Offer>,
     /// enter fullscreen on the next frame ("Start videos in fullscreen")
     pub pending_fullscreen: bool,
     pub stats_frames: u64,
@@ -47,6 +67,28 @@ pub struct Runtime {
     /// the snapshot preview card and when it goes away
     pub snap_preview: Option<(egui::TextureHandle, PathBuf, std::time::Instant)>,
 }
+
+/// Writes a snapshot; gives a small copy back for the preview card.
+fn save_picture(out: PathBuf, w: u32, h: u32, px: Vec<u8>, preview: bool) -> Result<(PathBuf, u32, u32, Vec<u8>), String> {
+    let rgba = image::RgbaImage::from_raw(w, h, px).ok_or("The snapshot couldn't be written")?;
+    let rgb = image::DynamicImage::ImageRgba8(rgba).to_rgb8();
+    let written = if out.extension().is_some_and(|e| e == "jpg") {
+        std::fs::File::create(&out).map_err(|e| e.to_string()).and_then(|f| {
+            image::codecs::jpeg::JpegEncoder::new_with_quality(std::io::BufWriter::new(f), 95).encode_image(&rgb).map_err(|e| e.to_string())
+        })
+    } else {
+        rgb.save(&out).map_err(|e| e.to_string())
+    };
+    written.map_err(|e| format!("The snapshot couldn't be written: {e}"))?;
+    if !preview {
+        return Ok((out, 0, 0, Vec::new()));
+    }
+    let small = image::imageops::thumbnail(&image::DynamicImage::ImageRgb8(rgb).to_rgba8(), 320, (320 * h / w.max(1)).max(1));
+    Ok((out, small.width(), small.height(), small.into_raw()))
+}
+
+/// Where systems keep the certificates they trust.
+pub const CA_FILES: [&str; 4] = ["/etc/ssl/cert.pem", "/etc/ssl/certs/ca-certificates.crt", "/etc/pki/tls/certs/ca-bundle.crt", "/opt/homebrew/etc/ca-certificates/cert.pem"];
 
 const EQ_FREQS: [(&str, f32); 10] = [
     ("eq.60", 60.0),
@@ -173,7 +215,7 @@ impl VelicApp {
             if scheme == "https" || scheme == "tls" {
                 v.extend(["-tls_verify".into(), if s.flag("network.verify") { "1" } else { "0" }.into()]);
                 if s.flag("network.verify") {
-                    for ca in ["/etc/ssl/cert.pem", "/etc/ssl/certs/ca-certificates.crt", "/etc/pki/tls/certs/ca-bundle.crt", "/opt/homebrew/etc/ca-certificates/cert.pem"] {
+                    for ca in CA_FILES {
                         if std::path::Path::new(ca).is_file() {
                             v.extend(["-ca_file".into(), ca.into()]);
                             break;
@@ -231,13 +273,14 @@ impl VelicApp {
     }
 
     /// The audio filter chain for the current settings.
-    pub(super) fn audio_filters(&self) -> String {
+    /// Replay gain is left out for libmpv, which reads the tags itself.
+    pub(super) fn audio_filters(&self, replay_gain: bool) -> String {
         let s = &self.ui.settings;
         let fx = |k: &'static str, def: f32| self.ui.fx.vals.get(k).copied().unwrap_or(def);
         let mut f: Vec<String> = Vec::new();
         // replay gain first (it reads the file's tags)
         match s.index("audio.replay_gain") {
-            1 | 2 => {
+            1 | 2 if replay_gain => {
                 let pre = s.user_number("audio.preamp").unwrap_or(0.0);
                 f.push(format!("volume=replaygain={}:replaygain_preamp={pre:.2}", if s.index("audio.replay_gain") == 1 { "track" } else { "album" }));
             }
@@ -329,10 +372,10 @@ impl VelicApp {
     pub(super) fn audio_pipeline(&self) -> Pipeline {
         let path = self.play_source();
         Pipeline {
-            af: self.audio_filters(),
+            af: self.audio_filters(true),
             track: self.audio_track,
             input_args: self.input_args(&path),
-            external: self.ext_audio.clone(),
+            external: self.ext_audio.clone().or_else(|| self.ui.rt.web.as_ref().and_then(|w| w.audio.clone())),
             channels: match self.ui.settings.index("audio.speakers") {
                 2 => 6,
                 3 => 8,
@@ -395,17 +438,17 @@ impl VelicApp {
             let (t, b, l, r) = (px[0], px[1], px[2], px[3]);
             f.push(format!("crop=iw-{}:ih-{}:{l}:{t}", l + r, t + b));
         }
-        match s.index("perf.post") {
-            1 => f.push("hqdn3d=2:1.5:3:2.25".into()),
-            2 => f.push("hqdn3d=4:3:6:4.5".into()),
-            3 => f.push("hqdn3d=8:6:12:9,unsharp=5:5:0.4".into()),
-            _ => {}
-        }
+        f.extend(self.post_filter());
         let pic = self.video_filter();
         if !pic.is_empty() {
             f.push(pic);
         }
         f.join(",")
+    }
+
+    /// Settings › Performance › Video post-processing
+    pub(super) fn post_filter(&self) -> Option<String> {
+        ["", "hqdn3d=2:1.5:3:2.25", "hqdn3d=4:3:6:4.5", "hqdn3d=8:6:12:9,unsharp=5:5:0.4"].get(self.ui.settings.index("perf.post")).filter(|f| !f.is_empty()).map(|f| f.to_string())
     }
 
     /// Crop choices: Settings rows plus the user's custom ratios ("2.39:1, 5:4").
@@ -473,9 +516,7 @@ impl VelicApp {
         let (tx, rx) = std::sync::mpsc::channel();
         let path = p.to_path_buf();
         std::thread::spawn(move || {
-            let variant = pick_hls_variant(&path, limit);
-            let streams = media::probe_streams(variant.as_ref().map_or(&path, |(v, _)| v));
-            let _ = tx.send((variant, streams));
+            let _ = tx.send(super::weblinks::look(&path, limit));
         });
         self.ui.rt.opening = Some((idx, p.to_path_buf(), rx));
     }
@@ -486,16 +527,24 @@ impl VelicApp {
         match rx.try_recv() {
             Err(std::sync::mpsc::TryRecvError::Empty) => ctx.request_repaint_after(Duration::from_millis(60)),
             Err(_) => self.ui.rt.opening = None,
-            Ok((variant, streams)) => {
+            Ok(o) => {
                 self.ui.rt.opening = None;
                 // the library may have changed meanwhile
                 let idx = if self.playlist.get(idx).is_some_and(|it| it.path == path) { Some(idx) } else { self.playlist.iter().position(|it| it.path == path) };
                 if let Some(idx) = idx.filter(|&i| self.current == Some(i)) {
-                    if let Some((v, note)) = variant {
+                    if let Some((v, note)) = o.variant {
                         self.log(note);
                         self.ui.rt.hls_variant = Some((path, v));
+                    } else if let Some(f) = o.found {
+                        if !f.title.is_empty() {
+                            self.playlist[idx].title = f.title.clone();
+                        }
+                        self.ui.rt.hls_variant = Some((path, f.video.clone()));
+                        self.ui.rt.web = Some(f);
+                    } else if o.needs_tool {
+                        self.offer_web_tool(path, ctx);
                     }
-                    self.play_streams(idx, streams);
+                    self.play_streams(idx, o.streams);
                 }
             }
         }
@@ -507,6 +556,9 @@ impl VelicApp {
         }
         self.video = None;
         self.ui.rt.video_wall = None;
+        if self.mpv().is_some() {
+            return; // it has its own picture
+        }
         if !self.ui.settings.flag("video.enable") || self.video_track.is_none() {
             return;
         }
@@ -519,7 +571,7 @@ impl VelicApp {
 
     /// Re-renders the picture after a picture setting changed.
     pub(crate) fn refresh_video_preview(&mut self) {
-        if self.video_track.is_some() {
+        if self.video_track.is_some() && self.mpv().is_none() {
             let at = self.position.as_secs_f64();
             self.start_video(at);
         }
@@ -579,8 +631,8 @@ impl VelicApp {
             let img = egui::ColorImage::from_rgb([fr.w, fr.h], &fr.rgb);
             self.frame_size = Some([fr.w, fr.h]);
             match &mut self.preview {
-                Some(tex) => tex.set(img, egui::TextureOptions::LINEAR),
-                None => self.preview = Some(ctx.load_texture("video-frame", img, egui::TextureOptions::LINEAR)),
+                Some(super::player::Picture::Frame(tex)) => tex.set(img, egui::TextureOptions::LINEAR),
+                _ => self.preview = Some(super::player::Picture::Frame(ctx.load_texture("video-frame", img, egui::TextureOptions::LINEAR))),
             }
             self.ui.rt.stats_frames = dec.shown;
             self.ui.rt.stats_dropped = dec.dropped;
@@ -612,7 +664,7 @@ impl VelicApp {
     /// Pausing a live source starts the time-shift buffer
     /// (Settings › Playback › Time-shift buffer folder / size).
     pub(super) fn timeshift_pause(&mut self) {
-        if !self.is_live() || self.ui.rt.timeshift.is_some() {
+        if !self.is_live() || self.ui.rt.timeshift.is_some() || self.mpv().is_some() {
             return;
         }
         let Some(ff) = media::ffmpeg() else { return };
@@ -708,7 +760,9 @@ impl VelicApp {
         if self.ui.settings.flag("privacy.lastfm") {
             self.scrobble_now_playing(&item);
         }
-        self.start_waveform(&item.path);
+        if item.kind == MediaKind::Audio || self.ui.side.st.waveform {
+            self.start_waveform(&item.path);
+        }
         if item.kind == MediaKind::Audio || self.video_track.is_none() {
             self.start_cover(&item);
         }
@@ -742,8 +796,13 @@ impl VelicApp {
                 ctx.request_repaint_after(Duration::from_millis(250));
             }
         }
+        if self.ui.side.st.waveform && self.ui.rt.waveform_job.is_none() {
+            if let Some(p) = self.current.and_then(|i| self.playlist.get(i)).map(|it| it.path.clone()) {
+                self.start_waveform(&p);
+            }
+        }
         // keep the display awake while a video plays
-        let want = self.playing && self.video.is_some() && self.ui.settings.flag("video.screensaver");
+        let want = self.playing && self.has_video() && self.ui.settings.flag("video.screensaver");
         match (want, self.ui.rt.caffeinate.is_some()) {
             (true, false) => {
                 self.ui.rt.caffeinate = Some(crate::platform::KeepAwake::start());
@@ -799,8 +858,14 @@ impl VelicApp {
         let has_audio = self.ui.settings.flag("audio.enable") && self.streams.as_ref().map(|s| !s.audio.is_empty()).unwrap_or(true);
         let pipe = self.audio_pipeline();
         let dur = self.duration.map(|d| d.as_secs_f64());
+        let on_mpv = self.wants_mpv(&path);
+        if on_mpv {
+            self.load_on_mpv(&path, at.as_secs_f64());
+        }
         if let Some(e) = &mut self.engine {
-            let _ = e.load(&path, pipe, has_audio, dur, at.as_secs_f64());
+            if !on_mpv {
+                let _ = e.load(&path, pipe, has_audio, dur, at.as_secs_f64());
+            }
             e.set_volume(if self.muted { 0.0 } else { self.volume });
             if was {
                 e.play();
@@ -813,6 +878,11 @@ impl VelicApp {
 
     /// Plays backwards (or forwards again) from the current position.
     pub(super) fn set_reverse(&mut self, on: bool) {
+        self.ui.rt.reversing = on;
+        if self.engine.as_ref().is_some_and(|e| e.has_mpv()) {
+            // the two directions play on different engines
+            self.reload_current();
+        }
         if let Some(e) = &mut self.engine {
             e.set_reverse(on);
         }
@@ -862,13 +932,32 @@ impl VelicApp {
             format!("{prefix}{t}.{ext}")
         };
         let out = dir.join(name);
+        // libmpv has the very picture; ffmpeg looks it up in the file again,
+        // which is only needed to leave subtitles out
+        let shows_subs = self.ui.trk.sub_choice.is_some() && !self.ui.rt.subs_hidden || self.ui.trk.sub2.is_some() && !self.ui.rt.sub2_hidden;
+        if s.flag("video.snap_subs") || !shows_subs || media::is_url(&item.path) {
+            if let Some((w, h, px)) = self.grab_picture() {
+                let preview = s.flag("video.snap_preview");
+                let slot = Arc::new(Mutex::new(None));
+                let s2 = slot.clone();
+                std::thread::spawn(move || {
+                    let res = save_picture(out, w, h, px, preview);
+                    if let Ok(mut g) = s2.lock() {
+                        *g = Some(res);
+                    }
+                });
+                self.ui.rt.snap_job = Some(slot);
+                return;
+            }
+        }
         let mut vf = self.video_chain();
         if s.index("video.snap_size") == 1 {
             if let Some([w, _]) = self.frame_size {
                 vf = if vf.is_empty() { format!("scale={w}:-2") } else { format!("{vf},scale={w}:-2") };
             }
         }
-        let at = self.media_time();
+        // the frame on screen began at this time: a rounded-up one is the next frame's
+        let at = if self.mpv().is_some() { (self.position.as_secs_f64() - 0.002).max(0.0) } else { self.media_time() };
         let path = item.path.clone();
         let input = self.input_args(&path);
         let track = self.video_track.unwrap_or(0);
@@ -1102,7 +1191,7 @@ pub fn codec_at(encoders: bool, idx: usize) -> String {
 
 /// Settings › Playback › Preferred video quality for HLS streams: the best
 /// variant of a master list that fits (1080p, 720p, 480p), and a message.
-fn pick_hls_variant(p: &std::path::Path, limit: u32) -> Option<(PathBuf, String)> {
+pub(super) fn pick_hls_variant(p: &std::path::Path, limit: u32) -> Option<(PathBuf, String)> {
     let url = p.to_string_lossy().to_string();
     if !url.split('?').next().unwrap_or("").ends_with(".m3u8") {
         return None;

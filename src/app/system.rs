@@ -771,6 +771,66 @@ impl VelicApp {
         self.ui.settings.user_number("audio.volume_step").filter(|v| *v > 0.0).map(|v| v / 100.0).unwrap_or(VOLUME_STEP)
     }
 
+    /// Two fingers or the wheel over the picture. A wheel moves in notches; a
+    /// trackpad by as much as the fingers do, along the axis it began on.
+    /// Pinching resizes the window with the picture in it.
+    pub(super) fn stage_gestures(&mut self, ctx: &egui::Context) {
+        let (mut notch, mut slide) = (egui::Vec2::ZERO, egui::Vec2::ZERO);
+        let zoom = ctx.input(|i| {
+            for e in &i.events {
+                if let egui::Event::MouseWheel { unit, delta, modifiers } = e {
+                    if modifiers.command || modifiers.ctrl {
+                        continue;
+                    }
+                    if *unit == egui::MouseWheelUnit::Point { slide += *delta } else { notch += *delta }
+                }
+            }
+            i.zoom_delta()
+        });
+        if zoom != 1.0 && !self.fullscreen {
+            if let (Some(r), Some(screen)) = ctx.input(|i| (i.viewport().inner_rect, i.viewport().monitor_size)) {
+                let k = zoom.clamp(0.8, 1.25).min(screen.x / r.width()).min(screen.y / r.height());
+                self.maximized = false;
+                ctx.send_viewport_cmd(egui::ViewportCommand::InnerSize((r.size() * k).max(vec2(720.0, 420.0))));
+            }
+            return;
+        }
+        // "natural" scrolling moves the page with the fingers: up is still louder
+        let (sx, sy) = if crate::platform::natural_scrolling() { (1.0, -1.0) } else if crate::platform::MAC { (-1.0, 1.0) } else { (1.0, 1.0) };
+        if notch.y != 0.0 && notch.y.abs() >= notch.x.abs() {
+            self.wheel_action(notch.y * sy, false);
+        } else if notch.x != 0.0 {
+            self.hwheel_action(notch.x * sx);
+        }
+        if slide == egui::Vec2::ZERO {
+            return;
+        }
+        let now = std::time::Instant::now();
+        let across = match self.ui.rt.slide {
+            Some((t, across)) if now.duration_since(t).as_millis() < 160 => across,
+            _ => slide.x.abs() > slide.y.abs(),
+        };
+        self.ui.rt.slide = Some((now, across));
+        let s = &self.ui.settings;
+        let turn = if s.flag("controls.reverse") { -1.0 } else { 1.0 };
+        let (by, act) = if across { (slide.x * sx * turn, s.index("controls.hwheel")) } else { (slide.y * sy * turn, 1 - s.index("controls.wheel").min(1) + 2 * (s.index("controls.wheel") / 2)) };
+        match act {
+            // seek: a quarter of a second for each point
+            0 => {
+                let at = (self.position.as_secs_f64() + by as f64 * 0.25).max(0.0);
+                if self.current.is_some() {
+                    self.seek_with(Duration::from_secs_f64(at), false);
+                    self.osd_time();
+                }
+            }
+            1 => {
+                self.set_volume(self.volume + by * 0.0075);
+                self.osd(format!("Volume {:.0}%", self.volume * 100.0));
+            }
+            _ => {}
+        }
+    }
+
     /// The scroll wheel over the video: volume or seek, as set in Controls.
     pub(super) fn wheel_action(&mut self, dy: f32, remote: bool) {
         let s = &self.ui.settings;
@@ -831,7 +891,6 @@ impl VelicApp {
     #[allow(clippy::too_many_lines)]
     pub(super) fn draw_video_window(&mut self, ctx: &egui::Context) {
         let Some(what) = self.video_elsewhere() else { return };
-        let Some(tex) = self.preview.clone() else { return };
         let wallpaper = what == "Playing on the desktop";
         let pip = what == "Playing in picture-in-picture";
         let title = self.current.and_then(|i| self.playlist.get(i)).map(|it| it.title.clone()).unwrap_or_else(|| "Velic".into());
@@ -862,13 +921,11 @@ impl VelicApp {
         let id = egui::ViewportId::from_hash_of(if wallpaper { "velic-wallpaper" } else if pip { "velic-pip" } else { "velic-video-window" });
         let mut closed = false;
         let mut toggle = false;
-        let geometry = |app: &Self, well: Rect| app.video_geometry(well, tex.size_vec2());
-        let (target_fn_self, tex_id) = (self as &Self, tex.id());
+        let app = self as &Self;
         let mut draw = |ctx: &egui::Context| {
             egui::CentralPanel::default().frame(egui::Frame::NONE.fill(Color32::BLACK)).show(ctx, |ui| {
                 let well = ui.max_rect();
-                let (target, uv) = geometry(target_fn_self, well);
-                ui.painter().with_clip_rect(well).image(tex_id, target, uv, Color32::WHITE);
+                app.paint_video(ui, well, CornerRadius::ZERO);
                 if !wallpaper {
                     let r = ui.interact(well, ui.id().with("vw"), Sense::click());
                     if r.double_clicked() {
@@ -903,6 +960,14 @@ impl VelicApp {
         let mut lines = vec![format!("clock {:.3} s   media {:.3} s", self.position.as_secs_f64(), self.media_time())];
         if let Some(v) = &self.video {
             lines.push(format!("frames decoded {}  shown {}  dropped {}", v.decoded.load(std::sync::atomic::Ordering::Relaxed), v.shown, v.dropped));
+        }
+        if let Some(m) = self.mpv() {
+            let s = m.state();
+            let how = if s.hwdec.is_empty() || s.hwdec == "no" { "software".to_string() } else { s.hwdec.clone() };
+            lines.push(format!("libmpv   decoding: {how}   dropped {:.0}   {:.3} fps", s.dropped, s.fps));
+            if s.buffering {
+                lines.push(format!("buffering {:.0}%", s.cache_percent));
+            }
         }
         if let Some([w, h]) = self.frame_size {
             lines.push(format!("picture {w}\u{00d7}{h}   speed {:.2}\u{00d7}", self.rate));

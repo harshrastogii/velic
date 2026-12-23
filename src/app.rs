@@ -7,6 +7,10 @@ use crate::subtitles::SubtitleTrack;
 use crate::theme;
 
 mod customize;
+mod keys;
+mod weblinks;
+mod nowplaying;
+mod player;
 mod dialogs;
 mod effects;
 mod engine;
@@ -14,8 +18,6 @@ mod stream;
 mod library;
 mod system;
 
-/// Settings › Library › Only allow one Velic window: gives `files` to the copy
-/// that is already running. True when it took them (this copy should quit).
 /// Other parts of a split .mkv in the same folder ("Film part1.mkv" →
 /// "Film part2.mkv"), for Settings › Playback › Load matching .mkv files.
 fn mkv_siblings(path: &std::path::Path) -> Vec<PathBuf> {
@@ -26,28 +28,25 @@ fn mkv_siblings(path: &std::path::Path) -> Vec<PathBuf> {
     let key = |p: &std::path::Path| -> String {
         let stem = p.file_stem().map(|s| s.to_string_lossy().to_lowercase()).unwrap_or_default();
         let mut k = stem.trim_end_matches(|c: char| c.is_ascii_digit()).to_string();
-        for suffix in ["part", "pt", "cd", "disc", "segment"] {
-            let t = k.trim_end_matches([' ', '.', '-', '_']).to_string();
-            if let Some(x) = t.strip_suffix(suffix) {
-                k = x.to_string();
-                break;
-            }
-        }
-        k.trim_end_matches([' ', '.', '-', '_']).to_string()
+        k.truncate(k.trim_end_matches([' ', '.', '-', '_']).len());
+        // episodes are numbered too, but only parts say so
+        let part = ["part", "pt", "cd", "disc", "segment"].iter().find_map(|s| k.strip_suffix(s));
+        part.unwrap_or("").trim_end_matches([' ', '.', '-', '_']).to_string()
     };
     let me = key(path);
-    let stem_len = path.file_stem().map(|s| s.len()).unwrap_or(0);
-    if me.is_empty() || me.len() == stem_len {
-        return Vec::new(); // no part number in the name
+    if me.is_empty() {
+        return Vec::new(); // not a part
     }
     let Some(dir) = path.parent() else { return Vec::new() };
     let mut v: Vec<PathBuf> = std::fs::read_dir(dir)
         .map(|rd| rd.flatten().map(|e| e.path()).filter(|p| p != path && is_mkv(p) && key(p) == me).collect())
         .unwrap_or_default();
-    v.sort();
+    crate::matching::sort_paths(&mut v);
     v
 }
 
+/// Settings › Library › Only allow one Velic window: gives `files` to the copy
+/// that is already running. True when it took them (this copy should quit).
 pub fn send_to_running_instance(files: &[String]) -> bool {
     system::one_window_wanted(files) && system::send_to_running(files)
 }
@@ -153,7 +152,7 @@ pub struct VelicApp {
     subtitle_outline: u8,
 
     // video
-    preview: Option<egui::TextureHandle>,
+    preview: Option<player::Picture>,
     /// size of the picture on screen (pixels of the last decoded frame)
     frame_size: Option<[usize; 2]>,
     video: Option<crate::video::VideoDecoder>,
@@ -213,7 +212,7 @@ impl VelicApp {
             repeat: RepeatMode::Off,
             shuffle: false,
             recent: Vec::new(),
-            engine: AudioEngine::new(),
+            engine: Some(AudioEngine::new(crate::mpv::Mpv::start(cc).map(std::rc::Rc::new))),
             duration: None,
             position: Duration::ZERO,
             playing: false,
@@ -255,6 +254,7 @@ impl VelicApp {
             ui: views::Redesign::default(),
         };
         // started on the first frame, after the saved settings and library load
+        app.ui.now.hwnd = nowplaying::window_handle(cc);
         app.ui.launch_files = files.into_iter().map(PathBuf::from).collect();
         app
     }
@@ -361,7 +361,12 @@ impl VelicApp {
                 continue;
             }
             if path.is_file() || media::is_url(&path) {
-                let siblings = if self.ui.settings.flag("playback.mkv") { mkv_siblings(&path) } else { Vec::new() };
+                let path = media::unwrap_link(path);
+                if path.as_os_str().is_empty() {
+                    self.log("Velic can't open that link");
+                    continue;
+                }
+                let siblings = if self.ui.settings.flag("playback.mkv") && !self.ui.settings.flag("library.siblings") { mkv_siblings(&path) } else { Vec::new() };
                 added.push(MediaItem::probe(path));
                 for p in siblings {
                     if !added.iter().any(|a| a.path == p) && !self.playlist.iter().any(|a| a.path == p) {
@@ -385,13 +390,17 @@ impl VelicApp {
             let at = *known.entry(item.path.clone()).or_insert(self.playlist.len());
             if at == self.playlist.len() {
                 self.playlist.push(item);
+            } else {
+                self.playlist[at].guest = false;
             }
             if !places.contains(&at) {
                 places.push(at);
             }
         }
         if autoplay {
-            if places.len() > 1 {
+            if places.len() == 1 && self.queue_folder(places[0]) {
+                // the rest of its folder plays on after it
+            } else if places.len() > 1 {
                 self.ui.lib.queue = places.iter().map(|&i| self.playlist[i].path.clone()).collect();
             } else {
                 self.queue_like(places[0]);
@@ -421,11 +430,7 @@ impl VelicApp {
         let files = rfd::FileDialog::new()
             .add_filter(
                 "Media files",
-                &[
-                    "mp3", "wav", "flac", "ogg", "oga", "opus", "m4a", "aac", "aiff", "wma", "mp4",
-                    "mkv", "avi", "mov", "m4v", "webm", "flv", "wmv", "mpg", "mpeg", "ts", "m2ts",
-                    "3gp", "ogv", "vob", "m3u", "m3u8", "xspf", "pls",
-                ],
+                &[media::VIDEO_EXTS, media::AUDIO_EXTS, media::PLAYLIST_EXTS].concat(),
             )
             .add_filter("Playlists", &["m3u", "m3u8", "xspf", "pls"])
             .add_filter("All files", &["*"])
@@ -455,10 +460,15 @@ impl VelicApp {
         if idx >= self.playlist.len() {
             return;
         }
+        self.ui.rt.reversing = false;
+        self.ui.rt.mpv_failed = None;
+        self.ui.rt.up_next = None;
+        self.ui.mb.ab = (None, None);
         self.stop_playback(false);
         let item = self.playlist[idx].clone();
         self.current = Some(idx);
         self.selected = Some(idx);
+        self.playlist[idx].guest = false;
         self.position = Duration::ZERO;
         self.duration = item.duration;
         self.preview = None;
@@ -468,6 +478,8 @@ impl VelicApp {
         self.sub_track = None;
         self.ext_audio = None;
         self.ui.rt.hls_variant = None;
+        self.ui.rt.web = None;
+        self.ui.rt.web_offer = None;
         self.streams = None;
         if media::is_url(&item.path) && self.ui.rt.ts_source.is_none() {
             self.open_address(idx, &item.path);
@@ -503,7 +515,17 @@ impl VelicApp {
             };
         let pipe = self.audio_pipeline();
         let dur = self.duration.map(|d| d.as_secs_f64());
-        let loaded = match &mut self.engine {
+        let on_mpv = self.wants_mpv(&src);
+        let adopting = self.ui.rt.adopting && on_mpv;
+        if adopting {
+            if let Some(e) = &mut self.engine {
+                e.adopt(&src);
+            }
+            self.mpv_sync();
+        } else if on_mpv {
+            self.load_on_mpv(&src, 0.0);
+        }
+        let loaded = on_mpv || match &mut self.engine {
             Some(engine) => match engine.load(&src, pipe, has_audio, dur, 0.0) {
                 Ok(d) => {
                     if self.duration.is_none() {
@@ -532,19 +554,21 @@ impl VelicApp {
         if let Some(engine) = &mut self.engine {
             engine.set_volume(vol);
             engine.set_speed(rate);
-            if autostart {
+            if autostart || adopting {
                 engine.play();
             }
         }
-        self.playing = autostart;
+        self.playing = autostart || adopting;
         self.on_media_started();
-        self.offer_resume(idx);
+        if !adopting {
+            self.offer_resume(idx);
+        }
     }
 
     fn stop_playback(&mut self, clear_current: bool) {
         self.timeshift_end();
         self.ui.rt.opening = None;
-        if let Some(engine) = &mut self.engine {
+        if let Some(engine) = self.engine.as_mut().filter(|_| !self.ui.rt.adopting) {
             engine.stop();
         }
         self.playing = false;
@@ -596,9 +620,22 @@ impl VelicApp {
         }
     }
 
+    /// To a chosen point (chapter, bookmark, typed time, skip): exactly there.
     fn seek_to(&mut self, pos: Duration) {
+        self.seek_with(pos, true);
+    }
+
+    /// `exact` off lands on the nearest full frame before it, which is
+    /// instant (dragging the seek bar).
+    fn seek_with(&mut self, pos: Duration, exact: bool) {
         let max = self.duration.unwrap_or(Duration::MAX);
         let pos = pos.min(max);
+        if let Some(m) = self.mpv() {
+            // libmpv drops a seek that a newer one overtakes
+            m.seek(pos.as_secs_f64(), exact || self.ui.settings.flag("playback.precise"));
+            self.position = pos;
+            return;
+        }
         let pos = if self.ui.settings.flag("playback.precise") { pos } else { Duration::from_secs_f64((pos.as_secs_f64() * 4.0).round() / 4.0) };
         // while the seek bar is dragged, restart decoding at most ~8× a second
         if self.ui.rt.last_seek.is_some_and(|t| t.elapsed() < Duration::from_millis(120)) {
@@ -736,6 +773,10 @@ impl VelicApp {
         self.scrobble_done();
         if self.repeat == RepeatMode::One {
             if let Some(cur) = self.current {
+                if self.mpv().is_some() {
+                    self.seek_to(Duration::ZERO);
+                    return;
+                }
                 self.play_index(cur);
             }
             return;
@@ -770,6 +811,20 @@ impl VelicApp {
         }
         let Some(engine) = &self.engine else { return };
         if self.current.is_some() {
+            if engine.mpv().is_some() {
+                self.position = engine.position();
+                self.mpv_tick();
+                let Some(engine) = &self.engine else { return };
+                if !engine.is_paused() {
+                    if engine.is_finished() {
+                        self.track_finished();
+                    } else {
+                        // the picture asks for its own frames; this is for the clock
+                        ctx.request_repaint_after(Duration::from_millis(100));
+                    }
+                }
+                return;
+            }
             self.position = engine.position();
             let finished = !engine.is_paused() && engine.is_finished();
             if std::env::var("VELIC_DEBUG").is_ok() {
@@ -863,6 +918,7 @@ impl VelicApp {
                 }
             }
         });
+        self.iina_presses(ctx);
         for id in self.hotkey_presses(ctx) {
             self.run_hotkey(ctx, id);
             self.hotkey_osd(id);
@@ -936,7 +992,7 @@ impl VelicApp {
         let after: f32 = std::env::var("VELIC_SHOT_AFTER").ok().and_then(|v| v.parse().ok()).unwrap_or(0.0);
         // a computer without a graphics card may draw one frame a second
         let settled = self.frames >= 120 || (self.frames >= 8 && waited > 15.0);
-        if settled && waited >= after && !self.screenshot_requested && (!(self.thumbs_busy() || (self.video.is_some() && self.preview.is_none())) || waited > 40.0) {
+        if settled && waited >= after && !self.screenshot_requested && (!(self.thumbs_busy() || (self.has_video() && self.preview.is_none())) || waited > 40.0) {
             self.screenshot_requested = true;
             ctx.send_viewport_cmd(egui::ViewportCommand::Screenshot(egui::UserData::default()));
         }
@@ -1007,13 +1063,27 @@ impl eframe::App for VelicApp {
         ]
     }
 
-    fn update(&mut self, ctx: &egui::Context, _frame: &mut eframe::Frame) {
+    fn on_exit(&mut self, _gl: Option<&eframe::glow::Context>) {
+        if let Some(m) = self.engine.as_ref().and_then(|e| e.any_mpv()) {
+            m.shut_down();
+        }
+    }
+
+    fn update(&mut self, ctx: &egui::Context, frame: &mut eframe::Frame) {
+        if let Some(m) = self.engine.as_ref().and_then(|e| e.any_mpv()) {
+            m.begin(frame);
+            // looked up now and then: the window may have moved to another display
+            if ctx.cumulative_pass_nr() % 120 == 1 {
+                m.set_icc(crate::platform::display_profile());
+            }
+        }
         self.ui.screen_px = ctx.screen_rect().width() * ctx.pixels_per_point();
         self.ui.ppp = ctx.pixels_per_point();
         self.tick(ctx);
         self.refocus_tick(ctx);
         self.menubar_tick(ctx);
         self.engine_tick(ctx);
+        self.now_playing_tick(ctx);
         self.snapshot_tick(ctx);
         self.tracks_tick(ctx);
         if self.screenshot_path.is_none() && std::env::var_os("VELIC_TEST").is_some() {
@@ -1067,10 +1137,14 @@ impl eframe::App for VelicApp {
         self.draw_update(ctx);
         self.draw_add_to_playlist(ctx);
         self.draw_resume_offer(ctx);
+        self.draw_web_offer(ctx);
         self.draw_video_menu(ctx);
         self.draw_stream_dialog(ctx);
         self.draw_video_window(ctx);
         self.opening_tick(ctx);
+        if let Some(m) = self.engine.as_ref().and_then(|e| e.any_mpv()) {
+            m.end();
+        }
 
         if std::mem::take(&mut self.ui.rt.pending_fullscreen) && !self.fullscreen {
             self.toggle_fullscreen(ctx);

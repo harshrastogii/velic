@@ -938,7 +938,13 @@ impl VelicApp {
             d::seek_bar(ui, seek_r, f, has && total > 0.0, "main")
         };
         if let Some(nf) = new_f {
-            self.seek_to(std::time::Duration::from_secs_f32(total * nf));
+            // quick jumps while dragging, the exact place on release
+            let held = ui.input(|i| i.pointer.primary_down());
+            self.seek_with(std::time::Duration::from_secs_f32(total * nf), !held);
+            self.ui.rt.scrub = held.then_some(total * nf);
+        } else if let Some(at) = self.ui.rt.scrub.filter(|_| !ui.input(|i| i.pointer.primary_down())) {
+            self.ui.rt.scrub = None;
+            self.seek_to(std::time::Duration::from_secs_f32(at));
         }
     }
 
