@@ -20,7 +20,10 @@ page has the build recipe and the sources. Inside or next to it are
 subtitles, [libplacebo](https://code.videolan.org/videolan/libplacebo)
 (LGPL 2.1 or later), [Little CMS](https://www.littlecms.com) (MIT) and, on
 Linux, the headers of
-[nv-codec-headers](https://github.com/FFmpeg/nv-codec-headers) (MIT).
+[nv-codec-headers](https://github.com/FFmpeg/nv-codec-headers) (MIT). On Windows
+the `spare` folder holds the
+[Vulkan loader](https://github.com/KhronosGroup/Vulkan-Loader) (Apache 2.0), as
+published by LunarG, for PCs whose graphics driver doesn't bring one.
 
 **ffmpeg and ffprobe** do the encoding, recording and streaming, and their
 libraries decode for libmpv. They are separate programs shipped next to Velic, under the GNU General Public License

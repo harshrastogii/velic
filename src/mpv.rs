@@ -123,6 +123,14 @@ api! {
     render_context_free: fn(*mut c_void);
 }
 
+/// The folder Velic itself is in.
+fn app_dir() -> Option<PathBuf> {
+    let exe = std::env::current_exe().ok()?;
+    // behind a link on macOS and Linux; Windows would only add a `\\?\` prefix
+    let exe = if cfg!(windows) { exe } else { std::fs::canonicalize(exe).ok()? };
+    exe.parent().map(Path::to_path_buf)
+}
+
 /// Where the library may be: next to the app, then the system's own.
 fn candidates() -> Vec<PathBuf> {
     let mut v: Vec<PathBuf> = Vec::new();
@@ -130,7 +138,7 @@ fn candidates() -> Vec<PathBuf> {
     if let Some(p) = std::env::var_os("VELIC_MPV") {
         return vec![PathBuf::from(p)];
     }
-    let dir = std::env::current_exe().ok().and_then(|e| std::fs::canonicalize(e).ok()).and_then(|e| e.parent().map(Path::to_path_buf));
+    let dir = app_dir();
     let names: &[&str] = if cfg!(target_os = "macos") {
         &["libmpv.2.dylib"]
     } else if cfg!(target_os = "windows") {
@@ -158,7 +166,7 @@ fn candidates() -> Vec<PathBuf> {
 #[cfg(target_os = "linux")]
 fn load_spares() {
     use libloading::os::unix::{Library, RTLD_GLOBAL, RTLD_NOW};
-    let Some(dir) = std::env::current_exe().ok().and_then(|e| std::fs::canonicalize(e).ok()).and_then(|e| Some(e.parent()?.join("spare"))) else { return };
+    let Some(dir) = app_dir().map(|d| d.join("spare")) else { return };
     let Ok(list) = std::fs::read_to_string(dir.join("needed")) else { return };
     for name in list.lines().filter(|l| !l.is_empty()) {
         // SAFETY: ordinary system libraries; kept loaded for libmpv to find
@@ -170,8 +178,34 @@ fn load_spares() {
     }
 }
 
+/// libmpv asks for Vulkan's loader, which comes with graphics drivers and not
+/// with Windows. Where there is none, Velic's copy is loaded first, and
+/// Windows then gives libmpv that one.
+#[cfg(windows)]
+fn load_spares() {
+    let name = "vulkan-1.dll";
+    // SAFETY: Vulkan's own loader; kept loaded for libmpv to find
+    unsafe {
+        let lib = libloading::Library::new(name).or_else(|e| match app_dir() {
+            Some(d) => libloading::Library::new(d.join("spare").join(name)),
+            None => Err(e),
+        });
+        match lib {
+            Ok(l) => std::mem::forget(l),
+            Err(e) => explain(&format!("{name}: {e}")),
+        }
+    }
+}
+
+/// Why libmpv isn't used, for `VELIC_DEBUG`.
+fn explain(why: &str) {
+    if std::env::var_os("VELIC_DEBUG").is_some() {
+        eprintln!("libmpv: {why}");
+    }
+}
+
 fn open_library() -> Option<&'static Api> {
-    #[cfg(target_os = "linux")]
+    #[cfg(any(target_os = "linux", windows))]
     load_spares();
     for p in candidates() {
         if p.components().count() > 1 && !p.is_file() {
@@ -180,14 +214,21 @@ fn open_library() -> Option<&'static Api> {
         // SAFETY: loading libmpv runs only its own start-up code. It stays
         // loaded for good, so the function pointers never dangle.
         unsafe {
-            let Ok(lib) = libloading::Library::new(&p) else { continue };
+            let lib = match libloading::Library::new(&p) {
+                Ok(l) => l,
+                Err(e) => {
+                    explain(&format!("{}: {e}", p.display()));
+                    continue;
+                }
+            };
             let lib: &'static libloading::Library = Box::leak(Box::new(lib));
-            let Some(api) = Api::load(lib) else { continue };
-            if (api.client_api_version)() >> 16 == 2 {
-                return Some(Box::leak(Box::new(api)));
+            match Api::load(lib) {
+                Some(api) if (api.client_api_version)() >> 16 == 2 => return Some(Box::leak(Box::new(api))),
+                _ => explain(&format!("{} is another version", p.display())),
             }
         }
     }
+    explain("not found");
     None
 }
 
@@ -326,6 +367,7 @@ impl Mpv {
     pub fn start(cc: &eframe::CreationContext<'_>) -> Option<Self> {
         let (gl, get) = (cc.gl.as_ref()?, cc.get_proc_address?);
         if !raw_writes(gl) {
+            explain("this OpenGL can't write colours as they are");
             return None;
         }
         let api = open_library()?;
@@ -388,6 +430,7 @@ impl Mpv {
                 (api.observe_property)(handle, i as u64 + 1, c(name).as_ptr(), *fmt);
             }
             if (api.initialize)(handle) < 0 {
+                explain("it doesn't start");
                 (api.terminate_destroy)(handle);
                 return None;
             }

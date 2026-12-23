@@ -4,7 +4,7 @@
 #
 #   packaging/libmpv.sh osx-64|osx-arm64 PREFIX          PREFIX/lib/libmpv.2.dylib (needs meson, ninja, pkg-config)
 #   packaging/libmpv.sh linux64|linuxarm64 OUTDIR FFMPEG  OUTDIR/libmpv.so.2
-#   packaging/libmpv.sh win64 OUTDIR                      OUTDIR/libmpv-2.dll
+#   packaging/libmpv.sh win64 OUTDIR                      OUTDIR/libmpv-2.dll, OUTDIR/spare/vulkan-1.dll
 #
 # macOS and Linux: built here from mpv's source, against the very libraries
 # ffmpeg came with. (conda-forge has a libmpv for the Mac, but without
@@ -44,7 +44,8 @@ osx-*)
   meson compile -C "$TMP/build"
   meson install -C "$TMP/build" --quiet
   # meson lets missing functions through; they would crash only once they are called
-  if nm -m "$OUT/lib/libmpv.2.dylib" | grep "dynamically looked up"; then
+  # (_objc_msgSend is there: older linkers only leave it to libobjc, linked above)
+  if nm -m "$OUT/lib/libmpv.2.dylib" | grep "dynamically looked up" | grep -v " _objc_msgSend "; then
     echo "libmpv lacks the functions above" >&2; exit 1
   fi
   ;;
@@ -100,6 +101,13 @@ PY
   fetch -o "$TMP/mpv.7z" "$URL"
   echo "$SHA  $TMP/mpv.7z" | sha256sum -c -
   7z e -y -bso0 "-o$(native "$OUT")" "$(native "$TMP/mpv.7z")" libmpv-2.dll
+  # Vulkan's loader, for the PCs whose graphics driver brings none (load_spares in src/mpv.rs)
+  VK=1.4.370.0
+  fetch -o "$TMP/vk.zip" "https://sdk.lunarg.com/sdk/download/$VK/windows/VulkanRT-X64-$VK-Components.zip"
+  echo "c6da9e9a9cd77302e93fa4d1c5e1bbe7587abad80108d5dbebebe0d9ee9dd82f  $TMP/vk.zip" | sha256sum -c -
+  7z x -y -bso0 "-o$(native "$TMP/vk")" "$(native "$TMP/vk.zip")"
+  mkdir -p "$OUT/spare"
+  cp "$TMP"/vk/*/x64/vulkan-1.dll "$TMP"/vk/*/VulkanRT-License.txt "$OUT/spare/"
   ;;
 esac
 ls -lh "$OUT"/libmpv* "$OUT"/lib/libmpv* 2>/dev/null || true
