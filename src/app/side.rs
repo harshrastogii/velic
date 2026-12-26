@@ -362,12 +362,8 @@ impl VelicApp {
 
     /// The right sidebar (player only).
     pub(super) fn draw_side(&mut self, ctx: &egui::Context) {
-        egui::SidePanel::right("player-settings")
-            .exact_width(SIDE_W)
-            .resizable(false)
-            .frame(egui::Frame::NONE.fill(BG_A3()).inner_margin(egui::Margin { left: 20, right: 20, top: 16, bottom: 16 }))
-            .show_separator_line(false)
-            .show(ctx, |ui| {
+        let float = self.floating();
+        super::floating::side_panel(ctx, "player-settings", true, SIDE_W, BG_A3(), egui::Margin { left: 20, right: 20, top: 16, bottom: 16 }, float, |ui| {
                 ui.spacing_mut().item_spacing.y = 0.0;
                 // header: title + close
                 let (hr, _) = ui.allocate_exact_size(vec2(CW, 32.0), Sense::hover());
@@ -918,7 +914,8 @@ impl VelicApp {
 
     /// Subtitle baseline offset from the bottom of the video.
     pub(super) fn subtitle_lift(&self, well: Rect) -> f32 {
-        well.height() * self.ui.side.st.sub_position / 100.0
+        // 40 points are left below them already
+        (well.height() * self.ui.side.st.sub_position / 100.0).max(self.ui.rt.bar_cover * well.height() - 32.0)
     }
 
     /// ffmpeg filters for rotate / flip.

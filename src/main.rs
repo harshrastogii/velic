@@ -13,6 +13,7 @@ mod subtitles;
 mod theme;
 mod tray;
 mod notice;
+mod opensubtitles;
 mod platform;
 mod i18n;
 mod macmenu;

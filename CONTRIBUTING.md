@@ -17,6 +17,8 @@ cargo test
 
 Set `VELIC_STORE` to an empty folder to try things without touching your own library and settings. `velic FILE --screenshot out.png --start videos` draws one picture of a page and quits.
 
+The online subtitle search needs a key for the [OpenSubtitles API](https://opensubtitles.stoplight.io), which is not in this repository: put one in a file called `opensubtitles.key`, or in `OPENSUBTITLES_KEY`, when building. Without it that search isn't shown. Releases take it from the `OPENSUBTITLES_KEY` secret. Their terms ask for one key per application, so never ask the people using Velic for one.
+
 ## Where things are
 
 | | |
@@ -28,6 +30,7 @@ Set `VELIC_STORE` to an empty folder to try things without touching your own lib
 | `src/design.rs`, `src/theme.rs` | colours, icons and controls |
 | `src/platform.rs` | everything that differs between macOS, Windows and Linux |
 | `src/update.rs` | the updater |
+| `src/opensubtitles.rs`, `src/app/online.rs` | the online subtitle search and its dialog |
 | `src/translations.tsv` | one row per text, one column per language; every row must be complete |
 | `packaging/` | installers |
 

@@ -687,7 +687,7 @@ impl VelicApp {
         ctx.request_repaint_after(Duration::from_millis(250));
         let mut act = 0;
         egui::Area::new(egui::Id::new("resume-offer"))
-            .anchor(Align2::LEFT_BOTTOM, vec2(20.0, -96.0))
+            .anchor(Align2::LEFT_BOTTOM, vec2(20.0, -self.bar_clearance().max(96.0)))
             .order(egui::Order::Foreground)
             .show(ctx, |ui| {
                 let text = format!("{} {}?", crate::i18n::tr("Continue from"), crate::theme::fmt_time(Duration::from_secs_f32(at)));

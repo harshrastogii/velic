@@ -57,6 +57,7 @@ Velic looks for a new version when it starts and offers to install it. Every upd
 - **Player:** hardware decoding up to 4K HDR, subtitles in all common formats with their full styling, the next episode or song from the same folder, audio and subtitle sync, bookmarks, A–B loop, speed from 0.25× to 2×, playing in reverse, frame by frame, snapshots and recording.
 - **Sound and picture:** equalizer, compressor, spatial sound and visualizers; colour, crop, rotate, sharpen, deinterlace and many effects.
 - **Sources:** files, network streams (HLS, DASH, RTSP and more), pages of video sites through [yt-dlp](https://github.com/yt-dlp/yt-dlp), discs, cameras, microphones and your screen.
+- **Subtitle search:** find subtitles on [OpenSubtitles.com](https://www.opensubtitles.com) in 34 languages, with the ones made for your exact file first. The download is saved next to the video. A few a day work without an account; a free one gives you more.
 - **Sending:** convert files, stream to your network, cast to DLNA TVs, or control Velic from a phone's browser.
 - **Yours to arrange:** drag the buttons of the player bar where you want them, change every shortcut or switch to the set IINA uses, control playback with the media keys, pick a light or dark theme and an accent colour, and save it all as profiles.
 - **Nine languages:** English, German, Spanish, French, Italian, Japanese, Portuguese, Russian and Chinese.
@@ -66,7 +67,6 @@ Velic looks for a new version when it starts and offers to install it. Every upd
 ## Coming soon
 
 - **HDR on HDR screens:** HDR films are shown in normal brightness, not yet in the screen's extra brightness.
-- **Online subtitle search:** Subtitles come from files for now.
 - **DVD and Blu-ray menus:** Discs play title by title; copy-protected discs don't open yet.
 - **Chromecast and AirPlay:** Casting reaches DLNA TVs and speakers for now.
 - **Tray icon on Windows and Linux:** The menu-bar icon is on the Mac only.

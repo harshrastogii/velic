@@ -14,6 +14,9 @@ pub enum Picture {
     Mpv,
 }
 
+/// A picture on screen: its texture, where it is, and which part of it.
+pub type Drawn = (egui::TextureId, Rect, Rect);
+
 /// What libmpv was last told about tracks of the loaded file.
 #[derive(Default)]
 pub struct Sent {
@@ -295,7 +298,8 @@ impl VelicApp {
         let top = s.index("subs.vpos") == 1;
         m.set("sub-align-y", if top { "top" } else { "bottom" });
         // 4 % is where subtitles normally sit; styled ones move along with a change
-        let lift = st.sub_position - 4.0;
+        // above the full-screen Controls bar while it is there
+        let lift = st.sub_position.max(if top { 0.0 } else { self.ui.rt.bar_cover * 100.0 + 1.0 }) - 4.0;
         m.set("sub-pos", format!("{:.1}", if top { 100.0 + lift } else { 100.0 - lift }.clamp(0.0, 150.0)));
 
         m.set("sub-visibility", yes(!self.ui.rt.subs_hidden));
@@ -463,22 +467,21 @@ impl VelicApp {
 
     /// Draws the picture into `well`. libmpv makes it at exactly that size,
     /// with the subtitles over the black bars when there are any.
-    pub(super) fn paint_video(&self, ui: &Ui, well: Rect, radius: CornerRadius) {
-        match &self.preview {
-            Some(Picture::Frame(tex)) => {
+    pub(super) fn paint_video(&self, ui: &Ui, well: Rect, radius: CornerRadius) -> Option<Drawn> {
+        match self.preview.as_ref()? {
+            Picture::Frame(tex) => {
                 let (target, uv) = self.video_geometry(well, tex.size_vec2());
                 ui.painter().with_clip_rect(well).image(tex.id(), target, uv, Color32::WHITE);
+                Some((tex.id(), target, uv))
             }
-            Some(Picture::Mpv) => {
+            Picture::Mpv => {
                 let ppp = ui.ctx().pixels_per_point();
                 let px = well.size() * ppp;
-                let Some(m) = self.mpv() else { return };
-                if let Some(id) = m.draw([px.x.round() as usize, px.y.round() as usize]) {
-                    let uv = Rect::from_min_max(pos2(0.0, 0.0), pos2(1.0, 1.0));
-                    ui.painter().add(egui::Shape::Rect(egui::epaint::RectShape::filled(well, radius, Color32::WHITE).with_texture(id, uv)));
-                }
+                let id = self.mpv()?.draw([px.x.round() as usize, px.y.round() as usize])?;
+                let uv = Rect::from_min_max(pos2(0.0, 0.0), pos2(1.0, 1.0));
+                ui.painter().add(egui::Shape::Rect(egui::epaint::RectShape::filled(well, radius, Color32::WHITE).with_texture(id, uv)));
+                Some((id, well, uv))
             }
-            None => {}
         }
     }
 }

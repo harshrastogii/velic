@@ -5,6 +5,7 @@
 
 use super::*;
 use crate::design::{self as d, *};
+use crate::opensubtitles::{self, LANGUAGES};
 use egui::{pos2, vec2, Align2, Color32, CornerRadius, Key, Rect, Sense, Stroke, Ui, Vec2};
 use std::collections::HashMap;
 use std::path::Path;
@@ -14,18 +15,6 @@ const SHELL_DARK: Color32 = Color32::from_rgb(0x0f, 0x0f, 0x0f);
 
 pub const SUB_EXTS: [&str; 5] = ["srt", "vtt", "sub", "ass", "ssa"];
 pub const TRACK_AUDIO_EXTS: [&str; 11] = ["mka", "ac3", "eac3", "dts", "aac", "m4a", "mp3", "flac", "wav", "ogg", "opus"];
-const LANGUAGES: [(&str, &str); 10] = [
-    ("English", "en"),
-    ("Spanish", "es"),
-    ("French", "fr"),
-    ("German", "de"),
-    ("Japanese", "ja"),
-    ("Dutch", "nl"),
-    ("Italian", "it"),
-    ("Portuguese", "pt"),
-    ("Korean", "ko"),
-    ("Chinese", "zh"),
-];
 
 #[derive(Clone, Copy, PartialEq, Debug)]
 pub enum TrackKind {
@@ -61,16 +50,18 @@ pub struct TracksDialog {
     pub target: Option<PathBuf>,
     pub query: String,
     pub lang: usize,
+    /// what the online search found; there once it has been opened
+    pub online: Option<super::online::Online>,
     pub chosen: Vec<PathBuf>,
     /// folder mode: each media file and the track matched to it
     pub rows: Vec<(PathBuf, Option<PathBuf>)>,
-    /// track files of the folder (file and online modes)
+    /// track files of the folder (file mode)
     pub files: Vec<PathBuf>,
 }
 
 impl TracksDialog {
     pub fn new(kind: TrackKind, target: Option<PathBuf>, dir: PathBuf, links: &HashMap<PathBuf, Vec<PathBuf>>) -> Self {
-        let query = target.as_ref().map(|t| stem_of(t).replace(['_', '.'], " ")).unwrap_or_default();
+        let query = target.as_deref().map(super::online::default_words).unwrap_or_default();
         let chosen = target.as_ref().and_then(|t| links.get(t)).cloned().unwrap_or_default();
         let mut d = Self {
             kind,
@@ -80,6 +71,7 @@ impl TracksDialog {
             target,
             query,
             lang: 0,
+            online: None,
             chosen,
             rows: Vec::new(),
             files: Vec::new(),
@@ -122,27 +114,6 @@ impl TracksDialog {
                 (m.clone(), hit)
             })
             .collect();
-    }
-
-    /// OpenSubtitles mode: the folder's tracks that match the search words
-    /// and the language.
-    fn online_results(&self) -> Vec<PathBuf> {
-        let words: Vec<String> = self.query.to_lowercase().split_whitespace().map(|s| s.to_string()).collect();
-        let (lang, code) = LANGUAGES[self.lang.min(LANGUAGES.len() - 1)];
-        let lang = lang.to_lowercase();
-        let mut v: Vec<PathBuf> = self
-            .files
-            .iter()
-            .filter(|p| {
-                let n = name_of(p).to_lowercase().replace(['_', '.', '-'], " ");
-                let lang_ok = n.contains(&lang) || n.split_whitespace().any(|w| w == code);
-                lang_ok && words.iter().all(|w| n.contains(w))
-            })
-            .cloned()
-            .collect();
-        // full language names first, then two-letter codes
-        v.sort_by_key(|p| !name_of(p).to_lowercase().contains(&lang));
-        v
     }
 
     fn path_label(&self) -> String {
@@ -270,8 +241,13 @@ pub(super) fn shell(ui: &mut Ui, frame: Rect, title: &str, fill: Color32, with_c
 /// Cancel (BG/A3) on the left, Save (Accent Bright) on the right; a
 /// disabled Save is drawn at half strength in grey.
 fn footer(ui: &mut Ui, footer: Rect, save_enabled: bool) -> (bool, bool) {
+    footer_with(ui, footer, "Save", save_enabled)
+}
+
+fn footer_with(ui: &mut Ui, footer: Rect, action: &str, save_enabled: bool) -> (bool, bool) {
     let cancel_r = Rect::from_min_size(footer.min + vec2(20.0, 20.0), vec2(100.0, 32.0));
-    let save_r = Rect::from_min_size(pos2(footer.right() - 120.0, footer.top() + 20.0), vec2(100.0, 32.0));
+    let save_w = (d::text_width(ui, action, semibold(14.0)) + 24.0).ceil().max(100.0);
+    let save_r = Rect::from_min_size(pos2(footer.right() - 20.0 - save_w, footer.top() + 20.0), vec2(save_w, 32.0));
     let cancel = ui.interact(cancel_r, ui.id().with("dlg-cancel"), Sense::click());
     let save = ui.interact(save_r, ui.id().with("dlg-save"), if save_enabled { Sense::click() } else { Sense::hover() });
     let p = ui.painter();
@@ -280,10 +256,10 @@ fn footer(ui: &mut Ui, footer: Rect, save_enabled: bool) -> (bool, bool) {
     if save_enabled {
         let fill = if save.hovered() { d::lerp(accent_bg(), accent(), 0.15) } else { accent_bg() };
         p.rect_filled(save_r, CornerRadius::same(6), fill);
-        p.text(save_r.center(), Align2::CENTER_CENTER, crate::i18n::trs("Save"), semibold(14.0), accent());
+        p.text(save_r.center(), Align2::CENTER_CENTER, crate::i18n::trs(action), semibold(14.0), accent());
     } else {
         p.rect_filled(save_r, CornerRadius::same(6), crate::design::ROW());
-        p.text(save_r.center(), Align2::CENTER_CENTER, crate::i18n::trs("Save"), semibold(14.0), crate::design::OFF());
+        p.text(save_r.center(), Align2::CENTER_CENTER, crate::i18n::trs(action), semibold(14.0), crate::design::OFF());
     }
     (cancel.clicked(), save_enabled && save.clicked())
 }
@@ -302,13 +278,21 @@ fn control_dropdown(ui: &mut Ui, rect: Rect, id: &str, options: &[&str], sel: &m
     let mut changed = false;
     egui::popup::popup_below_widget(ui, popup, &resp, egui::PopupCloseBehavior::CloseOnClickOutside, |ui| {
         ui.spacing_mut().item_spacing.y = 0.0;
-        for (i, o) in options.iter().enumerate() {
-            if d::menu_item(ui, None, o, *sel == i).clicked() {
-                changed = *sel != i;
-                *sel = i;
-                ui.memory_mut(|m| m.close_popup());
+        // a long list (the languages) scrolls, and opens at the chosen one
+        let opened = resp.clicked();
+        egui::ScrollArea::vertical().id_salt(("dlg-dd-list", id)).max_height(48.0 * 8.5).show(ui, |ui| {
+            for (i, o) in options.iter().enumerate() {
+                let r = d::menu_item(ui, None, o, *sel == i);
+                if opened && *sel == i {
+                    r.scroll_to_me(Some(egui::Align::Center));
+                }
+                if r.clicked() {
+                    changed = *sel != i;
+                    *sel = i;
+                    ui.memory_mut(|m| m.close_popup());
+                }
             }
-        }
+        });
     });
     changed
 }
@@ -442,7 +426,9 @@ impl VelicApp {
         if let Some(kind) = self.ui.add_tracks.take() {
             let target = self.ui.tracks_target.take();
             let dir = self.tracks_dir(target.as_ref());
-            self.ui.tracks = Some(TracksDialog::new(kind, target, dir, &self.ui.track_links));
+            let mut dlg = TracksDialog::new(kind, target, dir, &self.ui.track_links);
+            dlg.source = std::mem::take(&mut self.ui.tracks_online) as usize;
+            self.ui.tracks = Some(dlg);
         }
         if !self.dialog_open() {
             return;
@@ -544,7 +530,10 @@ impl VelicApp {
                 // choose the file the tracks belong to
                 if let Some(f) = rfd::FileDialog::new().set_directory(&dlg.dir).pick_file() {
                     dlg.dir = f.parent().map(|p| p.to_path_buf()).unwrap_or(dlg.dir.clone());
-                    dlg.query = stem_of(&f).replace(['_', '.'], " ");
+                    dlg.query = super::online::default_words(&f);
+                    if let Some(on) = &mut dlg.online {
+                        on.reset();
+                    }
                     dlg.target = Some(f);
                     dlg.target_mode = 1;
                 }
@@ -553,14 +542,33 @@ impl VelicApp {
             }
             dlg.scan(&self.ui.track_links);
         }
-        let online = dlg.kind == TrackKind::Subtitles;
+        let online = dlg.kind == TrackKind::Subtitles && opensubtitles::api().is_some();
         let sources: &[&str] = if online { &["From Computer", "From OpenSubtitles"] } else { &["From Computer"] };
         control_dropdown(ui, s_r, "source", sources, &mut dlg.source);
+        if !online {
+            dlg.source = 0;
+        }
+        if dlg.source == 1 && dlg.online.is_none() {
+            let (on, lang) = super::online::Online::load();
+            dlg.online = Some(on);
+            dlg.lang = lang;
+            // what is playing is most likely what they are for
+            if dlg.target.is_none() {
+                if let Some(cur) = self.current.and_then(|c| self.playlist.get(c)).filter(|it| it.kind == MediaKind::Video && it.path.parent() == Some(dlg.dir.as_path())) {
+                    dlg.query = super::online::default_words(&cur.path);
+                    dlg.chosen = self.ui.track_links.get(&cur.path).cloned().unwrap_or_default();
+                    dlg.target = Some(cur.path.clone());
+                    dlg.target_mode = 1;
+                }
+            }
+        }
+        let mut enter = false;
         let rest = Rect::from_min_max(pos2(s_r.right() + 10.0, c.top()), c.max);
         if dlg.source == 1 {
             let lang_r = Rect::from_min_max(pos2(rest.right() - 200.0, rest.top()), rest.max);
             let search_r = Rect::from_min_max(rest.min, pos2(lang_r.left() - 10.0, rest.bottom()));
-            search_box(ui, search_r, &mut dlg.query, "Search OpenSubtitles", ui.id().with("tracks-search"));
+            let r = search_box(ui, search_r, &mut dlg.query, "Search OpenSubtitles", ui.id().with("tracks-search"));
+            enter = r.lost_focus() && ui.input(|i| i.key_pressed(Key::Enter));
             let names: Vec<&str> = LANGUAGES.iter().map(|l| l.0).collect();
             control_dropdown(ui, lang_r, "lang", &names, &mut dlg.lang);
         } else {
@@ -577,6 +585,18 @@ impl VelicApp {
         }
 
         let body = sh.body;
+        if dlg.source == 1 {
+            if self.online_ui(ui, body, sh.footer, dlg, enter) {
+                return (false, true);
+            }
+            let busy = dlg.online.as_ref().is_some_and(|o| o.downloading());
+            let ready = dlg.target_mode == 1 && dlg.online.as_ref().is_some_and(|o| o.ready());
+            let (cancel, get) = footer_with(ui, sh.footer, if busy { "Downloading\u{2026}" } else { "Download" }, ready);
+            if let (true, Some(t), Some(on)) = (get, dlg.target.clone(), &mut dlg.online) {
+                on.download(ui.ctx(), t);
+            }
+            return (sh.close || cancel, false);
+        }
         let mut child = ui.new_child(egui::UiBuilder::new().max_rect(body).layout(egui::Layout::top_down(egui::Align::Min)));
         child.set_clip_rect(body);
         let mut can_save = false;
@@ -584,7 +604,7 @@ impl VelicApp {
             ui.spacing_mut().item_spacing = Vec2::ZERO;
             let w = body.width();
             let track_icon = if dlg.kind == TrackKind::Subtitles { "subtitle" } else { "music" };
-            if dlg.target_mode == 0 && dlg.source == 0 {
+            if dlg.target_mode == 0 {
                 // folder mode: media on the left, its matched track on the right
                 ui.add_space(20.0);
                 let col = 520.0;
@@ -632,7 +652,7 @@ impl VelicApp {
             } else {
                 // a list of track files with checks
                 ui.add_space(22.0);
-                let list = if dlg.source == 1 { dlg.online_results() } else { dlg.files.clone() };
+                let list = dlg.files.clone();
                 for (i, f) in list.iter().enumerate() {
                     if i > 0 {
                         ui.add_space(4.0);
@@ -661,9 +681,7 @@ impl VelicApp {
                 }
                 if list.is_empty() {
                     ui.add_space(40.0);
-                    let msg = if dlg.source == 1 {
-                        "No subtitles matched. Online search needs an OpenSubtitles account, which this build does not include; files in this folder are searched instead."
-                    } else if dlg.kind == TrackKind::Subtitles {
+                    let msg = if dlg.kind == TrackKind::Subtitles {
                         "No subtitle files in this folder."
                     } else {
                         "No audio files in this folder."

@@ -255,6 +255,7 @@ impl VelicApp {
             role: Role::Normal,
             items: vec![
                 item("sub-open", "Add Subtitle File\u{2026}", "", 0, false, has),
+                item("sub-online", "Find Subtitles Online\u{2026}", "", 0, false, has && crate::opensubtitles::api().is_some()),
                 sub("Subtitle Track", stracks),
                 sub("Second Subtitles", stracks2),
                 item("sub-toggle", "Hide Subtitles", "", 0, self.ui.rt.subs_hidden, has),
@@ -482,6 +483,7 @@ impl VelicApp {
             "snapshot" => self.snapshot(),
             "video-fx" => self.open_side(super::side::SideTab::Video),
             "sub-open" => self.open_subtitle_dialog(),
+            "sub-online" => self.find_subtitles(),
             "strack" => {
                 if arg == "off" {
                     self.choose_subtitle(None);

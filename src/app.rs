@@ -12,6 +12,7 @@ mod weblinks;
 mod nowplaying;
 mod player;
 mod dialogs;
+mod floating;
 mod effects;
 mod engine;
 mod stream;
@@ -66,6 +67,7 @@ mod cards;
 mod updates;
 mod menubar;
 mod onboarding;
+mod online;
 mod settings;
 mod views;
 use eframe::egui;
@@ -1108,7 +1110,11 @@ impl eframe::App for VelicApp {
         let hidden = self.chrome_hidden();
         // Settings › Interface › Show window decorations: off hides the title bar in the player
         let no_deco = self.ui.in_player && !self.ui.settings.flag("interface.decorations");
-        if !hidden && !(self.fullscreen && self.ui.in_player && !self.ui.settings.flag("interface.fs_controls")) {
+        if self.floating() {
+            // the picture first, at its full size, then everything else on top
+            self.draw_stage(ctx);
+            self.draw_floating(ctx, hidden, no_deco);
+        } else if !hidden {
             if !no_deco {
                 self.draw_topbar(ctx);
             }
@@ -1116,7 +1122,8 @@ impl eframe::App for VelicApp {
                 self.draw_controls_bar(ctx);
             }
         }
-        if self.ui.in_player {
+        if self.floating() {
+        } else if self.ui.in_player {
             if self.ui.player_panel && !hidden {
                 self.draw_player_panel(ctx);
             }
@@ -1167,7 +1174,7 @@ impl eframe::App for VelicApp {
                 // remote's address) used to appear behind the Settings window
                 .order(egui::Order::Tooltip)
                 .interactable(false)
-                .anchor(Align2::LEFT_BOTTOM, vec2(12.0, -60.0))
+                .anchor(Align2::LEFT_BOTTOM, vec2(12.0, -self.bar_clearance().max(60.0)))
                 .show(ctx, |ui| {
                     egui::Frame::popup(ui.style())
                         .fill(Color32::from_black_alpha(200))

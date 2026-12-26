@@ -174,6 +174,7 @@ impl VelicApp {
     }
 
     pub(super) fn draw_web_offer(&mut self, ctx: &egui::Context) {
+        let up = self.bar_clearance().max(96.0);
         let Some(o) = &mut self.ui.rt.web_offer else { return };
         let done = o.loading.as_ref().and_then(|d| d.take());
         if let Some(r) = done {
@@ -198,7 +199,7 @@ impl VelicApp {
             _ => "\u{2026}".into(),
         };
         let mut act = 0;
-        egui::Area::new(egui::Id::new("web-offer")).anchor(Align2::CENTER_BOTTOM, vec2(0.0, -96.0)).order(egui::Order::Foreground).show(ctx, |ui| {
+        egui::Area::new(egui::Id::new("web-offer")).anchor(Align2::CENTER_BOTTOM, vec2(0.0, -up)).order(egui::Order::Foreground).show(ctx, |ui| {
             let text = crate::i18n::trs(if failed { "yt-dlp couldn't be reached" } else { "Playing from web pages needs the free helper yt-dlp" });
             let tw = d::text_width(ui, &text, regular(14.0));
             let (rect, _) = ui.allocate_exact_size(vec2(tw + 200.0, 48.0), Sense::hover());

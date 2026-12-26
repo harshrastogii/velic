@@ -22,6 +22,7 @@ FF="${FFMPEG_DIR:-target/ffmpeg-$CONDA}"
 FFMPEG="$FF/bin/ffmpeg" FFPROBE="$FF/bin/ffprobe"
 
 export MACOSX_DEPLOYMENT_TARGET=11.0
+[ ! -f opensubtitles.key ] || export OPENSUBTITLES_KEY="$(tr -d '[:space:]' < opensubtitles.key)"
 cargo build --release --locked --target "$TARGET"
 rm -rf "$APP"
 mkdir -p "$APP/Contents/MacOS" "$APP/Contents/Frameworks" "$APP/Contents/Resources"

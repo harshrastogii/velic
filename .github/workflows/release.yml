@@ -40,6 +40,9 @@ jobs:
           - { os: ubuntu-22.04-arm, name: linux-aarch64 }
     runs-on: ${{ matrix.os }}
     timeout-minutes: 90
+    env:
+      # for the online subtitle search; build.rs puts it into the program
+      OPENSUBTITLES_KEY: ${{ secrets.OPENSUBTITLES_KEY }}
     steps:
       - uses: actions/checkout@v7
       - uses: Swatinem/rust-cache@v2

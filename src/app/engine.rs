@@ -43,6 +43,11 @@ pub struct Runtime {
     pub mpv_sent: super::player::Sent,
     /// height in pixels of the area the picture is shown in
     pub well_px: f32,
+    /// how much of the picture's height the full-screen Controls bar covers now
+    pub bar_cover: f32,
+    /// the picture as last drawn (texture, where, which part), for the blur
+    /// behind the full-screen bar
+    pub glass_src: Option<super::player::Drawn>,
     /// the seek bar is held at this second
     pub scrub: Option<f32>,
     /// two fingers slide over the picture: (last moved, sideways)

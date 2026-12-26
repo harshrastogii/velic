@@ -200,6 +200,7 @@ impl VelicApp {
         }
         let mut act: Option<&'static str> = None;
         egui::popup::popup_below_widget(ui, popup_id, anchor, egui::PopupCloseBehavior::CloseOnClickOutside, |ui| {
+            let _theme = d::glass(false);
             ui.set_min_width(367.0);
             ui.set_max_width(367.0);
             ui.spacing_mut().item_spacing.y = 0.0;
@@ -611,6 +612,10 @@ impl VelicApp {
                     self.ui.add_tracks = Some(super::dialogs::TrackKind::Subtitles);
                     act = Some("done");
                 }
+                if crate::opensubtitles::api().is_some() && d::menu_item(ui, Some("search"), "Find Subtitles Online\u{2026}", false).clicked() {
+                    self.find_subtitles();
+                    act = Some("done");
+                }
                 if d::menu_item(ui, Some("playback_settings"), "Subtitle Settings", false).clicked() {
                     self.open_side(SideTab::Subtitles);
                     act = Some("done");
@@ -943,6 +948,10 @@ impl VelicApp {
         fig_sep(ui);
         if d::menu_item(ui, Some("add"), "Add Subtitles\u{2026}", false).clicked() {
             self.ui.add_tracks = Some(super::dialogs::TrackKind::Subtitles);
+            ui.memory_mut(|m| m.close_popup());
+        }
+        if crate::opensubtitles::api().is_some() && d::menu_item(ui, Some("search"), "Find Subtitles Online\u{2026}", false).clicked() {
+            self.find_subtitles();
             ui.memory_mut(|m| m.close_popup());
         }
         if d::menu_item(ui, Some("playback_settings"), "Subtitle Settings", false).clicked() {

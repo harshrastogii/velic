@@ -448,6 +448,14 @@ impl VelicApp {
         }
     }
 
+    /// Narrowest a floating Controls bar can be without items overlapping.
+    pub(super) fn bar_min_width(&self, ui: &Ui) -> f32 {
+        let lay = self.bar_layout();
+        let row: f32 = [Zone::Left, Zone::Center, Zone::Right].iter().map(|z| self.row_width(ui, lay.zone(*z))).sum();
+        // the seek bar has no width of its own; music adds two buttons
+        row + if lay.zone(Zone::Center).contains(&It::Seek) { 420.0 } else { 160.0 }
+    }
+
     fn row_width(&self, ui: &Ui, items: &[It]) -> f32 {
         let mut w = 0.0;
         for (i, it) in items.iter().enumerate() {
@@ -497,7 +505,7 @@ impl VelicApp {
         // fullscreen item joins the window buttons
         let tr: Vec<It> = filter(lay.zone(Zone::TopRight), self.ui.in_player).into_iter().filter(|it| *it != It::Fullscreen).collect();
         let fs = lay.zone(Zone::TopRight).contains(&It::Fullscreen);
-        let buttons = if fs { 4.0 } else { 3.0 };
+        let buttons = if self.floating() { 1.0 } else { 3.0 } + if fs { 1.0 } else { 0.0 };
         let w = self.row_width(ui, &tr);
         self.draw_zone(ui, Zone::TopRight, &tr, rect.right() - 6.0 - buttons * 36.0 - 15.0 - w, cy, editing, &mut rects);
         if fs {
@@ -522,6 +530,7 @@ impl VelicApp {
         // sensor added after them would take every click meant for the buttons.
         let bg = ui.interact(rect, ui.id().with("bar-bg"), Sense::click());
         bg.context_menu(|ui| {
+            let _theme = d::glass(false);
             if d::menu_row(ui, "Customize Player\u{2026}", false, "").clicked() {
                 self.open_customize();
                 ui.close_menu();
@@ -771,6 +780,7 @@ impl VelicApp {
                     ui.memory_mut(|m| m.toggle_popup(pid));
                 }
                 egui::popup::popup_above_or_below_widget(ui, pid, &resp, egui::AboveOrBelow::Above, egui::PopupCloseBehavior::CloseOnClickOutside, |ui| {
+                    let _theme = d::glass(false);
                     ui.set_min_width(257.0);
                     ui.spacing_mut().item_spacing.y = 0.0;
                     match it {

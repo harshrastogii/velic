@@ -93,6 +93,8 @@ pub struct Redesign {
     pub ppp: f32,
     pub add_tracks: Option<super::dialogs::TrackKind>,
     pub tracks_target: Option<PathBuf>,
+    /// open the dialog on its online search
+    pub tracks_online: bool,
     pub tracks: Option<super::dialogs::TracksDialog>,
     pub network: Option<super::dialogs::NetworkDialog>,
     pub new_playlist: Option<super::dialogs::PlaylistDialog>,
@@ -154,6 +156,7 @@ impl Default for Redesign {
             ppp: 1.0,
             add_tracks: None,
             tracks_target: None,
+            tracks_online: false,
             tracks: None,
             network: None,
             new_playlist: None,
@@ -253,6 +256,14 @@ impl VelicApp {
                     self.ui.loc.page = Page::Music;
                 }
                 "player" => self.ui.in_player = true,
+                // fs[:VIEW] — laid out as in full screen, then VIEW
+                "fs" => {
+                    self.ui.in_player = true;
+                    self.fullscreen = true;
+                    if !arg.is_empty() {
+                        self.ui.pending_start = Some(arg.to_string());
+                    }
+                }
                 "hideui" => {
                     self.ui.in_player = true;
                     self.ui.force_hide = true;
@@ -328,10 +339,6 @@ impl VelicApp {
                             }
                             if which == "subs-online" {
                                 dlg.source = 1;
-                                if let Some(t) = &dlg.target {
-                                    dlg.chosen = dlg.files.iter().filter(|f| f.file_name().and_then(|n| n.to_str()).is_some_and(|n| n.contains("English"))).cloned().collect();
-                                    let _ = t;
-                                }
                             }
                             if which == "subs-file" {
                                 dlg.chosen = dlg.files.iter().take(2).cloned().collect();
@@ -549,58 +556,68 @@ impl VelicApp {
             .show_separator_line(false)
             .show(ctx, |ui| {
                 let rect = ui.max_rect();
-                let drag = ui.interact(rect, ui.id().with("topbar-drag"), Sense::click_and_drag());
-                if drag.drag_started() {
-                    ui.ctx().send_viewport_cmd(egui::ViewportCommand::StartDrag);
-                }
-                if drag.double_clicked() {
-                    self.toggle_maximized(ui.ctx());
-                }
-                let cy = rect.center().y;
-                let l = rect.left() + 6.0;
-                // the logo, 24 pt inside a 7/2 padded box.
-                d::icon(ui, Rect::from_center_size(pos2(l + 19.0, cy), Vec2::splat(24.0)), "velic", 24.0, FG_A2());
-                self.draw_top_items(ui, rect);
-                // window buttons: minimize, maximize, fullscreen, close (36 pt apart)
-                let names = ["minimize", "maximize", if self.fullscreen { "fullscreen-active" } else { "fullscreen" }, "close"];
-                let tips = ["Minimize", "Maximize", "Fullscreen", "Close"];
-                // fullscreen is a layout item: it may have moved to the Controls bar
-                let has_fs = self.bar_layout().zone(super::customize::Zone::TopRight).contains(&super::customize::It::Fullscreen);
-                let editing = self.customizing();
-                let order: Vec<usize> = if has_fs { vec![0, 1, 2, 3] } else { vec![0, 1, 3] };
-                let n = order.len();
-                for (k, &i) in order.iter().enumerate() {
-                    let name = &names[i];
-                    let cx = rect.right() - 6.0 - 18.0 - (n - 1 - k) as f32 * 36.0;
-                    if editing {
-                        let r = Rect::from_center_size(pos2(cx, cy), vec2(36.0, 24.0));
-                        d::icon(ui, Rect::from_center_size(r.center(), Vec2::splat(24.0)), name, 24.0, FG_A2());
-                        super::customize::dashed(ui, r);
-                        if i == 2 && ui.interact(r, ui.id().with("cust-fs"), Sense::drag()).drag_started() {
-                            let idx = self.bar_layout().zone(super::customize::Zone::TopRight).iter().position(|x| *x == super::customize::It::Fullscreen).unwrap_or(0);
-                            if let Some(c) = &mut self.ui.cust {
-                                c.start_drag(super::customize::It::Fullscreen, Some((super::customize::Zone::TopRight, idx)));
-                            }
-                        }
-                        continue;
-                    }
-                    let r = Rect::from_center_size(pos2(cx, cy), vec2(36.0, 28.0));
-                    let resp = ui.interact(r, ui.id().with(("winbtn", i)), Sense::click());
-                    if resp.hovered() {
-                        let bg = if i == 3 { Color32::from_rgb(0xc4, 0x2b, 0x1c) } else { BG_A1() };
-                        ui.painter().rect_filled(r, CornerRadius::same(4), bg);
-                    }
-                    d::icon(ui, r, name, 24.0, if resp.hovered() { FG_1() } else { FG_A2() });
-                    if resp.on_hover_text(crate::i18n::trs(tips[i])).clicked() {
-                        match i {
-                            0 => ui.ctx().send_viewport_cmd(egui::ViewportCommand::Minimized(true)),
-                            1 => self.toggle_maximized(ui.ctx()),
-                            2 => self.toggle_fullscreen(ui.ctx()),
-                            _ => ui.ctx().send_viewport_cmd(egui::ViewportCommand::Close),
-                        }
-                    }
-                }
+                self.topbar_ui(ui, rect);
             });
+    }
+
+    pub(super) fn topbar_ui(&mut self, ui: &mut Ui, rect: Rect) {
+        let floating = self.floating();
+        let drag = ui.interact(rect, ui.id().with("topbar-drag"), Sense::click_and_drag());
+        if drag.drag_started() && !floating {
+            ui.ctx().send_viewport_cmd(egui::ViewportCommand::StartDrag);
+        }
+        if drag.double_clicked() {
+            if floating {
+                self.toggle_fullscreen(ui.ctx());
+            } else {
+                self.toggle_maximized(ui.ctx());
+            }
+        }
+        let cy = rect.center().y;
+        let l = rect.left() + 6.0;
+        // the logo, 24 pt inside a 7/2 padded box.
+        d::icon(ui, Rect::from_center_size(pos2(l + 19.0, cy), Vec2::splat(24.0)), "velic", 24.0, FG_A2());
+        self.draw_top_items(ui, rect);
+        // window buttons: minimize, maximize, fullscreen, close (36 pt apart)
+        let names = ["minimize", "maximize", if self.fullscreen { "fullscreen-active" } else { "fullscreen" }, "close"];
+        let tips = ["Minimize", "Maximize", "Fullscreen", "Close"];
+        // fullscreen is a layout item: it may have moved to the Controls bar
+        let has_fs = self.bar_layout().zone(super::customize::Zone::TopRight).contains(&super::customize::It::Fullscreen);
+        let editing = self.customizing();
+        // minimize and maximize mean nothing in full screen
+        let order: Vec<usize> = (0..4).filter(|i| !(floating && *i < 2) && (*i != 2 || has_fs)).collect();
+        let n = order.len();
+        for (k, &i) in order.iter().enumerate() {
+            let name = &names[i];
+            let cx = rect.right() - 6.0 - 18.0 - (n - 1 - k) as f32 * 36.0;
+            if editing {
+                let r = Rect::from_center_size(pos2(cx, cy), vec2(36.0, 24.0));
+                d::icon(ui, Rect::from_center_size(r.center(), Vec2::splat(24.0)), name, 24.0, FG_A2());
+                super::customize::dashed(ui, r);
+                if i == 2 && ui.interact(r, ui.id().with("cust-fs"), Sense::drag()).drag_started() {
+                    let idx = self.bar_layout().zone(super::customize::Zone::TopRight).iter().position(|x| *x == super::customize::It::Fullscreen).unwrap_or(0);
+                    if let Some(c) = &mut self.ui.cust {
+                        c.start_drag(super::customize::It::Fullscreen, Some((super::customize::Zone::TopRight, idx)));
+                    }
+                }
+                continue;
+            }
+            let r = Rect::from_center_size(pos2(cx, cy), vec2(36.0, 28.0));
+            let resp = ui.interact(r, ui.id().with(("winbtn", i)), Sense::click());
+            if resp.hovered() {
+                let bg = if i == 3 { Color32::from_rgb(0xc4, 0x2b, 0x1c) } else { BG_A1() };
+                ui.painter().rect_filled(r, CornerRadius::same(4), bg);
+            }
+            d::icon(ui, r, name, 24.0, if resp.hovered() { FG_1() } else { FG_A2() });
+            if resp.on_hover_text(crate::i18n::trs(tips[i])).clicked() {
+                match i {
+                    0 => ui.ctx().send_viewport_cmd(egui::ViewportCommand::Minimized(true)),
+                    1 => self.toggle_maximized(ui.ctx()),
+                    2 => self.toggle_fullscreen(ui.ctx()),
+                    _ => ui.ctx().send_viewport_cmd(egui::ViewportCommand::Close),
+                }
+            }
+        }
     }
 
     pub(super) fn player_folder_label_pub(&self) -> String {
@@ -1443,7 +1460,8 @@ impl VelicApp {
         if self.ui.force_hide && self.ui.in_player {
             return true;
         }
-        if !(self.ui.in_player && self.playing) {
+        // in full screen a paused picture is left alone too
+        if !(self.ui.in_player && (self.playing || self.floating() && self.current.is_some())) {
             return false;
         }
         // Never / Always / In fullscreen only
@@ -1461,7 +1479,12 @@ impl VelicApp {
             self.ui.last_pointer = pos;
             self.ui.last_pointer_move = std::time::Instant::now();
         }
-        if self.ui.in_player && self.fullscreen && self.playing {
+        // nothing disappears while it is being used
+        let busy = ctx.memory(|m| m.any_popup_open()) || self.ui.x.ctx_menu.is_some() || ctx.input(|i| i.pointer.any_down());
+        if self.fullscreen && busy {
+            self.ui.last_pointer_move = std::time::Instant::now();
+        }
+        if self.ui.in_player && self.fullscreen && (self.playing || !self.chrome_hidden()) {
             ctx.request_repaint_after(std::time::Duration::from_millis(250));
         }
     }
@@ -1487,12 +1510,8 @@ impl VelicApp {
 
     /// Player side panel (frame 187:328): a 50-pt icon rail and a 377-pt list.
     pub(super) fn draw_player_panel(&mut self, ctx: &egui::Context) {
-        egui::SidePanel::left("player-panel")
-            .exact_width(RAIL_W + PANEL_W)
-            .resizable(false)
-            .frame(egui::Frame::NONE.fill(BG_B1()))
-            .show_separator_line(false)
-            .show(ctx, |ui| {
+        let float = self.floating();
+        super::floating::side_panel(ctx, "player-panel", false, RAIL_W + PANEL_W, BG_B1(), egui::Margin::ZERO, float, |ui| {
                 let rect = ui.max_rect();
                 let rail = Rect::from_min_size(rect.min, vec2(RAIL_W, rect.height()));
                 ui.painter().rect_filled(rail, CornerRadius::ZERO, BG_A4());
@@ -1774,8 +1793,16 @@ impl VelicApp {
             .show(ctx, |ui| {
                 let rect = ui.max_rect();
                 let resp = ui.interact(rect, ui.id().with("stage"), Sense::click());
+                // what lies on the picture keeps clear of the full-screen bars,
+                // whether they are showing or not, so that nothing jumps
+                let clear = if self.floating() {
+                    Rect::from_min_max(rect.min + vec2(0.0, TOPBAR_H), rect.max - vec2(0.0, self.bar_clearance()))
+                } else {
+                    rect
+                };
+                self.ui.rt.glass_src = None;
                 if is_music {
-                    self.music_stage(ui, rect);
+                    self.music_stage(ui, clear);
                 } else {
                     // 10-pt BG/A3 frame around a rounded video well
                     // Figma: the well spans x 10…1910 and y 41…1026 (1 pt under the top bar).
@@ -1808,7 +1835,7 @@ impl VelicApp {
                         ui.painter().text(well.center() + vec2(0.0, 24.0), Align2::CENTER_CENTER, crate::i18n::trs(what), regular(16.0), d::STAGE_1);
                     } else if self.preview.is_some() {
                         self.ui.rt.well_px = well.height() * ui.ctx().pixels_per_point();
-                        self.paint_video(ui, well, radius);
+                        self.ui.rt.glass_src = self.paint_video(ui, well, radius);
                     } else if self.current.is_none() {
                         ui.painter().rect_filled(well, radius, BG_B1());
                         d::icon(ui, Rect::from_center_size(well.center() - vec2(0.0, 30.0), Vec2::splat(48.0)), "open", 48.0, FG_A3());
@@ -1819,6 +1846,7 @@ impl VelicApp {
                         ui.painter().text(well.center(), Align2::CENTER_CENTER, crate::i18n::trs("This couldn't be opened"), regular(16.0), d::STAGE_1);
                     }
                     self.draw_subtitles(ui, well);
+                    let well = if self.floating() { clear } else { well };
                     self.draw_sub_timeline(ui, well);
                     self.draw_metadata(ui, well);
                     self.draw_snap_preview(ui, well);
@@ -1827,7 +1855,7 @@ impl VelicApp {
                         self.draw_visualizer(ui, band);
                     }
                 }
-                self.draw_osd(ui, if is_music { rect.shrink(10.0) } else { rect.shrink(10.0) });
+                self.draw_osd(ui, clear.shrink(10.0));
                 let menu_open = self.ui.x.ctx_menu.is_some();
                 if resp.secondary_clicked() {
                     if let Some(p) = resp.interact_pointer_pos() {
@@ -1853,7 +1881,7 @@ impl VelicApp {
                 if resp.hovered() && self.current.is_some() {
                     self.stage_gestures(ui.ctx());
                 }
-                self.draw_dev_overlay(ui, rect.shrink(10.0));
+                self.draw_dev_overlay(ui, clear.shrink(10.0));
                 if ui.ctx().input(|i| !i.raw.hovered_files.is_empty()) {
                     d::border(ui, rect.shrink(10.0), 9, 2.0, accent());
                 }
