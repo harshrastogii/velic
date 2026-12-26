@@ -1,6 +1,6 @@
 [package]
 name = "velic"
-version = "0.2.0"
+version = "0.3.0"
 edition = "2021"
 authors = ["Harsh Rastogi"]
 description = "A video and music player for macOS, Windows and Linux"

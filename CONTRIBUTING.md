@@ -41,7 +41,7 @@ The online subtitle search needs a key for the [OpenSubtitles API](https://opens
 3. Commit, then push a tag with the same version:
 
    ```sh
-   git tag v0.2.0 && git push origin main v0.2.0
+   git tag v0.3.0 && git push origin main v0.3.0
    ```
 
 4. The Release workflow builds and tests every installer, signs `latest.json`, and makes a **draft** release. Nobody sees it yet.
